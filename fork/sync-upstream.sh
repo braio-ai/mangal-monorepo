@@ -16,6 +16,7 @@ REF="${1:-main}"
 EXCLUDES=(
   .git
   README.md
+  LICENSE
   TRADEMARK.md
   SECURITY.md
   .github/SECURITY.md
