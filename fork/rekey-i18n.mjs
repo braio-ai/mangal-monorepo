@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-// GT catalogs key each message by a hash of its English source, so rebranding "T3 Code" to
-// "Mangal" changes the keys. This regenerates each app's en.json from source (the same scan
-// `scripts/i18n-check.ts` runs) and moves every locale translation from its old key to the new
-// key of the same rebranded text. Translations keep their content; only keys change.
+// GT keys messages by a hash of their English text, so rebranding changes keys. Regenerate each
+// app's en.json from source and move locale translations to the new key of the same text.
 //   node fork/rekey-i18n.mjs <dir>     (needs node_modules installed in <dir>)
-import * as ChildProcess from "node:child_process";
-import * as FS from "node:fs";
-import * as OS from "node:os";
-import * as Path from "node:path";
+import * as NodeChildProcess from "node:child_process";
+import * as NodeFS from "node:fs";
+import * as NodeOS from "node:os";
+import * as NodePath from "node:path";
 
 const GENERATE = {
   "apps/web": ["node_modules/gt/bin/main.js", "generate"],
@@ -15,8 +13,9 @@ const GENERATE = {
   "apps/desktop": ["scripts/i18n-generate.mjs"],
 };
 
-const readJson = (file) => JSON.parse(FS.readFileSync(file, "utf8"));
-const writeJson = (file, value) => FS.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+const readJson = (file) => JSON.parse(NodeFS.readFileSync(file, "utf8"));
+const writeJson = (file, value) =>
+  NodeFS.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 const text = (value) => JSON.stringify(value);
 
 /** Old stale key -> new key, pairing equal texts in catalog order (duplicates keep their order). */
@@ -40,20 +39,28 @@ export function rekeyMap(oldCatalog, newCatalog) {
 }
 
 function generateSource(root, app, [script, ...args]) {
-  const appDir = Path.join(root, app);
-  const config = readJson(Path.join(appDir, "gt.config.json"));
-  const tmp = FS.mkdtempSync(Path.join(OS.tmpdir(), "rekey-i18n-"));
+  const appDir = NodePath.join(root, app);
+  const config = readJson(NodePath.join(appDir, "gt.config.json"));
+  const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "rekey-i18n-"));
   try {
-    const tmpConfig = Path.join(tmp, "gt.config.json");
-    writeJson(tmpConfig, { ...config, locales: [], files: { gt: { output: `${tmp}/[locale].json` } } });
-    const gt = ChildProcess.spawnSync(process.execPath, [script, ...args, "--config", tmpConfig], {
-      cwd: appDir,
-      encoding: "utf8",
+    const tmpConfig = NodePath.join(tmp, "gt.config.json");
+    writeJson(tmpConfig, {
+      ...config,
+      locales: [],
+      files: { gt: { output: `${tmp}/[locale].json` } },
     });
+    const gt = NodeChildProcess.spawnSync(
+      process.execPath,
+      [script, ...args, "--config", tmpConfig],
+      {
+        cwd: appDir,
+        encoding: "utf8",
+      },
+    );
     if (gt.status !== 0) throw new Error(`${app}: gt generate failed\n${gt.stdout}${gt.stderr}`);
-    return { config, generated: readJson(Path.join(tmp, `${config.defaultLocale}.json`)) };
+    return { config, generated: readJson(NodePath.join(tmp, `${config.defaultLocale}.json`)) };
   } finally {
-    FS.rmSync(tmp, { recursive: true, force: true });
+    NodeFS.rmSync(tmp, { recursive: true, force: true });
   }
 }
 
@@ -61,28 +68,34 @@ export function rekeyTree(root) {
   const report = [];
   const touched = [];
   for (const [app, command] of Object.entries(GENERATE)) {
-    if (!FS.existsSync(Path.join(root, app, "gt.config.json"))) continue;
+    if (!NodeFS.existsSync(NodePath.join(root, app, "gt.config.json"))) continue;
     const { config, generated } = generateSource(root, app, command);
-    const catalogDir = Path.join(root, app, Path.dirname(config.files.gt.output));
-    const sourceFile = Path.join(catalogDir, `${config.defaultLocale}.json`);
+    const catalogDir = NodePath.join(root, app, NodePath.dirname(config.files.gt.output));
+    const sourceFile = NodePath.join(catalogDir, `${config.defaultLocale}.json`);
     const { map, unmatched } = rekeyMap(readJson(sourceFile), generated);
     if (map.size === 0 && unmatched.length === 0) continue;
     // Rename keys in place so each catalog keeps its order and the diff stays one line per message.
-    const rename = (catalog) => Object.fromEntries(Object.entries(catalog).map(([k, v]) => [map.get(k) ?? k, v]));
+    const rename = (catalog) =>
+      Object.fromEntries(Object.entries(catalog).map(([k, v]) => [map.get(k) ?? k, v]));
     const source = rename(readJson(sourceFile));
     for (const [key, value] of Object.entries(generated)) source[key] = value; // new messages, if any
     writeJson(sourceFile, source);
     touched.push(sourceFile);
     for (const locale of config.locales) {
-      const file = Path.join(catalogDir, `${locale}.json`);
+      const file = NodePath.join(catalogDir, `${locale}.json`);
       writeJson(file, rename(readJson(file)));
       touched.push(file);
     }
-    report.push(`${app}: rekeyed ${map.size} messages${unmatched.length ? `, ${unmatched.length} without a match` : ""}`);
+    report.push(
+      `${app}: rekeyed ${map.size} messages${unmatched.length ? `, ${unmatched.length} without a match` : ""}`,
+    );
   }
   // Match the repo's formatter (it lays out JSX entries differently from JSON.stringify).
   if (touched.length > 0) {
-    const fmt = ChildProcess.spawnSync("pnpm", ["exec", "vp", "fmt", ...touched], { cwd: root, encoding: "utf8" });
+    const fmt = NodeChildProcess.spawnSync("pnpm", ["exec", "vp", "fmt", ...touched], {
+      cwd: root,
+      encoding: "utf8",
+    });
     if (fmt.status !== 0) throw new Error(`vp fmt failed\n${fmt.stdout}${fmt.stderr}`);
   }
   return report;
@@ -94,5 +107,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.error("usage: node fork/rekey-i18n.mjs <dir>");
     process.exit(2);
   }
-  for (const line of rekeyTree(Path.resolve(root))) console.log(line);
+  for (const line of rekeyTree(NodePath.resolve(root))) console.log(line);
 }
