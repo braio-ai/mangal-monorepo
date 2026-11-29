@@ -115,11 +115,11 @@ export const hostedAppUrlConfig = makePublicValueConfig(
   DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
 
-const NIGHTLY_HOSTED_APP_URL = "https://nightly.app.mangal.braio.ai";
+const NIGHTLY_HOSTED_APP_URL = "https://nightly-app-mangal.braio.ai";
 
 /**
  * Where agent sign-ins on the Mangal Connect address are approved. A nightly build defaults to the
- * nightly hosted app, which ships the same approval page; app.mangal.braio.ai serves stable.
+ * nightly hosted app, which ships the same approval page; app-mangal.braio.ai serves stable.
  */
 export const agentApprovalAppUrlConfig = makePublicValueConfig(
   "MANGAL_HOSTED_APP_URL",

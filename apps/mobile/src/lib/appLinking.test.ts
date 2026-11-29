@@ -24,7 +24,7 @@ describe("shouldHandleAppLink", () => {
     "mangal-dev://threads/env-1/thread-1/files/packages/expo-development-client.ts",
     "mangal://pair?pairingUrl=x",
     "mangal-dev://settings/usage?tab=limits",
-    "https://app.mangal.braio.ai/threads/env/thread?prompt=Fix%20expo-development-client%20and%20mangal://expo-sharing",
+    "https://app-mangal.braio.ai/threads/env/thread?prompt=Fix%20expo-development-client%20and%20mangal://expo-sharing",
   ])("handles path-bearing URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(true);
   });

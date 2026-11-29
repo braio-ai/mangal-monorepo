@@ -7,7 +7,7 @@ export function providerAuthReturnUrl(value: string | undefined): string | undef
     const desktop = ["mangal:", "mangal-dev:"].includes(url.protocol) && url.host === "app";
     const web =
       ["http:", "https:"].includes(url.protocol) &&
-      (isLoopbackHost(url.hostname) || url.origin === "https://app.mangal.braio.ai");
+      (isLoopbackHost(url.hostname) || url.origin === "https://app-mangal.braio.ai");
     if (
       url.username ||
       url.password ||

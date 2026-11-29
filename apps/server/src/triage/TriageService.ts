@@ -43,7 +43,7 @@ const describeClient = (client: AuthClientPresentationMetadata) =>
     client.appVersion === undefined ? undefined : `version ${client.appVersion}`,
     client.os === undefined ? undefined : `on ${client.os}`,
     client.browser === undefined ? undefined : `in ${client.browser}`,
-    client.webDeployment === "hosted" ? "(app.mangal.braio.ai)" : undefined,
+    client.webDeployment === "hosted" ? "(app-mangal.braio.ai)" : undefined,
   ]
     .filter((part) => part !== undefined)
     .join(" ");

@@ -20,7 +20,7 @@ it("checks a typed code even in a signed-in browser, and approves without one at
   const signedOut = {
     clientName: "Poke",
     redirectHost: "poke.com",
-    environmentHost: "prod-a1.relay-mangal.braio.ai",
+    environmentHost: "prod-a1-relay-mangal.braio.ai",
   };
   const details = { ...signedOut, csrfToken: "csrf", oneClickAccess: AuthMcpClientAccess.literals };
   const access = resolveMcpAccess(null, undefined, false);

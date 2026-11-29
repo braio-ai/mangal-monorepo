@@ -8,14 +8,14 @@ import {
 const packagedPolicy: MainWindowRequestHeaderPolicy = {
   desktopOrigin: "mangal://app",
   mainWebContentsId: 42,
-  clerkFrontendApiHostname: "clerk.mangal.braio.ai",
+  clerkFrontendApiHostname: "clerk-mangal.braio.ai",
   isDevelopment: false,
 };
 
 const devPolicy: MainWindowRequestHeaderPolicy = {
   desktopOrigin: "mangal-dev://app",
   mainWebContentsId: 42,
-  clerkFrontendApiHostname: "clerk.mangal.braio.ai",
+  clerkFrontendApiHostname: "clerk-mangal.braio.ai",
   devServerOrigin: "http://devbox.internal:5733",
   isDevelopment: true,
 };
@@ -67,8 +67,8 @@ describe("RemoteRequestHeaders", () => {
 
   it("preserves headers for Clerk frontend API requests", () => {
     for (const url of [
-      "https://clerk.mangal.braio.ai/v1/client",
-      "https://CLERK.MANGAL.BRAIO.AI./v1/client",
+      "https://clerk-mangal.braio.ai/v1/client",
+      "https://CLERK-MANGAL.BRAIO.AI./v1/client",
     ]) {
       const headers = stripDesktopOriginHeaders(packagedPolicy, {
         url,
