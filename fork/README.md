@@ -38,6 +38,8 @@ Both branches are renamed the same way, so conflicts only appear where Mangal an
 
 Hosts stay one label under `braio.ai`, because Cloudflare covers only third-level names there. Subdomain labels join with `-`.
 
+The company `T3 Tools, Inc.` becomes `Braio`, every mailbox on an upstream domain becomes `team@braio.ai`, and upstream's PostHog key becomes `phc_REPLACE_WITH_MANGAL_POSTHOG_KEY`. The `LICENSE` copyright notice stays as MIT requires. The GNOME extension UUID `snap-shot@…` is an identifier, not a mailbox, so it keeps its own name.
+
 Outside tests, links to upstream issues, PRs and discussions become plain text: `[text](…/pull/N)` → `text`, and a bare link or `pingdotgg/t3code#N` → `upstream #N`. Tests keep their sample URLs (now `braio-ai/mangal`), because parsers use them as input.
 
 The MCP server id keeps `-code` on purpose. Upstream's tools are named `t3_*`, so if the server were plain `mangal`, parsers would read the tool `mangal_queue` as server `mangal` plus tool `queue`.

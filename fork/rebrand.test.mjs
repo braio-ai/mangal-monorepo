@@ -68,7 +68,7 @@ const cases = [
   ["uint32_t Int32Array part3 test3 INT32_MAX i32_load8_u_default32", null],
   ["db.t3.micro ml.t3.medium screens-5.0.0-t3.63.tgz", null],
   ["sha512-myRT3DiWPHqho5PrJaIRyaMv2kgYf0mUVgBNOYMuCH5Ki1yEiQaf", null],
-  ["Copyright (c) 2026 T3 Tools Inc. t3.chat T3Chat t3-chat-light @t3dotgg", null],
+  ["t3.chat T3Chat t3-chat-light @t3dotgg", null],
   ["uT3vstAtepqSm bT3tnUiPNgnTXzc AT3( XT3: __t3f t3u-", null],
 ];
 
@@ -84,7 +84,7 @@ NodeTest.test("hosts flatten to one label under braio.ai", () => {
     ],
     [
       "nightly.app.t3.codes ${branch}-nightly.app.t3.codes legal@t3.codes",
-      "nightly-app-mangal.braio.ai ${branch}-nightly-app-mangal.braio.ai legal@mangal.braio.ai",
+      "nightly-app-mangal.braio.ai ${branch}-nightly-app-mangal.braio.ai team@braio.ai",
     ],
     ["t3coderelay.com other.t3coderelay.com", "relay-mangal.braio.ai other-relay-mangal.braio.ai"],
   ])
@@ -103,6 +103,12 @@ NodeTest.test("upstream issue links become plain text outside tests", () => {
   );
   NodeAssert.equal(drop("Since pingdotgg/t3code#24813, links"), "Since upstream #24813, links");
   NodeAssert.equal(
+    drop(
+      "// Node issue: x\n// Workaround PR: https://github.com/pingdotgg/t3code/pull/25825\nconst a = 1;\n",
+    ),
+    "// Node issue: x\nconst a = 1;\n",
+  );
+  NodeAssert.equal(
     drop("https://github.com/pingdotgg/t3code/releases"),
     "https://github.com/braio-ai/mangal/releases",
   );
@@ -110,6 +116,22 @@ NodeTest.test("upstream issue links become plain text outside tests", () => {
     rebrandText("https://github.com/pingdotgg/t3code/pull/42"),
     "https://github.com/braio-ai/mangal/pull/42",
   );
+});
+
+NodeTest.test("company, mailboxes and PostHog key", () => {
+  for (const [input, want] of [
+    ["T3 Tools, Inc. and T3 Tools Inc. and T3 Tools", "Braio and Braio and Braio"],
+    [
+      "legal@t3.tools security@t3.codes hello@t3tools.com bench@t3.codes",
+      "team@braio.ai team@braio.ai team@braio.ai team@braio.ai",
+    ],
+    ['"uuid": "snap-shot@t3.codes"', '"uuid": "snap-shot@mangal.braio.ai"'],
+    [
+      'withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m")',
+      'withDefault("phc_REPLACE_WITH_MANGAL_POSTHOG_KEY")',
+    ],
+  ])
+    NodeAssert.equal(rebrandText(input), want, input);
 });
 
 NodeTest.test("names baked into binaries stay", () => {

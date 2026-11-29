@@ -24,13 +24,12 @@ const BRAND_WORDS_ONLY = [/^patches\//];
 const SKIP_PATH_RENAME = [/^\.repos\//, /^third-party-licenses\//];
 
 // Matches that must survive untouched (hashes, AWS instance types, vendored
-// package versions like `-t3.19`, the copyright holder, T3 Chat integration, people).
+// package versions like `-t3.19`, T3 Chat integration, people). LICENSE files are skipped whole.
 const PROTECT = [
   /sha(?:1|256|384|512)-[A-Za-z0-9+/=]+/g,
   /base64,[A-Za-z0-9+/=]+/g,
   /\b(?:[a-z]+\.)?t[34][ag]?\.(?:nano|micro|small|medium|large|\d*xlarge)\b/g,
   /-t3\.\d+/g,
-  /T3 Tools,? Inc\.?/g,
   /t3dotgg/g,
   /\bt3\.gg\b/g,
   /T3 Chat|T3Chat|T3CHAT|t3\.chat|t3-chat|t3chat/g,
@@ -48,7 +47,10 @@ const LITERALS = [
   ["com.t3tools", "ai.braio"],
   ["t3tools.com", "braio.ai"],
   ["t3.tools", "braio.ai"],
-  ["T3 Tools", "Braio AI"],
+  ["T3 Tools, Inc.", "Braio"],
+  ["T3 Tools Inc.", "Braio"],
+  ["T3 Tools Inc", "Braio"],
+  ["T3 Tools", "Braio"],
   ["@t3tools", "@mangal"],
 ];
 const escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -90,10 +92,21 @@ const HOST_RES = HOST_ZONES.flatMap(([zone, label, apex]) =>
   }),
 );
 
+// Every mailbox on an upstream domain goes to one Braio inbox. `snap-shot@t3.codes` is a GNOME
+// extension UUID, not a mailbox, so it only follows the host rule.
+const EMAIL = [
+  /([A-Za-z0-9._%+-]+)@(?:[A-Za-z0-9-]+\.)*(?:t3\.codes|t3\.tools|t3tools\.com)(?![A-Za-z0-9-])/gi,
+  (m, local) => (local === "snap-shot" ? m : "team@braio.ai"),
+];
+// Upstream's PostHog project key; Mangal supplies its own.
+const POSTHOG_KEY = [/\bphc_[A-Za-z0-9]{20,}\b/g, "phc_REPLACE_WITH_MANGAL_POSTHOG_KEY"];
+
 // Links to upstream issues, PRs and discussions would point at the wrong tracker after the rename,
 // so outside tests they become plain text: `[text](url)` -> `text`, a bare link or ref -> `upstream #N`.
 const UPSTREAM_ITEM = String.raw`https?://github\.com/pingdotgg/t3code/(?:issues|pull|discussions)/(\d+)[^\s)"'\]>]*`;
 const UPSTREAM_LINKS = [
+  // A comment line that only points at an upstream PR (`// Workaround PR: <url>`) goes entirely.
+  [new RegExp(String.raw`^[ \t]*(?://|#)[^\n]*?${UPSTREAM_ITEM}[ \t]*\r?\n`, "gm"), ""],
   [new RegExp(String.raw`\[([^\]\n]*)\]\(${UPSTREAM_ITEM}\)`, "g"), (_, text) => text],
   [new RegExp(`<?${UPSTREAM_ITEM}>?`, "g"), (_, n) => `upstream #${n}`],
   [/\bpingdotgg\/t3code#(\d+)/g, (_, n) => `upstream #${n}`],
@@ -216,6 +229,7 @@ export function rebrandText(
   for (const re of PROTECT) s = s.replace(re, hide);
   if (baked) s = s.replace(baked, hide);
   for (const [re, to] of REGEX_FORMS) s = s.replace(re, to);
+  s = s.replace(EMAIL[0], EMAIL[1]).replace(POSTHOG_KEY[0], POSTHOG_KEY[1]);
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
