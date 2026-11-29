@@ -1,0 +1,57 @@
+# Upstream sync
+
+Mangal is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) (MIT). It is not affiliated with or endorsed by T3 Tools Inc.
+
+The fork carries no upstream git history. Each upstream snapshot is rebranded by a script and committed on its own branch, so upstream fixes merge in with an ordinary `git merge`.
+
+## Branches
+
+- `upstream-mangal`: one commit per synced upstream snapshot, already rebranded. Never commit by hand here.
+- `main`: Mangal. Starts from `upstream-mangal`, and our own changes go on top.
+
+`fork/UPSTREAM_SHA` records the upstream commit of the last sync.
+
+## Sync upstream
+
+```sh
+fork/sync-upstream.sh          # latest upstream main
+fork/sync-upstream.sh <sha>    # or a specific tag / SHA
+git merge upstream-mangal      # resolve conflicts, then run checks
+pnpm install && pnpm typecheck && pnpm test
+```
+
+Both branches are renamed the same way, so conflicts only appear where Mangal and upstream changed the same lines.
+
+## Rename rules
+
+`fork/rebrand.mjs` is deterministic. Its rules are tested in `fork/rebrand.test.mjs` (`node --test fork/rebrand.test.mjs`).
+
+| Upstream | Mangal |
+|---|---|
+| `T3 Code`, `T3Code`, `t3code`, `T3CODE_*` | `Mangal`, `mangal`, `MANGAL_*` |
+| `t3-code`, `t3_code` (MCP server id) | `mangal-code`, `mangal_code` |
+| `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`) | `Mangal`, `mangal`, `MANGAL` |
+| `@t3tools/*` | `@mangal/*` |
+| `com.t3tools.t3code` | `ai.braio.mangal` |
+| `t3.codes`, `app.t3.codes`, `t3coderelay.com` | `mangal.braio.ai`, `app.mangal.braio.ai`, `relay.mangal.braio.ai` |
+| `pingdotgg/t3code` | `braio-ai/mangal` |
+
+The MCP server id keeps `-code` on purpose. Upstream's tools are named `t3_*`, so if the server were plain `mangal`, parsers would read the tool `mangal_queue` as server `mangal` plus tool `queue`.
+
+`pingdotgg/t3code` becomes `braio-ai/mangal`, not `braio-ai/mangal-monorepo`, because the owner and the repo name are renamed separately. Release and issue links therefore point at `github.com/braio-ai/mangal`.
+
+Left untouched on purpose:
+- `LICENSE` files and `third-party-licenses/`, because MIT requires keeping the copyright notice.
+- `.repos/`, which holds vendored third-party sources.
+- Names compiled into binary files, for example the WASM import `t3_write_pty`. The script finds these by itself and prints them.
+- T3 Chat integration names, `@t3dotgg`, `t3.gg`, AWS `t3.*` instance types, hashes, escaped `\t3`, and `-t3.N` versions of vendored tarballs.
+
+If you change a rule, rerun the tests and do a sync, so that `upstream-mangal` is regenerated with the new rule.
+
+## Not imported from upstream
+
+`README.md`, `TRADEMARK.md`, `SECURITY.md` and `.github/SECURITY.md` are not imported. Mangal keeps its own versions of these on `main`.
+
+## Contributing a fix back to T3 Code
+
+Make the fix on `main`. Then apply the same change to a checkout of upstream, using the original `t3`/`T3 Code` names. The code structure is the same, so only the names differ. Once upstream merges it, the next sync brings the change back with no conflict.
