@@ -7,9 +7,9 @@ import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 export const GET: APIRoute = () => {
   const body = `# Mangal
 
-> ${SITE_TAGLINE}. Mangal is free, MIT-licensed, and built by T3 Tools Inc. It runs Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, and other coding agents from one desktop, web, and mobile app.
+> ${SITE_TAGLINE}. Mangal is free, MIT-licensed, and built by Braio It runs Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, and other coding agents from one desktop, web, and mobile app.
 
-The only official websites are https://mangal.braio.ai and the web app at https://app-mangal.braio.ai. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`mangal\` package on npm (\`npx mangal@latest\`), the iOS App Store, and Google Play. Any other website that offers a Mangal download is not affiliated with T3 Tools Inc.
+The only official websites are https://mangal.braio.ai and the web app at https://app-mangal.braio.ai. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`mangal\` package on npm (\`npx mangal@latest\`), the iOS App Store, and Google Play. Any other website that offers a Mangal download is not affiliated with Braio
 
 ## Official links
 

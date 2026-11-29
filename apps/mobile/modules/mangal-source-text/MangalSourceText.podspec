@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
   s.description = "Fabric-backed styled source text with whole-document selection."
   s.homepage = "https://braio.ai"
   s.license = { :type => "MIT", :file => "LICENSE" }
-  s.author = { "Braio AI" => "hello@braio.ai" }
+  s.author = { "Braio" => "team@braio.ai" }
   s.platforms = { :ios => min_ios_version_supported }
   s.source = { :path => "." }
   s.source_files = "ios/**/*.{h,m,mm,cpp}"
