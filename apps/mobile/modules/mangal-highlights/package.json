@@ -1,0 +1,9 @@
+{
+  "name": "@mangal/mobile-highlights-native",
+  "version": "0.0.0",
+  "private": true,
+  "types": "./src/MangalHighlights.nitro.ts",
+  "peerDependencies": {
+    "react-native-nitro-modules": "*"
+  }
+}

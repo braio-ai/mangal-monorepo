@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MangalReviewDiffModule"],
+    "podspecPath": "MangalReviewDiffNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.mangalreviewdiff.MangalReviewDiffModule"]
+  }
+}
