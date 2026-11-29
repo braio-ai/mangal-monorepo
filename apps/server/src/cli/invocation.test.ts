@@ -70,7 +70,12 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
         }),
       ).toBe(`sudo env "PATH=$PATH" mangal browser setup --base-dir '/srv/mangal home'`);
       expect(
-        yield* rootCommand({ node: "/opt/mangal/mangal", entry: "/opt/mangal/mangal", executable: true, args }),
+        yield* rootCommand({
+          node: "/opt/mangal/mangal",
+          entry: "/opt/mangal/mangal",
+          executable: true,
+          args,
+        }),
       ).toBe("sudo /opt/mangal/mangal browser setup --base-dir '/srv/mangal home'");
     }),
   );
@@ -159,7 +164,10 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
       yield* fs.writeFileString(shim, "@echo off\r\n");
       const hostCommand = (platform: NodeJS.Platform, env: Record<string, string>) =>
         resolveHostCliCommand("doctor", ["--base-dir", "C:\\Users\\Jane Doe\\.mangal"]).pipe(
-          Effect.provideService(HostProcess.ExecutablePath, "C:\\Program Files\\Mangal\\mangal.exe"),
+          Effect.provideService(
+            HostProcess.ExecutablePath,
+            "C:\\Program Files\\Mangal\\mangal.exe",
+          ),
           Effect.provideService(HostProcess.Arguments, [
             "C:\\Program Files\\Mangal\\mangal.exe",
             "C:\\Program Files\\Mangal\\resources\\app.asar\\apps\\server\\dist\\bin.mjs",
@@ -175,7 +183,10 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
         'mangal doctor "--base-dir" "C:\\Users\\Jane Doe\\.mangal"',
       );
       expect(
-        (yield* resolveHostCliCommand("doctor", ["--base-dir", "C:\\Mangal\\\u201CArchive\u201D"]).pipe(
+        (yield* resolveHostCliCommand("doctor", [
+          "--base-dir",
+          "C:\\Mangal\\\u201CArchive\u201D",
+        ]).pipe(
           Effect.provideService(HostProcess.Platform, "win32"),
           Effect.provideService(HostProcess.Environment, { PATH: "" }),
           Effect.provideService(HostProcess.ExecutablePath, "C:\\mangal.exe"),

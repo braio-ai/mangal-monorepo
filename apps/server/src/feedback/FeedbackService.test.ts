@@ -101,11 +101,27 @@ const turnItems = [
     ),
   ),
   item(6, { type: "dynamic_tool", toolName: "mangal-code.mangal_thread_read", status: "running" }),
-  item(5, { type: "dynamic_tool", toolName: "mcp__mangal-code__mangal_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "mcp__mangal-code__mangal_feedback", status: "failed" }),
+  item(5, {
+    type: "dynamic_tool",
+    toolName: "mcp__mangal-code__mangal_feedback",
+    status: "running",
+  }),
+  item(6, {
+    type: "dynamic_tool",
+    toolName: "mcp__mangal-code__mangal_feedback",
+    status: "failed",
+  }),
   // The call making the card in the active run, as Claude names it and as OpenCode 2 does.
-  item(6, { type: "dynamic_tool", toolName: "mcp__mangal-code__mangal_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "mangal-code-thread_1_mangal_feedback", status: "running" }),
+  item(6, {
+    type: "dynamic_tool",
+    toolName: "mcp__mangal-code__mangal_feedback",
+    status: "running",
+  }),
+  item(6, {
+    type: "dynamic_tool",
+    toolName: "mangal-code-thread_1_mangal_feedback",
+    status: "running",
+  }),
 ];
 
 it("says so when the report asks for more turns than a trace can hold", () => {
@@ -479,7 +495,10 @@ it.effect("scrubs the caller's private values and sends only the event contract"
           source: "cli",
         },
       ]);
-      yield* feedback.submit({ ...input, subject: "mcp__mangal_code__mangal_thread_read" }, fromThread);
+      yield* feedback.submit(
+        { ...input, subject: "mcp__mangal_code__mangal_thread_read" },
+        fromThread,
+      );
       // Codex's second server, for Mangal tools kept out of Code Mode, in both of its forms.
       for (const subject of [
         "mangal-code-direct.mangal_thread_read",

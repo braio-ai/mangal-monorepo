@@ -1,8 +1,4 @@
-import {
-  PreviewReportStatusInput,
-  ThreadId,
-  type DesktopPreviewTabState,
-} from "@mangal/contracts";
+import { PreviewReportStatusInput, ThreadId, type DesktopPreviewTabState } from "@mangal/contracts";
 import { Schema } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 

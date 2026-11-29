@@ -54,7 +54,8 @@ const decodeElicitationSchema = Schema.decodeUnknownSync(
 );
 const elicitationResponseLogPath = process.env.MANGAL_ACP_ELICITATION_RESPONSE_LOG_PATH;
 const grokKillTaskShape = process.env.MANGAL_ACP_GROK_KILL_TASK_SHAPE;
-const emitGrokBackgroundTaskPoll = process.env.MANGAL_ACP_GROK_BACKGROUND_TASK_COMPLETION === "poll";
+const emitGrokBackgroundTaskPoll =
+  process.env.MANGAL_ACP_GROK_BACKGROUND_TASK_COMPLETION === "poll";
 const emitForeignSessionUpdates = process.env.MANGAL_ACP_EMIT_FOREIGN_SESSION_UPDATES === "1";
 const omitInitializeModelState = process.env.MANGAL_ACP_OMIT_INITIALIZE_MODEL_STATE === "1";
 const completeFirstPromptOnCancel = process.env.MANGAL_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL === "1";
@@ -63,7 +64,8 @@ const hangPromptForever = process.env.MANGAL_ACP_HANG_PROMPT_FOREVER === "1";
 const agentVersion = process.env.MANGAL_ACP_AGENT_VERSION ?? "0.0.0";
 const geminiApiKey = process.env.GEMINI_API_KEY;
 const idleError = process.env.MANGAL_ACP_IDLE_ERROR;
-const emitTrackedToolCallKindThenHang = process.env.MANGAL_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG;
+const emitTrackedToolCallKindThenHang =
+  process.env.MANGAL_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG;
 // A JSON array of `update` objects written as they are, valid or not, for the tool call
 // "edit-tracked"; an edit permission request naming only that id follows them.
 const editUpdatesThenRequest =

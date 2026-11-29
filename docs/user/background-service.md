@@ -6,15 +6,15 @@ Run Mangal as a background user service on Linux, macOS, or Windows so your host
 
 Install the `mangal` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
-| Task                                    | Command                                                   |
-| --------------------------------------- | --------------------------------------------------------- |
-| Set up access from other devices        | `mangal up`                                                   |
-| Check how other devices reach it        | `mangal status`                                               |
-| Install and start (or repair)           | `mangal service install`                                      |
-| Check status and log path               | `mangal service status`                                       |
-| Update to a newer release               | `mangal update`                                               |
-| Restart                                 | `mangal service restart`                                      |
-| Stop and remove from startup            | `mangal service uninstall`                                    |
+| Task                                    | Command                                                           |
+| --------------------------------------- | ----------------------------------------------------------------- |
+| Set up access from other devices        | `mangal up`                                                       |
+| Check how other devices reach it        | `mangal status`                                                   |
+| Install and start (or repair)           | `mangal service install`                                          |
+| Check status and log path               | `mangal service status`                                           |
+| Update to a newer release               | `mangal update`                                                   |
+| Restart                                 | `mangal service restart`                                          |
+| Stop and remove from startup            | `mangal service uninstall`                                        |
 | Remove service, launcher, and downloads | `mangal uninstall` (keeps `~/.mangal/userdata` and `service.env`) |
 
 - Pairing codes are never written to logs; run `mangal pair` or `mangal up` on the host to connect a device.
@@ -76,13 +76,13 @@ offered and a swipe hides the pill for an hour.
 
 Run `mangal service status` on the host to see the log path and health checks:
 
-| Status                                 | Fix                                                                                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status                                 | Fix                                                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run Mangal as root. |
-| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                           |
-| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status mangal.service`, then run `mangal service install`.                                                      |
-| `restart-pending`                      | Run `mangal service restart` to switch to the newly installed version.                                                                              |
+| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                          |
+| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                               |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status mangal.service`, then run `mangal service install`.                                                 |
+| `restart-pending`                      | Run `mangal service restart` to switch to the newly installed version.                                                                         |
 
 For Mangal Connect issues, see [Mangal Connect troubleshooting](./mangal-connect-troubleshooting.md).
 

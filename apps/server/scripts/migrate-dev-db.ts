@@ -757,7 +757,9 @@ export const migrateDevDbCommand = Command.make(
     ),
     baseDir: Flag.String("base-dir").pipe(
       Flag.optional,
-      Flag.withDescription("Isolated .mangal directory. Defaults to the current worktree's .mangal."),
+      Flag.withDescription(
+        "Isolated .mangal directory. Defaults to the current worktree's .mangal.",
+      ),
     ),
     source: Flag.String("source").pipe(
       Flag.optional,

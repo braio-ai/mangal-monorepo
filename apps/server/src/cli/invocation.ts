@@ -100,7 +100,9 @@ export const resolveServerInstallation = Effect.gen(function* () {
       baseDir: linked[1] || "/",
     } satisfies ServerInstallation;
   }
-  const match = /^(.*)\/lib\/node_modules\/mangal\/(?:dist\/bin\.mjs|bin\/mangal\.mjs)$/.exec(entry);
+  const match = /^(.*)\/lib\/node_modules\/mangal\/(?:dist\/bin\.mjs|bin\/mangal\.mjs)$/.exec(
+    entry,
+  );
   if (!match) {
     const runner = detectCliRunner(entry);
     return runner === null

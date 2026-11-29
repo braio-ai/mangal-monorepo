@@ -35,11 +35,11 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 Use **one** source per machine (having both a native policy and a policy file prevents Mangal from starting):
 
-| OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
-| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **macOS**   | Device configuration profile for `ai.braio.mangal`                             | `/Library/Application Support/Mangal/policy.json` |
+| OS          | Native policy                                                                    | Policy file (admin-writable only)                 |
+| ----------- | -------------------------------------------------------------------------------- | ------------------------------------------------- |
+| **macOS**   | Device configuration profile for `ai.braio.mangal`                               | `/Library/Application Support/Mangal/policy.json` |
 | **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\Mangal\Mangal` | `C:\Program Files\Mangal\policy.json`             |
-| **Linux**   | —                                                                                 | `/etc/mangal/policy.json`                         |
+| **Linux**   | —                                                                                | `/etc/mangal/policy.json`                         |
 
 - **macOS profile**: Generate `macos/mangal.mobileconfig` with `mangal policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o ai.braio.mangal.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
 - **Windows GPO**: Generate `windows/mangal.admx` and `windows/en-US/mangal.adml` with `mangal policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Mangal**, set **Organization**, run `gpupdate /target:computer /force`, and restart Mangal.

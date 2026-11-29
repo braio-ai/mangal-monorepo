@@ -7,7 +7,11 @@ test(
   WEB,
   async ({ mangal, app, screen, browser }) => {
     const project = await mangal.project("demo");
-    const open = await mangal.thread({ project, title: "Keep this thread open", messages: ["first"] });
+    const open = await mangal.thread({
+      project,
+      title: "Keep this thread open",
+      messages: ["first"],
+    });
     await mangal.thread({ project, title: "Pin with keyboard", messages: ["first"] });
     await mangal.thread({ project, title: "Other card", messages: ["first"] });
     await mangal.open(open);

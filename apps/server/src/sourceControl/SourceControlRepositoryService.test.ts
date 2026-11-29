@@ -95,7 +95,9 @@ function layer(input: {
     Layer.provide(
       ServerConfig.layerTest(
         process.cwd(),
-        input.fileSystem ? "/tmp/mangal-source-control-repos" : { prefix: "mangal-source-control-repos-" },
+        input.fileSystem
+          ? "/tmp/mangal-source-control-repos"
+          : { prefix: "mangal-source-control-repos-" },
       ),
     ),
   );
@@ -368,7 +370,9 @@ it.effect("reports a Git LFS download as progress only while its partial files c
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "mangal-source-control-clone-lfs-" });
+    const parent = yield* fs.makeTempDirectoryScoped({
+      prefix: "mangal-source-control-clone-lfs-",
+    });
     const destinationPath = path.join(parent, "mangal");
     const incomplete = path.join(destinationPath, ".git", "lfs", "incomplete");
     const progress = yield* Queue.unbounded<GitCloneProgressLine>();

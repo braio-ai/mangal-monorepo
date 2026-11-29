@@ -115,7 +115,9 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("mangal"), entry("my-mangal")], "mangal")).toEqual({
+    expect(
+      getFilesystemBrowseTabCompletion([entry("mangal"), entry("my-mangal")], "mangal"),
+    ).toEqual({
       name: "mangal",
       isComplete: true,
     });
@@ -193,10 +195,12 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-mangal", "mangal", "cotton", "Mangal-old", ".mangal", "docs"].map((name) => ({
-    name,
-    fullPath: `~/code/${name}`,
-  }));
+  const entries = ["my-mangal", "mangal", "cotton", "Mangal-old", ".mangal", "docs"].map(
+    (name) => ({
+      name,
+      fullPath: `~/code/${name}`,
+    }),
+  );
   const names = (query: string) =>
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 

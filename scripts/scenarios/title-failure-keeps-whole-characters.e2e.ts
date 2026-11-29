@@ -25,7 +25,9 @@ test(
         return {
           fakeCodex: path.join(MANGAL_HOME, "bin/fake-codex"),
           settingsPath: path.join(MANGAL_HOME, "userdata/settings.json"),
-          originalSettings: yield* fs.readFileString(path.join(MANGAL_HOME, "userdata/settings.json")),
+          originalSettings: yield* fs.readFileString(
+            path.join(MANGAL_HOME, "userdata/settings.json"),
+          ),
         };
       }),
     );

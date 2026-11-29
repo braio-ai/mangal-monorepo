@@ -205,16 +205,28 @@ describe("DesktopLinuxUrlHandler", () => {
   });
 
   it.each([
-    { from: "Mangal-Code-0.1.8-x86_64.AppImage", to: "Mangal-Code-x86_64.AppImage", restored: true },
+    {
+      from: "Mangal-Code-0.1.8-x86_64.AppImage",
+      to: "Mangal-Code-x86_64.AppImage",
+      restored: true,
+    },
     {
       from: "Mangal-Code-0.1.9-nightly.20261110.4449-arm64.AppImage",
       to: "Mangal-Nightly-arm64.AppImage",
       restored: true,
     },
-    { from: "Mangal-Code-0.1.8-x86_64.AppImage", to: "Mangal-Code-0.1.9-x86_64.AppImage", restored: false },
+    {
+      from: "Mangal-Code-0.1.8-x86_64.AppImage",
+      to: "Mangal-Code-0.1.9-x86_64.AppImage",
+      restored: false,
+    },
     { from: "mangal.AppImage", to: "Mangal-Code-x86_64.AppImage", restored: false },
     { from: "Mangal-Code-x86_64.AppImage", to: "Mangal-Code-x86_64.AppImage", restored: false },
-    { from: "../Mangal-Code-0.1.8-x86_64.AppImage", to: "Mangal-Code-x86_64.AppImage", restored: false },
+    {
+      from: "../Mangal-Code-0.1.8-x86_64.AppImage",
+      to: "Mangal-Code-x86_64.AppImage",
+      restored: false,
+    },
   ])("finds the launch path an update from $from to $to removed", ({ from, to, restored }) => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;

@@ -823,7 +823,11 @@ export function summarizeToolGroup(
     count: group.entries.length,
     priority: summaryActionPriority(action),
     ...(group.mangalAction
-      ? summarizeMangalToolCalls(group.mangalAction, group.entries.map(mangalToolSummaryCall), resolve)
+      ? summarizeMangalToolCalls(
+          group.mangalAction,
+          group.entries.map(mangalToolSummaryCall),
+          resolve,
+        )
       : {
           label: toolGroupActionLabel(
             group.action,

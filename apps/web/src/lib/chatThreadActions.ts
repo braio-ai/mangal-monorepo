@@ -1,11 +1,6 @@
 import { scopeProjectRef } from "@mangal/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@mangal/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ModelSelection,
-  ProjectId,
-  ScopedProjectRef,
-} from "@mangal/contracts";
+import type { EnvironmentId, ModelSelection, ProjectId, ScopedProjectRef } from "@mangal/contracts";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

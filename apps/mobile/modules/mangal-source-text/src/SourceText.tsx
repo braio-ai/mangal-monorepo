@@ -50,7 +50,12 @@ export function SourceText({ style, children, nativeTextRef, ...props }: SourceT
   }
   return (
     <TextAncestorContext.Provider value={contextValue}>
-      <MangalSourceTextNativeComponent allowFontScaling selectable {...props} style={flattenedStyle}>
+      <MangalSourceTextNativeComponent
+        allowFontScaling
+        selectable
+        {...props}
+        style={flattenedStyle}
+      >
         {runs}
       </MangalSourceTextNativeComponent>
     </TextAncestorContext.Provider>

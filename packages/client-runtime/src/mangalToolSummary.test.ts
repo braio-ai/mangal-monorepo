@@ -55,7 +55,9 @@ describe("summarizeMangalToolCalls", () => {
 
   it("tells opened and merged pull requests from found ones and auto-merges", () => {
     const create = (created: boolean) => completed({ title: "t" }, { number: 1, created });
-    expect(summarizeMangalToolCalls("create-pr", [create(true)]).label).toBe("Opened 1 pull request");
+    expect(summarizeMangalToolCalls("create-pr", [create(true)]).label).toBe(
+      "Opened 1 pull request",
+    );
     expect(summarizeMangalToolCalls("create-pr", [create(false)]).label).toBe(
       "Found 1 open pull request",
     );
@@ -75,9 +77,9 @@ describe("summarizeMangalToolCalls", () => {
     expect(
       summarizeMangalToolCalls("merge-pr", [merge(true, "merged"), merge(true, "open")]).label,
     ).toBe("Merged 1 pull request, queued 1");
-    expect(summarizeMangalToolCalls("review-pr", [completed({ verdict: "approve" }, {})]).label).toBe(
-      "Reviewed 1 pull request",
-    );
+    expect(
+      summarizeMangalToolCalls("review-pr", [completed({ verdict: "approve" }, {})]).label,
+    ).toBe("Reviewed 1 pull request");
   });
 
   it("counts the checks a CI rerun restarted, and the ones the host refused", () => {
@@ -153,7 +155,10 @@ describe("summarizeMangalToolCalls", () => {
         ],
       }),
     );
-    const rerunEmpty = completed({}, compactMangalMcpToolOutput("mangal-code.ci_rerun", { checks: [] }));
+    const rerunEmpty = completed(
+      {},
+      compactMangalMcpToolOutput("mangal-code.ci_rerun", { checks: [] }),
+    );
     expect(summarizeMangalToolCalls("ci-rerun", [rerunMixed])).toEqual({
       label: "Re-ran 1 check, 1 refused",
       failedCount: 1,
@@ -188,7 +193,10 @@ describe("summarizeMangalToolCalls", () => {
   it("does not confuse a child's failure or wait timeout with failure of the orchestration call", () => {
     const failedChild = { taskId: "task-1", status: "failed", summary: "command not found" };
     expect(
-      summarizeMangalToolCalls("delegate", [completed({}, failedChild), completed({}, failedChild)]),
+      summarizeMangalToolCalls("delegate", [
+        completed({}, failedChild),
+        completed({}, failedChild),
+      ]),
     ).toEqual({
       label: "Delegated 1 task",
       failedCount: 0,
