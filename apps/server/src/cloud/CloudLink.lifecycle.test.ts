@@ -1265,7 +1265,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
         "not_linked",
       );
       // The address shows before any check passes.
-      expect(state.tunnelHostname).toBe("prod-abc.relay.mangal.braio.ai");
+      expect(state.tunnelHostname).toBe("prod-abc.relay-mangal.braio.ai");
     }).pipe(
       provideReleaseHarness({
         store,
@@ -1275,7 +1275,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
         connector: {
           pid: 123,
           readyConnections: 0,
-          hostname: "prod-abc.relay.mangal.braio.ai",
+          hostname: "prod-abc.relay-mangal.braio.ai",
           origin: null,
           protocol: null,
         },
