@@ -131,6 +131,10 @@ NodeTest.test("company, mailboxes and PostHog key", () => {
     ],
     ['"uuid": "snap-shot@t3.codes"', '"uuid": "snap-shot@mangal.braio.ai"'],
     [
+      "https://t3-task-cache.pinglabs.workers.dev/projects/t3code",
+      "https://mangal-task-cache.invalid/projects/mangal",
+    ],
+    [
       'withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m")',
       'withDefault("phc_REPLACE_WITH_MANGAL_POSTHOG_KEY")',
     ],
