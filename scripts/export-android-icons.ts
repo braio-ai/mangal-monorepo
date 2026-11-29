@@ -15,12 +15,13 @@ type IconVariant = "dev" | "nightly" | "prod";
 
 const ADAPTIVE_CANVAS = 432;
 const SPLASH_CANVAS = 1152;
-const TEXT = { x: 15.53, y: 37, width: 94.5, height: 57 };
-const WORDMARK_FRACTION = 0.48;
+// Mangal: bounds of the Braio mark in assets/*/app-icon.icon/Assets/text.svg.
+const TEXT = { x: 17.8125, y: 19.625, width: 91.8125, height: 89.375 };
+const WORDMARK_FRACTION = 0.44; // Mangal: the square-ish mark must clear the round safe zone
 const COMPOSER_CANVAS_PT = 1024;
 const SVG_DENSITY = 300;
 const OUTPUT_DIRECTORY = "apps/mobile/assets";
-const PRODUCTION_BACKGROUND_COLOR = "#000000";
+const PRODUCTION_BACKGROUND_COLOR = "#411995";
 
 export class AndroidIconRenderError extends Schema.TaggedError<AndroidIconRenderError>()(
   "AndroidIconRenderError",
@@ -96,19 +97,26 @@ const renderForeground = Effect.fn("androidIcons.renderForeground")(function* (
   );
 });
 
+const renderDevelopmentMarker = Effect.fn("androidIcons.renderDevelopmentMarker")(function* (
+  repositoryRoot: string,
+  size: number,
+) {
+  const annotations = yield* readLayerSource(repositoryRoot, "dev", "annotations.svg");
+  const defs = annotations.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? "";
+  const body = annotations.replace(/^[\s\S]*?<\/defs>/, "").replace(/<\/svg>\s*$/, "");
+  return yield* rasterize(
+    "dev-annotations",
+    canvasSvg(size, `${defs}<g transform="${wordmarkTransform(size)}">${body}</g>`),
+    size,
+  );
+});
+
+// Mangal: the DEV marker sits on top of the mark, so it joins the splash after the foreground;
+// the launcher's foreground is shared across variants, so its dev background stays plain.
 const renderDevelopmentBackground = Effect.fn("androidIcons.renderDevelopmentBackground")(
   function* (repositoryRoot: string, size: number) {
-    const annotations = yield* readLayerSource(repositoryRoot, "dev", "annotations.svg");
-    const defs = annotations.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? "";
-    const body = annotations.replace(/^[\s\S]*?<\/defs>/, "").replace(/<\/svg>\s*$/, "");
     const paper = yield* readLayerSource(repositoryRoot, "dev", "background.svg");
-    const background = yield* rasterize("dev-background", fullBleed(paper), size);
-    const overlay = yield* rasterize(
-      "dev-annotations",
-      canvasSvg(size, `${defs}<g transform="${wordmarkTransform(size)}">${body}</g>`),
-      size,
-    );
-    return yield* composite("dev-background", background, [{ input: overlay }]);
+    return yield* rasterize("dev-background", fullBleed(paper), size);
   },
 );
 
@@ -180,7 +188,11 @@ const renderSplashIcon = Effect.fn("androidIcons.renderSplashIcon")(function* (
 ) {
   const background = yield* renderBackground(repositoryRoot, variant, SPLASH_CANVAS);
   const foreground = yield* renderForeground(repositoryRoot, SPLASH_CANVAS);
-  return yield* composite(`${variant}-splash`, background, [{ input: foreground }]);
+  const marker =
+    variant === "dev"
+      ? [{ input: yield* renderDevelopmentMarker(repositoryRoot, SPLASH_CANVAS) }]
+      : [];
+  return yield* composite(`${variant}-splash`, background, [{ input: foreground }, ...marker]);
 });
 
 const exportAndroidIcons = Effect.gen(function* () {
