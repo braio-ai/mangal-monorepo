@@ -54,6 +54,9 @@ mkdir -p "$wt/fork"
 echo "$sha" > "$wt/fork/UPSTREAM_SHA"
 # Rebranding changes patch files and package names; refresh only the lockfile hashes/order.
 (cd "$wt" && pnpm install --lockfile-only --ignore-scripts >/dev/null)
+# Rebranded messages get new GT hash keys; move translations to them (needs gt installed).
+(cd "$wt" && pnpm install --frozen-lockfile --ignore-scripts --prefer-offline >/dev/null)
+node "$repo/fork/rekey-i18n.mjs" "$wt"
 
 git -C "$wt" add -A
 if git -C "$wt" diff --cached --quiet; then

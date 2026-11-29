@@ -48,6 +48,10 @@ Left untouched on purpose:
 
 If you change a rule, rerun the tests and do a sync, so that `upstream-mangal` is regenerated with the new rule.
 
+## Translation keys
+
+GT catalogs key each message by a hash of its English text, so a rebranded message gets a new key. After rebranding, `fork/rekey-i18n.mjs` regenerates each app's `en.json` from source and moves every locale translation to the new key of the same message. `pnpm i18n:check` should pass after every sync.
+
 ## Not imported from upstream
 
 `README.md`, `TRADEMARK.md`, `SECURITY.md` and `.github/SECURITY.md` are not imported. Mangal keeps its own versions of these on `main`.
