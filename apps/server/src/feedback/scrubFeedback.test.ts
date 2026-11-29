@@ -17,9 +17,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "known values only as whole words",
-      "mangal_feedback failed for mangal and Bob, not bobcat",
-      ["mangal", "Bob", "x"],
-      "mangal_feedback failed for mangal and [redacted], not bobcat",
+      "q7_feedback failed for q7 and Bob, not bobcat",
+      ["q7", "Bob", "x"],
+      "q7_feedback failed for q7 and [redacted], not bobcat",
     ],
     [
       "URLs with credentials before emails inside them",
@@ -142,10 +142,10 @@ describe("scrubFeedback", () => {
       'Opened [redacted]\nand "[redacted]" then',
     ],
     [
-      "a two-letter username such as mangal",
-      "mangal thread send failed for mangal",
-      ["mangal"],
-      "mangal thread send failed for mangal",
+      "a two-letter username such as q7",
+      "q7 thread send failed for q7",
+      ["q7"],
+      "q7 thread send failed for q7",
     ],
     ["a 1,200-character adversarial path", `/a/b${" x/".repeat(398)}`, [], "[redacted]"],
   ])("scrubs %s", (_, text, sensitive, expected) => {

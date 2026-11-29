@@ -171,10 +171,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
         assert.include(identity.desktopEntry ?? "", "Name=Mangal (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/mangal;");
-        assert.include(
-          identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/ai.braio.Mangal.desktop.png",
-        );
+        assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/ai.braio.Mangal.desktop.png");
         assert.equal(
           copyFileSyncMock.mock.calls.length,
           0,
@@ -194,7 +191,9 @@ describe("DesktopPreReadyPlatform", () => {
       vi.stubEnv("VITE_DEV_SERVER_URL", "");
       getSwitchValueMock.mockReturnValue("");
       const entryPath = "/xdg/applications/ai.braio.Mangal.desktop";
-      const files = new Map([[entryPath, "Exec=/Applications/Mangal-Code-0.1.8-x86_64.AppImage %U\n"]]);
+      const files = new Map([
+        [entryPath, "Exec=/Applications/Mangal-Code-0.1.8-x86_64.AppImage %U\n"],
+      ]);
       readFileSyncMock.mockImplementation((path: string) => files.get(path) ?? "{}");
       writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
         files.set(path, String(contents));
@@ -239,7 +238,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                MANGAL_DESKTOP_LAUNCHER_PATH: " /opt/Mangal/mangal ",
+                MANGAL_DESKTOP_LAUNCHER_PATH: " /opt/Mangal App/mangal ",
               }),
             ),
           ),
@@ -247,7 +246,7 @@ describe("DesktopPreReadyPlatform", () => {
         const entry = writeFileSyncMock.mock.calls.find(
           ([path]) => path === "/xdg/applications/ai.braio.Mangal.desktop",
         )?.[1];
-        assert.include(entry, 'Exec="/opt/Mangal/mangal" %U');
+        assert.include(entry, 'Exec="/opt/Mangal App/mangal" %U');
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });

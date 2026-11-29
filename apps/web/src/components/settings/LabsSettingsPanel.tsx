@@ -153,6 +153,7 @@ function GuestLinksRow() {
       settingKeys={["guestSharingEnabled"]}
       // Turning guest links off still works without Mangal Connect.
       managed={settings.guestSharingEnabled ? undefined : connectDenial}
+      // oxlint-disable-next-line mangal/max-settings-description-length -- upstream copy; "Mangal" is longer than "T3", rewording would drop its translations
       description={
         <T>
           Share a thread with a guest who watches it live in a browser and sends messages you

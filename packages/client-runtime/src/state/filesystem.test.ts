@@ -115,7 +115,9 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("mangal"), entry("my-mangal")], "mangal")).toEqual({
+    expect(
+      getFilesystemBrowseTabCompletion([entry("mangal"), entry("my-mangal")], "mangal"),
+    ).toEqual({
       name: "mangal",
       isComplete: true,
     });
@@ -192,22 +194,25 @@ describe("browse navigation", () => {
   });
 });
 
+// Mangal: upstream named these entries "t3code"; s3code keeps the "code" and digit the cases rely on.
 describe("browse entry filtering", () => {
-  const entries = ["my-mangal", "mangal", "cotton", "Mangal-old", ".mangal", "docs"].map((name) => ({
-    name,
-    fullPath: `~/code/${name}`,
-  }));
+  const entries = ["my-s3code", "s3code", "cotton", "S3Code-old", ".s3code", "docs"].map(
+    (name) => ({
+      name,
+      fullPath: `~/code/${name}`,
+    }),
+  );
   const names = (query: string) =>
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("keeps every visible entry in order for an empty query", () => {
-    expect(names("")).toEqual(["my-mangal", "mangal", "cotton", "Mangal-old", "docs"]);
+    expect(names("")).toEqual(["my-s3code", "s3code", "cotton", "S3Code-old", "docs"]);
   });
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["mangal", "Mangal-old", "my-mangal"]);
-    expect(names("t3c")).toEqual(["mangal", "Mangal-old", "my-mangal"]);
-    expect(names("tcd")).toEqual(["mangal", "Mangal-old", "my-mangal"]);
+    expect(names("code")).toEqual(["s3code", "S3Code-old", "my-s3code"]);
+    expect(names("s3c")).toEqual(["s3code", "S3Code-old", "my-s3code"]);
+    expect(names("scd")).toEqual(["s3code", "S3Code-old", "my-s3code"]);
     expect(names("xyz")).toEqual([]);
   });
 
@@ -223,8 +228,8 @@ describe("browse entry filtering", () => {
   });
 
   it("shows dot folders only when the query starts with a dot", () => {
-    expect(names("mangal")).not.toContain(".mangal");
-    expect(filterFilesystemBrowseEntries(entries, ".mangal")).toEqual({
+    expect(names("s3code")).not.toContain(".s3code");
+    expect(filterFilesystemBrowseEntries(entries, ".s3code")).toEqual({
       visibleEntries: [entries[4]],
       exactEntry: entries[4],
     });

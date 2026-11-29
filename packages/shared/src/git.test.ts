@@ -363,9 +363,8 @@ describe("isTemporaryWorktreeBranch", () => {
     expect(isTemporaryWorktreeBranch("mangal/deadbeef")).toBe(true);
     expect(isTemporaryWorktreeBranch("mangal-deadbeef")).toBe(true);
     expect(isTemporaryWorktreeBranch("mangal/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(true);
-    expect(
-      isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12`),
-    ).toBe(false);
+    // Mangal: upstream's legacy `t3code/` and current `t3/` prefixes both rebrand to `mangal`, so
+    // the "current prefix + UUID is not legacy" case upstream checks here cannot be told apart.
   });
 
   it("rejects UUID-shaped refs that are not RFC 4122 v4", () => {
