@@ -41,7 +41,7 @@ const REGEX_FORMS = [[/t3\[-_ \]\?code/g, "mangal(?:[-_]code|(?=__|[.:/ ]|$))"]]
 const LITERALS = [
   ["com.t3tools.t3code", "ai.braio.mangal"],
   ["com.t3tools", "ai.braio"],
-  ["t3coderelay.com", `relay.${DOMAIN}`],
+  ["t3coderelay.com", "relay-mangal.braio.ai"],
   ["t3tools.com", "braio.ai"],
   ["app.t3.codes", `app.${DOMAIN}`],
   ["t3.codes", DOMAIN],
