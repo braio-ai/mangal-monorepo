@@ -65,9 +65,9 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
   const providers = props.providers ?? [
     // oxlint-disable-next-line mangal/no-untranslated-copy -- widget fallback until the app publishes translated text
     { name: "Codex", detail: "Open Mangal to connect", windows: [], expiresAt: 0, totalWindows: 0 },
-    // oxlint-disable-next-line mangal/no-untranslated-copy -- widget fallback until the app publishes translated text
     {
       name: "Claude",
+      // oxlint-disable-next-line mangal/no-untranslated-copy -- widget fallback until the app publishes translated text
       detail: "Open Mangal to connect",
       windows: [],
       expiresAt: 0,
