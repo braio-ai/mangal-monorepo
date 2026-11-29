@@ -103,6 +103,10 @@ NodeTest.test("upstream issue links become plain text outside tests", () => {
   );
   NodeAssert.equal(drop("Since pingdotgg/t3code#24813, links"), "Since upstream #24813, links");
   NodeAssert.equal(
+    rebrandText(String.raw`/^(?:x |pingdotgg\/t3code#\d+$)/`),
+    String.raw`/^(?:x |upstream #\d+$)/`,
+  );
+  NodeAssert.equal(
     drop(
       "// Node issue: x\n// Workaround PR: https://github.com/pingdotgg/t3code/pull/25825\nconst a = 1;\n",
     ),
