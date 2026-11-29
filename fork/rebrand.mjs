@@ -6,7 +6,12 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-const DOMAIN = "mangal.braio.ai";
+// Cloudflare serves only third-level names under braio.ai, so every upstream host flattens to one
+// label: `nightly.app.t3.codes` -> `nightly-app-mangal.braio.ai`, `t3.codes` -> `mangal.braio.ai`.
+const HOST_ZONES = [
+  ["t3coderelay.com", "relay-mangal", "braio.ai"],
+  ["t3.codes", "mangal", "braio.ai"],
+];
 
 // Never rewritten: third-party code and legal notices (MIT requires keeping them).
 const SKIP_CONTENT = [
@@ -41,10 +46,7 @@ const REGEX_FORMS = [[/t3\[-_ \]\?code/g, "mangal(?:[-_]code|(?=__|[.:/ ]|$))"]]
 const LITERALS = [
   ["com.t3tools.t3code", "ai.braio.mangal"],
   ["com.t3tools", "ai.braio"],
-  ["t3coderelay.com", "relay-mangal.braio.ai"],
   ["t3tools.com", "braio.ai"],
-  ["app.t3.codes", `app.${DOMAIN}`],
-  ["t3.codes", DOMAIN],
   ["t3.tools", "braio.ai"],
   ["T3 Tools", "Braio AI"],
   ["@t3tools", "@mangal"],
@@ -63,6 +65,41 @@ const LITERAL_RES = LITERALS.flatMap(([from, to]) => {
     ]);
   return pairs;
 });
+
+const shapeCase = (m, to) =>
+  m === m.toUpperCase() && m !== m.toLowerCase() ? to.toUpperCase() : to;
+// Escaped (`preview\.t3\.codes`) first, then plain; subdomain labels join with "-".
+const HOST_RES = HOST_ZONES.flatMap(([zone, label, apex]) =>
+  [
+    ["\\\\\\.", "\\."], // regex `\\\.` = a backslash then a dot
+    ["\\.", "."],
+  ].map(([dot, out]) => {
+    const z = zone.split(".").map(escapeRe).join(dot);
+    // A lone leading dot (`prod-[a-z0-9]+\.t3coderelay\.com`, `*.t3.codes`) joins as "-" too.
+    const re = new RegExp(
+      `((?:[A-Za-z0-9-]+${dot})*[A-Za-z0-9-]+${dot}|${dot})?${z}(?![A-Za-z0-9-])`,
+      "gi",
+    );
+    return [
+      re,
+      (m, sub = "") => {
+        const subLabels = sub ? sub.slice(0, -out.length).split(out).join("-") + "-" : "";
+        return shapeCase(m, `${subLabels}${label}${out}${apex.split(".").join(out)}`);
+      },
+    ];
+  }),
+);
+
+// Links to upstream issues, PRs and discussions would point at the wrong tracker after the rename,
+// so outside tests they become plain text: `[text](url)` -> `text`, a bare link or ref -> `upstream #N`.
+const UPSTREAM_ITEM = String.raw`https?://github\.com/pingdotgg/t3code/(?:issues|pull|discussions)/(\d+)[^\s)"'\]>]*`;
+const UPSTREAM_LINKS = [
+  [new RegExp(String.raw`\[([^\]\n]*)\]\(${UPSTREAM_ITEM}\)`, "g"), (_, text) => text],
+  [new RegExp(`<?${UPSTREAM_ITEM}>?`, "g"), (_, n) => `upstream #${n}`],
+  [/\bpingdotgg\/t3code#(\d+)/g, (_, n) => `upstream #${n}`],
+];
+const IS_TEST =
+  /(^|\/)(__tests__|fixtures|testkit|testing)\/|\.(test|spec|e2e)\.[cm]?[jt]sx?$|_test\.go$/;
 
 // GitHub owners compare case-insensitively, so keep the case shape: PingDotGG -> Braio-AI.
 const OWNER = [
@@ -168,17 +205,19 @@ export function rebrandTokens(s, wordsOnly = false) {
   return out;
 }
 
-export function rebrandText(text, { wordsOnly = false, baked = null } = {}) {
+export function rebrandText(
+  text,
+  { wordsOnly = false, baked = null, dropUpstreamLinks = false } = {},
+) {
   const kept = [];
   let s = text;
+  if (dropUpstreamLinks) for (const [re, to] of UPSTREAM_LINKS) s = s.replace(re, to);
   const hide = (m) => `\u0000${kept.push(m) - 1}\u0000`;
   for (const re of PROTECT) s = s.replace(re, hide);
   if (baked) s = s.replace(baked, hide);
   for (const [re, to] of REGEX_FORMS) s = s.replace(re, to);
-  for (const [re, to] of LITERAL_RES)
-    s = s.replace(re, (m) =>
-      m === m.toUpperCase() && m !== m.toLowerCase() ? to.toUpperCase() : to,
-    );
+  for (const [re, to] of HOST_RES) s = s.replace(re, to);
+  for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
   s = rebrandTokens(s, wordsOnly);
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => kept[Number(n)]);
@@ -229,7 +268,8 @@ export function rebrandTree(root) {
     if (isBinary(buf)) continue;
     const text = buf.toString("utf8");
     const wordsOnly = BRAND_WORDS_ONLY.some((re) => re.test(rel));
-    const next = rebrandText(text, { wordsOnly, baked: baked?.re ?? null });
+    const dropUpstreamLinks = !IS_TEST.test(rel);
+    const next = rebrandText(text, { wordsOnly, baked: baked?.re ?? null, dropUpstreamLinks });
     if (next === text) continue;
     // Two different upstream identifiers in one file that end up identical = likely shadowing bug.
     const local = new Map();

@@ -26,15 +26,19 @@ Both branches are renamed the same way, so conflicts only appear where Mangal an
 
 `fork/rebrand.mjs` is deterministic. Its rules are tested in `fork/rebrand.test.mjs` (`node --test fork/rebrand.test.mjs`).
 
-| Upstream                                                                             | Mangal                                                            |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| `T3 Code`, `T3Code`, `t3code`, `T3CODE_*`                                            | `Mangal`, `mangal`, `MANGAL_*`                                    |
-| `t3-code`, `t3_code` (MCP server id)                                                 | `mangal-code`, `mangal_code`                                      |
-| `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`) | `Mangal`, `mangal`, `MANGAL`                                      |
-| `@t3tools/*`                                                                         | `@mangal/*`                                                       |
-| `com.t3tools.t3code`                                                                 | `ai.braio.mangal`                                                 |
-| `t3.codes`, `app.t3.codes`, `t3coderelay.com`                                        | `mangal.braio.ai`, `app.mangal.braio.ai`, `relay-mangal.braio.ai` |
-| `pingdotgg/t3code`                                                                   | `braio-ai/mangal`                                                 |
+| Upstream                                                                                         | Mangal                                                                                                                            |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `T3 Code`, `T3Code`, `t3code`, `T3CODE_*`                                                        | `Mangal`, `mangal`, `MANGAL_*`                                                                                                    |
+| `t3-code`, `t3_code` (MCP server id)                                                             | `mangal-code`, `mangal_code`                                                                                                      |
+| `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`)             | `Mangal`, `mangal`, `MANGAL`                                                                                                      |
+| `@t3tools/*`                                                                                     | `@mangal/*`                                                                                                                       |
+| `com.t3tools.t3code`                                                                             | `ai.braio.mangal`                                                                                                                 |
+| `t3.codes`, `app.t3.codes`, `nightly.app.t3.codes`, `t3coderelay.com`, `prod-a1.t3coderelay.com` | `mangal.braio.ai`, `app-mangal.braio.ai`, `nightly-app-mangal.braio.ai`, `relay-mangal.braio.ai`, `prod-a1-relay-mangal.braio.ai` |
+| `pingdotgg/t3code`                                                                               | `braio-ai/mangal`                                                                                                                 |
+
+Hosts stay one label under `braio.ai`, because Cloudflare covers only third-level names there. Subdomain labels join with `-`.
+
+Outside tests, links to upstream issues, PRs and discussions become plain text: `[text](…/pull/N)` → `text`, and a bare link or `pingdotgg/t3code#N` → `upstream #N`. Tests keep their sample URLs (now `braio-ai/mangal`), because parsers use them as input.
 
 The MCP server id keeps `-code` on purpose. Upstream's tools are named `t3_*`, so if the server were plain `mangal`, parsers would read the tool `mangal_queue` as server `mangal` plus tool `queue`.
 
