@@ -72,7 +72,7 @@ const TelemetryEnvConfig = Config.all({
     Config.withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m"),
   ),
   ingestHost: Config.String("MANGAL_TELEMETRY_HOST").pipe(
-    Config.withDefault("https://ingest.mangal.braio.ai"),
+    Config.withDefault("https://ingest-mangal.braio.ai"),
   ),
   enabled: Config.Boolean("MANGAL_TELEMETRY_ENABLED").pipe(Config.option),
   flushBatchSize: Config.Number("MANGAL_TELEMETRY_FLUSH_BATCH_SIZE").pipe(Config.withDefault(20)),

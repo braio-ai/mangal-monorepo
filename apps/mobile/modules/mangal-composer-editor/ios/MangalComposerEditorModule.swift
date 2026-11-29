@@ -6,7 +6,7 @@ enum MangalComposerClipboard {
 
   // Pasted thread links become chips in JS; packages/shared/src/threadLinks.ts parses them.
   static func hasThreadLink(_ text: String) -> Bool {
-    text.contains("mangal-thread://v2/") || text.contains("https://app.mangal.braio.ai/threads/")
+    text.contains("mangal-thread://v2/") || text.contains("https://app-mangal.braio.ai/threads/")
   }
 
   static func write(text: String, fragment: String) {

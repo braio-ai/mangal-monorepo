@@ -10,4 +10,4 @@ Choose **Mangal** in **System Settings → Desktop & Dock → Default web browse
 
 - If the active thread has its browser panel open, the link opens as a new tab there; otherwise Mangal opens a new no-project thread with the browser panel maximized so you can ask an agent about the page right away.
 - Pull request links for connected projects open in the PR view (when **Open pull requests in Mangal** is enabled).
-- [Prompt links](./prompt-links.md) to `app.mangal.braio.ai` open as a draft.
+- [Prompt links](./prompt-links.md) to `app-mangal.braio.ai` open as a draft.

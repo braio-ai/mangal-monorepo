@@ -29,7 +29,7 @@ export const config: VercelConfig = {
   redirects: [
     {
       source: "/app",
-      destination: "https://app.mangal.braio.ai",
+      destination: "https://app-mangal.braio.ai",
       permanent: true,
     },
     // One QR code in the desktop app serves both stores. iPadOS reports a Mac, so it gets /download.

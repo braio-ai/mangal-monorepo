@@ -11,7 +11,7 @@ import org.json.JSONArray
 internal object MangalComposerClipboard {
   // Pasted thread links become chips in JS; packages/shared/src/threadLinks.ts parses them.
   fun hasThreadLink(text: String): Boolean =
-    text.contains("mangal-thread://v2/") || text.contains("https://app.mangal.braio.ai/threads/")
+    text.contains("mangal-thread://v2/") || text.contains("https://app-mangal.braio.ai/threads/")
 
   // Clipboard bridges can echo our text back without its HTML context metadata.
   private var copiedContext: Pair<String, String>? = null
