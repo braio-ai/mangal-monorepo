@@ -7,13 +7,13 @@ const cases = [
   ["T3 Code desktop", "Mangal desktop"],
   ["@t3tools/contracts", "@mangal/contracts"],
   ["com.t3tools.t3code.dev", "ai.braio.mangal.dev"],
-  ["https://app.t3.codes/x", "https://app.mangal.braio.ai/x"],
+  ["https://app.t3.codes/x", "https://app-mangal.braio.ai/x"],
   ["github.com/pingdotgg/t3code.git", "github.com/braio-ai/mangal.git"],
   [
     "/^(?:mcp[-_]{1,2})?t3[-_ ]?code(?:__|[-_.:/ ])/i t3[-_]code[-_]direct",
     "/^(?:mcp[-_]{1,2})?mangal(?:[-_]code|(?=__|[.:/ ]|$))(?:__|[-_.:/ ])/i mangal[-_]code[-_]direct",
   ],
-  ["/^https:\\/\\/preview\\.t3\\.codes\\//", "/^https:\\/\\/preview\\.mangal\\.braio\\.ai\\//"],
+  ["/^https:\\/\\/preview\\.t3\\.codes\\//", "/^https:\\/\\/preview-mangal\\.braio\\.ai\\//"],
   ["  T3   Code ", "  Mangal "],
   ["t3 code", "mangal"],
   ["T3CODE_HOME T3_HOME HAS_T3", "MANGAL_HOME MANGAL_HOME HAS_MANGAL"],
@@ -47,12 +47,12 @@ const cases = [
   ],
   [
     "https://prod-a1.t3coderelay.com/mcp /^prod-[a-z0-9]+\\.t3coderelay\\.com$/ https://t3tools.com",
-    "https://prod-a1.relay-mangal.braio.ai/mcp /^prod-[a-z0-9]+\\.relay-mangal\\.braio\\.ai$/ https://braio.ai",
+    "https://prod-a1-relay-mangal.braio.ai/mcp /^prod-[a-z0-9]+-relay-mangal\\.braio\\.ai$/ https://braio.ai",
   ],
   ["urn%3At3%3Aparams urn:t3:params", "urn%3Amangal%3Aparams urn:mangal:params"],
   [
     "https://CLERK.T3.CODES./v1 com\\.t3tools\\.t3code\\.webauthn name=T3%20Code",
-    "https://CLERK.MANGAL.BRAIO.AI./v1 ai\\.braio\\.mangal\\.webauthn name=Mangal",
+    "https://CLERK-MANGAL.BRAIO.AI./v1 ai\\.braio\\.mangal\\.webauthn name=Mangal",
   ],
   [
     "com.t3tools.T3Code.png com.t3tools.t3code.png client_label=T3+Code+Mobile",
@@ -74,6 +74,42 @@ const cases = [
 
 NodeTest.test("rebrand rules", () => {
   for (const [input, want] of cases) NodeAssert.equal(rebrandText(input), want ?? input, input);
+});
+
+NodeTest.test("hosts flatten to one label under braio.ai", () => {
+  for (const [input, want] of [
+    [
+      "https://t3.codes https://relay.t3.codes ingest.t3.codes",
+      "https://mangal.braio.ai https://relay-mangal.braio.ai ingest-mangal.braio.ai",
+    ],
+    [
+      "nightly.app.t3.codes ${branch}-nightly.app.t3.codes legal@t3.codes",
+      "nightly-app-mangal.braio.ai ${branch}-nightly-app-mangal.braio.ai legal@mangal.braio.ai",
+    ],
+    ["t3coderelay.com other.t3coderelay.com", "relay-mangal.braio.ai other-relay-mangal.braio.ai"],
+  ])
+    NodeAssert.equal(rebrandText(input), want, input);
+});
+
+NodeTest.test("upstream issue links become plain text outside tests", () => {
+  const drop = (t) => rebrandText(t, { dropUpstreamLinks: true });
+  NodeAssert.equal(
+    drop("see [#25661](https://github.com/pingdotgg/t3code/pull/25661) here"),
+    "see #25661 here",
+  );
+  NodeAssert.equal(
+    drop('{"pr":"https://github.com/pingdotgg/t3code/pull/38356/files"}'),
+    '{"pr":"upstream #38356"}',
+  );
+  NodeAssert.equal(drop("Since pingdotgg/t3code#24813, links"), "Since upstream #24813, links");
+  NodeAssert.equal(
+    drop("https://github.com/pingdotgg/t3code/releases"),
+    "https://github.com/braio-ai/mangal/releases",
+  );
+  NodeAssert.equal(
+    rebrandText("https://github.com/pingdotgg/t3code/pull/42"),
+    "https://github.com/braio-ai/mangal/pull/42",
+  );
 });
 
 NodeTest.test("names baked into binaries stay", () => {
