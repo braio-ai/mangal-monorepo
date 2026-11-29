@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   s.version = '1.0.0'
   s.summary = 'Webview whose localhost is another Mangal environment.'
   s.description = "Loads an environment's loopback pages on the device through the server's preview tunnel, keeping their localhost origin."
-  s.author = 'Braio AI'
+  s.author = 'Braio'
   s.homepage = 'https://braio.ai'
   s.platform = :ios, '18.0'
   s.source = { :path => '.' }
