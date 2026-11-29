@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   s.version        = '1.0.0'
   s.summary        = 'Native UIKit controls for Mangal mobile.'
   s.description    = 'UIKit-backed controls that match native iOS navigation chrome.'
-  s.author         = 'Braio AI'
+  s.author         = 'Braio'
   s.homepage       = 'https://braio.ai'
   s.platforms      = {
     :ios => '18.0',

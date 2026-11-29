@@ -69,7 +69,7 @@ function retryDelayMs(failures: number, random: number): number {
 
 const TelemetryEnvConfig = Config.all({
   ingestKey: Config.String("MANGAL_TELEMETRY_KEY").pipe(
-    Config.withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m"),
+    Config.withDefault("phc_REPLACE_WITH_MANGAL_POSTHOG_KEY"),
   ),
   ingestHost: Config.String("MANGAL_TELEMETRY_HOST").pipe(
     Config.withDefault("https://ingest-mangal.braio.ai"),
