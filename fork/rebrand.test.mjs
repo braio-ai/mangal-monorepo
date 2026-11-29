@@ -47,7 +47,7 @@ const cases = [
   ],
   [
     "https://prod-a1.t3coderelay.com/mcp /^prod-[a-z0-9]+\\.t3coderelay\\.com$/ https://t3tools.com",
-    "https://prod-a1.relay.mangal.braio.ai/mcp /^prod-[a-z0-9]+\\.relay\\.mangal\\.braio\\.ai$/ https://braio.ai",
+    "https://prod-a1.relay-mangal.braio.ai/mcp /^prod-[a-z0-9]+\\.relay-mangal\\.braio\\.ai$/ https://braio.ai",
   ],
   ["urn%3At3%3Aparams urn:t3:params", "urn%3Amangal%3Aparams urn:mangal:params"],
   [

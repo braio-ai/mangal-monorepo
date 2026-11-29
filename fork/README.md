@@ -33,7 +33,7 @@ Both branches are renamed the same way, so conflicts only appear where Mangal an
 | `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`) | `Mangal`, `mangal`, `MANGAL`                                      |
 | `@t3tools/*`                                                                         | `@mangal/*`                                                       |
 | `com.t3tools.t3code`                                                                 | `ai.braio.mangal`                                                 |
-| `t3.codes`, `app.t3.codes`, `t3coderelay.com`                                        | `mangal.braio.ai`, `app.mangal.braio.ai`, `relay.mangal.braio.ai` |
+| `t3.codes`, `app.t3.codes`, `t3coderelay.com`                                        | `mangal.braio.ai`, `app.mangal.braio.ai`, `relay-mangal.braio.ai` |
 | `pingdotgg/t3code`                                                                   | `braio-ai/mangal`                                                 |
 
 The MCP server id keeps `-code` on purpose. Upstream's tools are named `t3_*`, so if the server were plain `mangal`, parsers would read the tool `mangal_queue` as server `mangal` plus tool `queue`.
