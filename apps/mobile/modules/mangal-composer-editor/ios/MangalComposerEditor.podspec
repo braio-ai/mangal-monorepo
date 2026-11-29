@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   s.version        = '1.0.0'
   s.summary        = 'Native attributed composer editor for Mangal mobile.'
   s.description    = 'UIKit-backed rich text composer with atomic skill and file tokens.'
-  s.author         = 'Braio AI'
+  s.author         = 'Braio'
   s.homepage       = 'https://braio.ai'
   s.platforms      = {
     :ios => '16.4',

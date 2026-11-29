@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.description = 'Runs the @pierre/highlights lexers, compiled from WebAssembly to C with wasm2c.'
   s.homepage = 'https://braio.ai'
   s.license = { :type => 'UNLICENSED' }
-  s.author = { 'Braio AI' => 'hello@braio.ai' }
+  s.author = { 'Braio' => 'team@braio.ai' }
   s.platforms = { :ios => min_ios_version_supported }
   s.source = { :path => '.' }
   s.source_files = 'cpp/**/*.{c,cpp,h,hpp,inc}', 'Vendor/**/*.{c,h,inc}'

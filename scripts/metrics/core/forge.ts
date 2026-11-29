@@ -247,7 +247,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
             committedDate: at(500 - index),
             parents: { totalCount: 1 },
             authors: {
-              nodes: [{ name: "Bench", email: "bench@mangal.braio.ai", user: { login: OWNER } }],
+              nodes: [{ name: "Bench", email: "team@braio.ai", user: { login: OWNER } }],
             },
           },
         })),
@@ -559,7 +559,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
     yield* git(["add", "."]);
     yield* git([
       "-c",
-      "user.email=bench@mangal.braio.ai",
+      "user.email=team@braio.ai",
       "-c",
       "user.name=bench",
       "commit",
@@ -599,7 +599,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
     const git = (args: ReadonlyArray<string>) => run("git", ["--git-dir", bare, ...args]);
     const commit = (yield* git([
       "-c",
-      "user.email=bench@mangal.braio.ai",
+      "user.email=team@braio.ai",
       "-c",
       "user.name=bench",
       "commit-tree",
