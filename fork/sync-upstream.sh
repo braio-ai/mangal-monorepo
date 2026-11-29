@@ -15,7 +15,6 @@ REF="${1:-main}"
 # Upstream paths we never import. Mangal owns its own versions of these on main.
 EXCLUDES=(
   .git
-  .task-cache.json
   README.md
   TRADEMARK.md
   SECURITY.md
