@@ -379,7 +379,9 @@ export async function runAcpMcpCliFastPath(
   const endpoint = process.env.MANGAL_ACP_MCP_ENDPOINT;
   const authorization = process.env.MANGAL_ACP_MCP_AUTHORIZATION;
   if (endpoint === undefined || authorization === undefined) {
-    process.stderr.write(`${command} requires MANGAL_ACP_MCP_ENDPOINT and MANGAL_ACP_MCP_AUTHORIZATION.\n`);
+    process.stderr.write(
+      `${command} requires MANGAL_ACP_MCP_ENDPOINT and MANGAL_ACP_MCP_AUTHORIZATION.\n`,
+    );
     process.exitCode = 2;
     return;
   }

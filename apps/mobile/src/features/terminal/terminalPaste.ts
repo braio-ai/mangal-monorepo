@@ -1,8 +1,4 @@
-import {
-  chunkTerminalWrite,
-  terminalWritePhase,
-  type TerminalWriteInput,
-} from "@mangal/contracts";
+import { chunkTerminalWrite, terminalWritePhase, type TerminalWriteInput } from "@mangal/contracts";
 
 import { encodeTerminalPaste } from "./terminalInput";
 

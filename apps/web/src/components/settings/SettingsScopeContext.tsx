@@ -1,4 +1,8 @@
-import { type EnvironmentId, MANGAL_PROJECT_FILE_NAME, type MangalProjectFile } from "@mangal/contracts";
+import {
+  type EnvironmentId,
+  MANGAL_PROJECT_FILE_NAME,
+  type MangalProjectFile,
+} from "@mangal/contracts";
 import { parseMangalProjectFile } from "@mangal/shared/mangalProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";

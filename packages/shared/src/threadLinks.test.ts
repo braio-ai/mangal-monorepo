@@ -97,7 +97,9 @@ describe("thread links", () => {
         local,
         title,
       ),
-    ).toBe("[Decoded](mangal-thread://v1/thread:project:1) [Literal](mangal-thread://v1/provider%3A1)");
+    ).toBe(
+      "[Decoded](mangal-thread://v1/thread:project:1) [Literal](mangal-thread://v1/provider%3A1)",
+    );
     const untitled = titlesIn({ local: { "a%3A1": "", "a:1": "Other" } });
     expect(relabelThreadLinks("[Kept](mangal-thread://v1/a%3A1)", local, untitled)).toBe(
       "[Kept](mangal-thread://v1/a%3A1)",
@@ -127,7 +129,9 @@ describe("thread links", () => {
     expect(
       relabelThreadLinks("[Kept label](<mangal-thread://v2/local/t1>)", local, () => undefined),
     ).toBe("Kept label");
-    expect(threadLinkRefs("[a](<mangal-thread://v2/there/t2>)", local)).toEqual([ref("there", "t2")]);
+    expect(threadLinkRefs("[a](<mangal-thread://v2/there/t2>)", local)).toEqual([
+      ref("there", "t2"),
+    ]);
     for (const threadId of ["mcp:launch:qa(1)", "mcp:launch:qa)"]) {
       const thread = ref("there", threadId);
       const link = formatThreadLink(thread, "Original");
@@ -147,9 +151,9 @@ describe("thread links", () => {
       );
       expect(relabelThreadLinks(unbracketed, local, () => undefined)).toBe("Original");
     }
-    expect(threadLinkRefs("[Original](mangal-thread://v2/there/feature\\(test\\))", local)).toEqual([
-      ref("there", "feature(test)"),
-    ]);
+    expect(threadLinkRefs("[Original](mangal-thread://v2/there/feature\\(test\\))", local)).toEqual(
+      [ref("there", "feature(test)")],
+    );
     expect(
       relabelThreadLinks(
         "[Original](mangal-thread://v2/there/feature\\(test\\))",
@@ -173,7 +177,10 @@ describe("thread links", () => {
   });
 
   it.each(["Release", "Release [draft]"])("keeps titled links with label %j", (label) => {
-    for (const href of ["mangal-thread://v2/there/t1", "https://app.mangal.braio.ai/threads/there/t1"]) {
+    for (const href of [
+      "mangal-thread://v2/there/t1",
+      "https://app.mangal.braio.ai/threads/there/t1",
+    ]) {
       const markdown = `[${label}](${href} "Title")`;
       expect(replaceThreadLinks(markdown, () => "linked")).toBe(markdown);
     }
@@ -187,7 +194,11 @@ describe("thread links", () => {
   });
 
   it.each([
-    ["Release [draft]", String.raw`https://app.mangal.braio.ai/threads/there/task\.foo`, "task.foo"],
+    [
+      "Release [draft]",
+      String.raw`https://app.mangal.braio.ai/threads/there/task\.foo`,
+      "task.foo",
+    ],
     ["Release [draft]", "https://app.mangal.braio.ai/threads/there/task&#46;foo", "task.foo"],
     ['Release <i title="][">', "https://app.mangal.braio.ai/threads/there/t1", "t1"],
     ["Release [draft]\nnotes", "https://app.mangal.braio.ai/threads/there/t1", "t1"],
@@ -229,9 +240,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks("[Old](mangal-thread://v1/t1)", local, () => undefined)).toBe(
       "[Old](mangal-thread://v1/t1)",
     );
-    expect(relabelThreadLinks("See <mangal-thread://v1/gone>", local, () => undefined, japanese)).toBe(
-      "See スレッドは利用できなくなりました",
-    );
+    expect(
+      relabelThreadLinks("See <mangal-thread://v1/gone>", local, () => undefined, japanese),
+    ).toBe("See スレッドは利用できなくなりました");
   });
 
   it.each(["\r", "\r\n", "\n"])(
@@ -329,7 +340,11 @@ describe("thread links", () => {
       ">    >     ```md\n>    >     <mangal-thread://v1/abc>",
       ">    > ",
     ],
-    ["quote + list + 5 spaces", "> -     ```md\n>       <mangal-thread://v1/abc>\n>       ```", "> "],
+    [
+      "quote + list + 5 spaces",
+      "> -     ```md\n>       <mangal-thread://v1/abc>\n>       ```",
+      "> ",
+    ],
     ["quote + space + tab + list", "> \t-     ```md\n>         <mangal-thread://v1/abc>", "> "],
     [
       "quote + list after para",
@@ -343,7 +358,11 @@ describe("thread links", () => {
       "Example\n\n>       ~~~\n>       ~~~\n>       <mangal-thread://v1/abc>",
       "> ",
     ],
-    ["quote after autolink", "<https://example.com>\n>     ~~~\n>     <mangal-thread://v1/abc>", "> "],
+    [
+      "quote after autolink",
+      "<https://example.com>\n>     ~~~\n>     <mangal-thread://v1/abc>",
+      "> ",
+    ],
     ["blank line inside indented code", "    ```md\n\n    <mangal-thread://v1/abc>", ""],
     ["quote after indented code", "    ```md\n>     ```\n>     <mangal-thread://v1/abc>", "> "],
     ["4 spaces after closer", "    ```md\n    a\n    ```\n    <mangal-thread://v1/abc>", ""],
@@ -394,7 +413,10 @@ describe("thread links", () => {
       separated,
     );
     expect(labels).toEqual(["Label\u2028> > example"]);
-    for (const escaped of ["\\``<mangal-thread://v2/env-1/t1>`", "\\```<mangal-thread://v2/env-1/t1>``"]) {
+    for (const escaped of [
+      "\\``<mangal-thread://v2/env-1/t1>`",
+      "\\```<mangal-thread://v2/env-1/t1>``",
+    ]) {
       expect(threadLinkRefs(escaped, local)).toEqual([]);
     }
     const indented = "    <mangal-thread://v2/local/demo>\n\nSee <mangal-thread://v2/local/prose>";
@@ -408,9 +430,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks(">     <mangal-thread://v2/local/demo>", local, () => "New")).toBe(
       ">     <mangal-thread://v2/local/demo>",
     );
-    expect(relabelThreadLinks("Intro\n    <mangal-thread://v2/local/prose>", local, () => "New")).toBe(
-      "Intro\n    [New](mangal-thread://v2/local/prose)",
-    );
+    expect(
+      relabelThreadLinks("Intro\n    <mangal-thread://v2/local/prose>", local, () => "New"),
+    ).toBe("Intro\n    [New](mangal-thread://v2/local/prose)");
   });
 
   it("ends code where CommonMark does, so a link after it stays live", () => {
@@ -529,9 +551,9 @@ describe("thread links", () => {
         return match;
       });
     });
-    expect(threadLinkRefs("<mangal-thread://v2/local/t1> [a](mangal-thread://v2/there/t2)", local)).toEqual(
-      [ref("local", "t1"), ref("there", "t2")],
-    );
+    expect(
+      threadLinkRefs("<mangal-thread://v2/local/t1> [a](mangal-thread://v2/there/t2)", local),
+    ).toEqual([ref("local", "t1"), ref("there", "t2")]);
   });
 
   it("writes a titleless autolink that opens that exact thread", () => {
@@ -554,7 +576,9 @@ describe("hosted thread links", () => {
   it("escapes every id character a sentence or path could claim, and reads it back", () => {
     const thread = ref("env.1", "thread:delegated/mcp%3A1.");
     const link = hostedThreadLink(thread);
-    expect(link).toBe("https://app.mangal.braio.ai/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E");
+    expect(link).toBe(
+      "https://app.mangal.braio.ai/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E",
+    );
     expect(parseThreadLinkHref(link)).toEqual({ ...thread, hosted: true });
     expect(hostedThreadLink(thread, "https://preview.mangal.braio.ai/")).toMatch(
       /^https:\/\/preview\.mangal\.braio\.ai\/threads\//,
@@ -587,8 +611,12 @@ describe("hosted thread links", () => {
       hosted: true,
     });
     expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/local/task.")).toBeNull();
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1?prompt=go")).toBeNull();
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1/extra")).toBeNull();
+    expect(
+      parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1?prompt=go"),
+    ).toBeNull();
+    expect(
+      parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1/extra"),
+    ).toBeNull();
     expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1")).toBeNull();
     expect(parseThreadLinkHref("https://app.mangal.braio.ai/env-1/thread-1")).toBeNull();
     expect(parseThreadLinkHref("https://evil.test/threads/env-1/thread-1")).toBeNull();
@@ -598,7 +626,9 @@ describe("hosted thread links", () => {
     expect(formatHostedThreadLink(ref("e", "t1"), "Fix [ci]")).toBe(
       "[Fix ci](https://app.mangal.braio.ai/threads/e/t1)",
     );
-    expect(formatHostedThreadLink(ref("e", "t1"), " ")).toBe("https://app.mangal.braio.ai/threads/e/t1");
+    expect(formatHostedThreadLink(ref("e", "t1"), " ")).toBe(
+      "https://app.mangal.braio.ai/threads/e/t1",
+    );
   });
 
   it("titles hosted links in every Markdown form and writes them as v2 links", () => {
@@ -639,9 +669,9 @@ describe("hosted thread links", () => {
     expect(threadLinkRefs("https://app.mangal.braio.ai/threads/local/task.foo", local)).toEqual([
       ref("local", "task.foo"),
     ]);
-    expect(threadLinkRefs("https://app.mangal.braio.ai/threads/local/task.foo?prompt=go", local)).toEqual(
-      [],
-    );
+    expect(
+      threadLinkRefs("https://app.mangal.braio.ai/threads/local/task.foo?prompt=go", local),
+    ).toEqual([]);
   });
 
   it("leaves a hosted link that is part of another link as written", () => {

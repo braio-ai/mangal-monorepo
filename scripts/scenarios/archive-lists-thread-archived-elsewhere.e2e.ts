@@ -97,7 +97,11 @@ test(
     try {
       await runPromise(settings.apply);
       const project = await mangal.project("demo");
-      const thread = await mangal.thread({ project, title: "Archived elsewhere", messages: ["first"] });
+      const thread = await mangal.thread({
+        project,
+        title: "Archived elsewhere",
+        messages: ["first"],
+      });
       await mangal.open("/settings/archived");
       await expect(screen.getByText("No archived threads")).toBeVisible();
 

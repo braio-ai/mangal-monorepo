@@ -9,7 +9,11 @@ test(
   IOS,
   async ({ mangal, app, screen, device }) => {
     const project = await mangal.project("demo");
-    const { threadId } = await mangal.thread({ project, title: "Latched keys", messages: ["hello"] });
+    const { threadId } = await mangal.thread({
+      project,
+      title: "Latched keys",
+      messages: ["hello"],
+    });
     await mangal.open();
     await screen.getByText("Latched keys", { exact: false }).first().waitFor({ timeout: 120_000 });
 

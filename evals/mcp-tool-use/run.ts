@@ -461,7 +461,8 @@ const toolResult = (id: string, content: unknown): Block => ({
 });
 const texts = (content: typeof Content.Type) =>
   typeof content === "string" ? [content] : content.flatMap((block) => block.text ?? []);
-const isMangalName = (name: string) => name.startsWith(MANGAL_PREFIX) || name.startsWith("mcp__mangal_code__");
+const isMangalName = (name: string) =>
+  name.startsWith(MANGAL_PREFIX) || name.startsWith("mcp__mangal_code__");
 const hasTool = (tools: ReadonlyArray<ApiTool>, name: string) =>
   tools.some((tool) => tool.name === name);
 
@@ -678,7 +679,10 @@ export const mangalSubagentContext = async (model: Model, device = true, browser
  */
 const mangalContextReport = (model: Model) => {
   const size = (chars: number) => `${chars} chars (~${Math.round(chars / 4)} tokens)`;
-  const descriptions = mangalTools.reduce((sum, tool) => sum + valueText(tool.description).length, 0);
+  const descriptions = mangalTools.reduce(
+    (sum, tool) => sum + valueText(tool.description).length,
+    0,
+  );
   const schemas = JSON.stringify(mangalTools).length;
   return [
     `- Mangal context: system text ${size((isCodex(model) ? JSON.stringify(buildCodexAdditionalContext({ model }, { browser: true, device: true })) : mangalSystemAppend(model)).length)}`,
@@ -754,7 +758,12 @@ export const buildBase = (
   const append = options.nativeSubagent
     ? ""
     : forArm(
-        mangalSystemAppend(model, options.deviceAccess, options.browserAccess, options.agentFeedback),
+        mangalSystemAppend(
+          model,
+          options.deviceAccess,
+          options.browserAccess,
+          options.agentFeedback,
+        ),
         options.arm,
       );
   const modelLine = `You are powered by the model named ${MODELS[model]}. The exact model ID is ${model}.`;
@@ -1237,7 +1246,9 @@ export const buildMessages = (sample: Sample) => {
           ? "withBackgroundWait"
           : undefined;
       if (call.result === "default" && builder && !sample.priorResults.has(call)) {
-        throw new Error(`${testCase.id}: prior ${call.tool} needs Mangal's result; run ${builder}.`);
+        throw new Error(
+          `${testCase.id}: prior ${call.tool} needs Mangal's result; run ${builder}.`,
+        );
       }
       return { ...call, id: `toolu_prior_${nextId++}`, name: tool.name, tool, prior: call };
     });
@@ -2305,7 +2316,12 @@ export const answerToolCall = Effect.fn("evaluateMcpToolUse.answerToolCall")(fun
     const result = yield* sample.devices.call(name, input, failure);
     return result.isError ? failed(result.text) : toolResult(call.id, result.text);
   }
-  if (sample.backgroundWait && isMangalName(call.name) && name === "mangal_background_wait" && fromWorld) {
+  if (
+    sample.backgroundWait &&
+    isMangalName(call.name) &&
+    name === "mangal_background_wait" &&
+    fromWorld
+  ) {
     const result = yield* sample.backgroundWait(input);
     return result.isError ? failed(result.text) : toolResult(call.id, result.text);
   }
@@ -2315,7 +2331,11 @@ export const answerToolCall = Effect.fn("evaluateMcpToolUse.answerToolCall")(fun
     const refused = productRefusal(sample, name, input);
     if (refused !== undefined) return failed(refused);
   }
-  if (isMangalName(call.name) && name === "mangal_feedback" && (mock === undefined || mock === "default")) {
+  if (
+    isMangalName(call.name) &&
+    name === "mangal_feedback" &&
+    (mock === undefined || mock === "default")
+  ) {
     const decoded = decodeFeedbackInput(input);
     if (Result.isFailure(decoded)) return failed(decoded.failure.message);
     const report = decoded.success;

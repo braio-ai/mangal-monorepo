@@ -38,8 +38,8 @@ Enable Clerk's Native API, add `mangal-dev://app/` and `mangal://app/` to the SS
 
 In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each variant's callback:
 
-| Variant     | Callback                                      |
-| ----------- | --------------------------------------------- |
+| Variant     | Callback                                   |
+| ----------- | ------------------------------------------ |
 | Development | `clerk://ai.braio.mangal.dev.callback`     |
 | Preview     | `clerk://ai.braio.mangal.preview.callback` |
 | Production  | `clerk://ai.braio.mangal.callback`         |

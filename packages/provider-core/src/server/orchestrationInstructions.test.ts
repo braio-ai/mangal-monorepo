@@ -40,7 +40,10 @@ describe("Mangal device instructions", () => {
   });
 
   it("reach OpenCode and Cursor only when the session holds device access", () => {
-    assert.include(mangalOrchestrationSystemPrompt(true, true), MANGAL_CODE_DEVICE_TOOL_INSTRUCTIONS);
+    assert.include(
+      mangalOrchestrationSystemPrompt(true, true),
+      MANGAL_CODE_DEVICE_TOOL_INSTRUCTIONS,
+    );
     assert.notInclude(mangalOrchestrationSystemPrompt(true, false), "## Mangal devices");
     assert.isUndefined(mangalOrchestrationSystemPrompt(false, true));
 
@@ -84,7 +87,11 @@ describe("Mangal device instructions", () => {
   });
 
   it("reach ACP agents again when device access changes mid-thread", () => {
-    const state = { interactionMode: "default", hasMangalMcp: true, hasDeviceTools: false } as const;
+    const state = {
+      interactionMode: "default",
+      hasMangalMcp: true,
+      hasDeviceTools: false,
+    } as const;
     const withDevices = mangalAcpPromptWithInstructions({
       prompt: "Check the login screen.",
       state: { ...state, hasDeviceTools: true },
@@ -95,7 +102,10 @@ describe("Mangal device instructions", () => {
       mangalAcpPromptWithInstructions({ prompt: "Again.", state, previousState: state }),
       "Again.",
     );
-    assert.notInclude(mangalAcpPromptWithInstructions({ prompt: "Hi.", state }), "## Mangal devices");
+    assert.notInclude(
+      mangalAcpPromptWithInstructions({ prompt: "Hi.", state }),
+      "## Mangal devices",
+    );
     const withProxy = mangalAcpPromptWithInstructions({
       prompt: "Render a chart.",
       state: { ...state, toolExposure: "deferred-proxy" },

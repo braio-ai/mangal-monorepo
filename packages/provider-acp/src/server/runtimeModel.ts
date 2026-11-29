@@ -6,10 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpSchemaV1 from "effect-acp/schema-v1";
-import {
-  deriveToolActivityPresentation,
-  mergeToolActivityData,
-} from "@mangal/shared/toolActivity";
+import { deriveToolActivityPresentation, mergeToolActivityData } from "@mangal/shared/toolActivity";
 import { MANGAL_MCP_TOOL_NAMES } from "@mangal/shared/mangalMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
@@ -1153,7 +1150,10 @@ function unwrapMangalToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
-  if (!/^mangal(?:[-_]code|(?=__|[.:/ ]|$))$/i.test(identity.server) || identity.tool !== MANGAL_MCP_TOOL_CALL_PROXY) {
+  if (
+    !/^mangal(?:[-_]code|(?=__|[.:/ ]|$))$/i.test(identity.server) ||
+    identity.tool !== MANGAL_MCP_TOOL_CALL_PROXY
+  ) {
     return identity;
   }
   // Native MCP wrappers pass `{ name, arguments }` directly; `is_mcp_tool_call` nests them under `arguments`.
@@ -1230,7 +1230,10 @@ export function extractMcpToolCallIdentity(
       metaToolName.endsWith(`_${MANGAL_MCP_TOOL_CALL_PROXY}`) ||
       metaToolName.endsWith(`.${MANGAL_MCP_TOOL_CALL_PROXY}`)
     ) {
-      return unwrapMangalToolCallProxy({ server: "mangal-code", tool: MANGAL_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapMangalToolCallProxy(
+        { server: "mangal-code", tool: MANGAL_MCP_TOOL_CALL_PROXY },
+        rawInput,
+      );
     }
     for (const knownTool of MANGAL_MCP_TOOL_NAMES) {
       const boundary = metaToolName.length - knownTool.length - 1;
@@ -1286,12 +1289,20 @@ export function extractMcpToolCallIdentity(
     ) {
       return { server: "mangal-code", tool: qualified[2] };
     }
-    if (qualified?.[1] && qualified[2] && !/^mangal(?:[-_]code|(?=__|[.:/ ]|$))$/i.test(qualified[1]))
+    if (
+      qualified?.[1] &&
+      qualified[2] &&
+      !/^mangal(?:[-_]code|(?=__|[.:/ ]|$))$/i.test(qualified[1])
+    )
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
-    const qualifiedMatch = MANGAL_MCP_TITLE_CALL.exec(name) ?? MANGAL_MCP_TITLE_SUFFIX_CALL.exec(name);
+    const qualifiedMatch =
+      MANGAL_MCP_TITLE_CALL.exec(name) ?? MANGAL_MCP_TITLE_SUFFIX_CALL.exec(name);
     if (qualifiedMatch?.groups?.tool === MANGAL_MCP_TOOL_CALL_PROXY) {
-      return unwrapMangalToolCallProxy({ server: "mangal-code", tool: MANGAL_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapMangalToolCallProxy(
+        { server: "mangal-code", tool: MANGAL_MCP_TOOL_CALL_PROXY },
+        rawInput,
+      );
     }
     const match = qualifiedMatch ?? MANGAL_MCP_BARE_TITLE_CALL.exec(name);
     const candidateTool = match?.groups?.tool;

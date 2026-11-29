@@ -20,7 +20,9 @@ test(
         return null;
       });
 
-    const project = await mangal.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
+    const project = await mangal.project("demo", {
+      [FILE]: "static void Main() {}\nProgram body\n",
+    });
     const thread = await mangal.thread({ project, title: "Mention", messages: ["Show me around"] });
     await mangal.open(thread);
 

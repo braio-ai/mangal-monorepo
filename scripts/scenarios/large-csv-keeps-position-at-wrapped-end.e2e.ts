@@ -17,7 +17,10 @@ test(
   "A large CSV preview stays at the end of its wrapped rows when switching file tabs",
   WEB,
   async ({ mangal, app, browser, screen }) => {
-    const project = await mangal.project("demo", { "events.csv": csv, "notes.txt": "Review notes" });
+    const project = await mangal.project("demo", {
+      "events.csv": csv,
+      "notes.txt": "Review notes",
+    });
     const thread = await mangal.thread({ project, title: "Review events", messages: ["Start"] });
     await mangal.open(thread);
     await screen.getByRole("textbox", "Message Review events").waitFor();

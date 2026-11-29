@@ -1133,7 +1133,9 @@ function ResourceTelemetryDiagnosticsBody({
               value={allMangal ? formatBytes(allMangal.currentRssBytes) : "..."}
               detail={
                 allMangal
-                  ? gt("{bytes} combined process peaks", { bytes: formatBytes(allMangal.peakRssBytes) })
+                  ? gt("{bytes} combined process peaks", {
+                      bytes: formatBytes(allMangal.peakRssBytes),
+                    })
                   : undefined
               }
             />

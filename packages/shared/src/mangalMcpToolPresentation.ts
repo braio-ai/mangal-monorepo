@@ -248,7 +248,10 @@ const MANGAL_MCP_TOOLS: Readonly<Record<string, MangalMcpToolDefinition>> = {
     ["Hand off", "Handing off", "Handed off", "thread to a git worktree"],
     "worktree-handoff",
   ),
-  mangal_worktree_status: tool(["Get", "Getting", "Got", "thread worktree status"], "worktree-status"),
+  mangal_worktree_status: tool(
+    ["Get", "Getting", "Got", "thread worktree status"],
+    "worktree-status",
+  ),
   preview_status: tool(["Get", "Getting", "Got", "preview browser status"], "browser", "browser"),
   preview_open: tool(
     ["Open", "Opening", "Opened", "a page in the preview browser"],
@@ -368,7 +371,10 @@ const MANGAL_MCP_TOOLS: Readonly<Record<string, MangalMcpToolDefinition>> = {
     ["Cancel", "Canceling", "Requested cancellation of", "a queued run"],
     "queue-cancel",
   ),
-  mangal_queue_reorder: tool(["Reorder", "Reordering", "Reordered", "a queued run"], "queue-reorder"),
+  mangal_queue_reorder: tool(
+    ["Reorder", "Reordering", "Reordered", "a queued run"],
+    "queue-reorder",
+  ),
   mangal_queue_promote_to_steer: tool(
     ["Steer with", "Steering with", "Requested steering with", "a queued message"],
     "queue-steer",
@@ -377,7 +383,10 @@ const MANGAL_MCP_TOOLS: Readonly<Record<string, MangalMcpToolDefinition>> = {
     ["List", "Listing", "Listed", "pending questions"],
     "question-list",
   ),
-  mangal_pending_request_read: tool(["Read", "Reading", "Read", "pending questions"], "question-read"),
+  mangal_pending_request_read: tool(
+    ["Read", "Reading", "Read", "pending questions"],
+    "question-read",
+  ),
   mangal_pending_request_respond: tool(
     ["Answer", "Answering", "Answered", "pending questions"],
     "question-respond",
@@ -386,17 +395,35 @@ const MANGAL_MCP_TOOLS: Readonly<Record<string, MangalMcpToolDefinition>> = {
     ["Read", "Reading", "Read", "thread configuration"],
     "thread-configuration",
   ),
-  mangal_thread_configure: tool(["Use", "Using", "Used", "thread model settings"], "thread-configure"),
+  mangal_thread_configure: tool(
+    ["Use", "Using", "Used", "thread model settings"],
+    "thread-configure",
+  ),
   mangal_thread_transfer: tool(["Use", "Using", "Used", "thread transfers"], "thread-fork"),
-  mangal_thread_fork: tool(["Fork", "Forking", "Requested a fork of", "this thread"], "thread-fork"),
+  mangal_thread_fork: tool(
+    ["Fork", "Forking", "Requested a fork of", "this thread"],
+    "thread-fork",
+  ),
   mangal_thread_merge_back: tool(
     ["Merge", "Merging", "Requested a merge of", "thread context"],
     "thread-merge",
   ),
-  mangal_thread_search: tool(["Search", "Searching", "Searched", "thread content"], "thread-search"),
-  mangal_thread_transfers: tool(["Read", "Reading", "Read", "thread transfers"], "thread-transfers"),
-  mangal_thread_organize: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
-  mangal_thread_update: tool(["Update", "Updating", "Updated", "Mangal thread metadata"], "thread-update"),
+  mangal_thread_search: tool(
+    ["Search", "Searching", "Searched", "thread content"],
+    "thread-search",
+  ),
+  mangal_thread_transfers: tool(
+    ["Read", "Reading", "Read", "thread transfers"],
+    "thread-transfers",
+  ),
+  mangal_thread_organize: tool(
+    ["Organize", "Organizing", "Organized", "a thread"],
+    "thread-organize",
+  ),
+  mangal_thread_update: tool(
+    ["Update", "Updating", "Updated", "Mangal thread metadata"],
+    "thread-update",
+  ),
   mangal_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),
   mangal_preview_list: tool(["List", "Listing", "Listed", "preview tabs"], "browser", "browser"),
   mangal_preview_close: tool(["Close", "Closing", "Closed", "a preview tab"], "browser", "browser"),
@@ -422,10 +449,16 @@ const MANGAL_MCP_TOOLS: Readonly<Record<string, MangalMcpToolDefinition>> = {
   ),
   mangal_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   mangal_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
-  mangal_thread_launch: tool(["Launch", "Launching", "Launched", "a project thread"], "thread-create"),
+  mangal_thread_launch: tool(
+    ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
   mangal_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),
   mangal_project_read: tool(["Read", "Reading", "Read", "a project"], "project-read"),
-  mangal_project_create: tool(["Register", "Registering", "Registered", "a project"], "project-create"),
+  mangal_project_create: tool(
+    ["Register", "Registering", "Registered", "a project"],
+    "project-create",
+  ),
   mangal_project_update: tool(["Update", "Updating", "Updated", "a project"], "project-update"),
   mangal_project_delete: tool(["Delete", "Deleting", "Deleted", "a project"], "project-delete"),
   mangal_project_clone: tool(["Clone", "Cloning", "Cloned", "a repository"], "project-clone"),
@@ -437,7 +470,10 @@ const MANGAL_MCP_TOOLS: Readonly<Record<string, MangalMcpToolDefinition>> = {
     ["Discard", "Discarding", "Discarded", "a pending attachment"],
     "attachment-discard",
   ),
-  mangal_thread_send_attachments: tool(["Send", "Sending", "Sent", "attachments"], "attachment-send"),
+  mangal_thread_send_attachments: tool(
+    ["Send", "Sending", "Sent", "attachments"],
+    "attachment-send",
+  ),
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
@@ -486,7 +522,8 @@ function parseMangalMcpToolName(value: string): string | null {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?mangal(?:[-_]code|(?=__|[.:/ ]|$))(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
+  const prefixed =
+    /^(?:mcp[-_]{1,2})?mangal(?:[-_]code|(?=__|[.:/ ]|$))(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(MANGAL_MCP_TOOLS, candidate)) return candidate;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.
@@ -514,9 +551,11 @@ const ACTION_TOOLS: Readonly<Record<string, (action: string) => string | undefin
   mangal_queue: (action) => `mangal_queue_${action}`,
   mangal_pending_request: (action) => `mangal_pending_request_${action}`,
   mangal_thread_transfer: (action) =>
-    ({ fork: "mangal_thread_fork", merge_back: "mangal_thread_merge_back", status: "mangal_thread_transfers" })[
-      action
-    ],
+    ({
+      fork: "mangal_thread_fork",
+      merge_back: "mangal_thread_merge_back",
+      status: "mangal_thread_transfers",
+    })[action],
 };
 
 /** Pass the call's input so an action tool resolves to the labels and summary of its action. */

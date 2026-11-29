@@ -524,10 +524,13 @@ export const MANGAL_CONNECT_TROUBLESHOOTING_SECTIONS = [
   "the-host-runs-an-older-mangal",
   "mangal-connect-returned-an-error",
 ] as const;
-export type MangalConnectTroubleshootingSection = (typeof MANGAL_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
+export type MangalConnectTroubleshootingSection =
+  (typeof MANGAL_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
 
 /** Clients, the CLI, and server logs link here as "More info". */
-export function mangalConnectTroubleshootingUrl(section: MangalConnectTroubleshootingSection): string {
+export function mangalConnectTroubleshootingUrl(
+  section: MangalConnectTroubleshootingSection,
+): string {
   return `https://github.com/braio-ai/mangal/blob/main/docs/user/mangal-connect-troubleshooting.md#${section}`;
 }
 

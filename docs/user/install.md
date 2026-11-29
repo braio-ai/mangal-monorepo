@@ -22,9 +22,9 @@ irm https://mangal.braio.ai/install.ps1 | iex
 
 Set `MANGAL_CHANNEL=nightly` for nightly builds or `MANGAL_VERSION=<ver>` to pin a version. To try once without installing, run `npx mangal@latest` (requires Node.js; always runs the latest stable release).
 
-| Task                          | Command                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `mangal` (or `mangal ./my-project`)                                             |
+| Task                          | Command                                                                     |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| Start server and open web app | `mangal` (or `mangal ./my-project`)                                         |
 | Start server without browser  | `mangal serve`                                                              |
 | Set up remote access          | `mangal up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `mangal service install` ([Background service](./background-service.md))    |
@@ -48,13 +48,13 @@ node apps/server/dist/bin.mjs
 
 Download from [GitHub Releases](https://github.com/braio-ai/mangal/releases) or install via a package manager:
 
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask mangal-code`                                    |
+| Platform                | Command                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| macOS                   | `brew install --cask mangal-code`                               |
 | Windows                 | `winget install Mangal.Mangal` or `scoop install extras/mangal` |
-| Debian / Ubuntu         | `sudo apt install ./Mangal-Code-*.deb`                               |
-| Arch Linux              | `yay -S mangal-bin` (or `yay -S mangal-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#mangal`     |
+| Debian / Ubuntu         | `sudo apt install ./Mangal-Code-*.deb`                          |
+| Arch Linux              | `yay -S mangal-bin` (or `yay -S mangal-nightly-bin`)            |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#mangal`    |
 
 - **Linux AppImage**: `chmod +x ./Mangal-Code-*.AppImage && ./Mangal-Code-*.AppImage` (x86_64 and ARM64). `.deb` self-updates with a password prompt; update AUR packages via your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.mangal` to `environment.systemPackages` or `home.packages` (`mangal-desktop` launches the app; `mangal` is included). Update via Nix rather than the in-app updater.

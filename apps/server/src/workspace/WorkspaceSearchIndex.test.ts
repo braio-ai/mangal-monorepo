@@ -302,7 +302,9 @@ it.live("answers content searches with git grep while a slow content index build
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const vcsProcess = yield* VcsProcess.VcsProcess;
-    const repoRoot = yield* fileSystem.makeTempDirectoryScoped({ prefix: "mangal-content-warmup-" });
+    const repoRoot = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "mangal-content-warmup-",
+    });
     yield* vcsProcess.run({
       operation: "test.gitInit",
       command: "git",
@@ -614,7 +616,9 @@ it.live(
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const vcsProcess = yield* VcsProcess.VcsProcess;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "mangal-content-warmup-word-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "mangal-content-warmup-word-",
+      });
       yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
       yield* fileSystem.writeFileString(
         path.join(cwd, "a.ts"),

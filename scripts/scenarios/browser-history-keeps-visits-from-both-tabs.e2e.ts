@@ -23,7 +23,11 @@ test(
       const origin = `http://${host}`;
       const project = await mangal.project("demo");
       const first = await mangal.thread({ project, title: "First browser", messages: ["first"] });
-      const second = await mangal.thread({ project, title: "Second browser", messages: ["second"] });
+      const second = await mangal.thread({
+        project,
+        title: "Second browser",
+        messages: ["second"],
+      });
       const history = await mangal.thread({ project, title: "History check", messages: ["third"] });
       await mangal.open(first);
 

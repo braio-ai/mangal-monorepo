@@ -7,7 +7,11 @@ test(
   WEB,
   async ({ mangal, app, browser, screen }) => {
     const project = await mangal.project("demo");
-    const thread = await mangal.thread({ project, title: "Untouched browser", messages: ["first"] });
+    const thread = await mangal.thread({
+      project,
+      title: "Untouched browser",
+      messages: ["first"],
+    });
     await mangal.open(thread);
 
     await screen.getByRole("button", "Toggle right panel").tap();
