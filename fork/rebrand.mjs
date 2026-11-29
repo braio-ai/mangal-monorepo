@@ -247,6 +247,8 @@ export function rebrandText(
   s = s.replace(T3_GLYPH_RE, BRAIO_MARK);
   for (const [re, to] of REGEX_FORMS) s = s.replace(re, to);
   s = s.replace(EMAIL[0], EMAIL[1]).replace(POSTHOG_KEY[0], POSTHOG_KEY[1]);
+  // Upstream's own Workers (remote task cache) until Mangal runs its own: `.invalid` never resolves.
+  s = s.replace(/([A-Za-z0-9-]+)\.pinglabs\.workers\.dev/g, "$1.invalid");
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
