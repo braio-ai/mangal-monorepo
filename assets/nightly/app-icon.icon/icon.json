@@ -7,6 +7,15 @@
       "layers": [
         {
           "glass": false,
+          "image-name": "annotations.svg",
+          "name": "Nightly Marker",
+          "position": {
+            "scale": 8,
+            "translation-in-points": [0, 0]
+          }
+        },
+        {
+          "glass": false,
           "image-name": "text.svg",
           "name": "Mark",
           "position": {

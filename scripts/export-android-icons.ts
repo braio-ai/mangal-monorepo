@@ -97,21 +97,22 @@ const renderForeground = Effect.fn("androidIcons.renderForeground")(function* (
   );
 });
 
-const renderDevelopmentMarker = Effect.fn("androidIcons.renderDevelopmentMarker")(function* (
+const renderMarker = Effect.fn("androidIcons.renderMarker")(function* (
   repositoryRoot: string,
+  variant: IconVariant,
   size: number,
 ) {
-  const annotations = yield* readLayerSource(repositoryRoot, "dev", "annotations.svg");
+  const annotations = yield* readLayerSource(repositoryRoot, variant, "annotations.svg");
   const defs = annotations.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? "";
   const body = annotations.replace(/^[\s\S]*?<\/defs>/, "").replace(/<\/svg>\s*$/, "");
   return yield* rasterize(
-    "dev-annotations",
+    `${variant}-annotations`,
     canvasSvg(size, `${defs}<g transform="${wordmarkTransform(size)}">${body}</g>`),
     size,
   );
 });
 
-// Mangal: the DEV marker sits on top of the mark, so it joins the splash after the foreground;
+// Mangal: the DEV/NIGHT marker sits on top of the mark, so it joins the splash after the foreground;
 // the launcher's foreground is shared across variants, so its dev background stays plain.
 const renderDevelopmentBackground = Effect.fn("androidIcons.renderDevelopmentBackground")(
   function* (repositoryRoot: string, size: number) {
@@ -189,9 +190,9 @@ const renderSplashIcon = Effect.fn("androidIcons.renderSplashIcon")(function* (
   const background = yield* renderBackground(repositoryRoot, variant, SPLASH_CANVAS);
   const foreground = yield* renderForeground(repositoryRoot, SPLASH_CANVAS);
   const marker =
-    variant === "dev"
-      ? [{ input: yield* renderDevelopmentMarker(repositoryRoot, SPLASH_CANVAS) }]
-      : [];
+    variant === "prod"
+      ? []
+      : [{ input: yield* renderMarker(repositoryRoot, variant, SPLASH_CANVAS) }];
   return yield* composite(`${variant}-splash`, background, [{ input: foreground }, ...marker]);
 });
 
