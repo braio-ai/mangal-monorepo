@@ -17,12 +17,12 @@ const tunnel: EnvironmentCloudLinkStateResult = {
   relayIssuer: "https://relay.example.test",
   managedTunnelActive: true,
   publishAgentActivity: true,
-  tunnelHostname: "prod-a1.relay-mangal.braio.ai",
+  tunnelHostname: "prod-a1-relay-mangal.braio.ai",
 };
 
 const savedTunnel = {
-  httpBaseUrl: "https://prod-b2.relay-mangal.braio.ai",
-  wsBaseUrl: "wss://prod-b2.relay-mangal.braio.ai",
+  httpBaseUrl: "https://prod-b2-relay-mangal.braio.ai",
+  wsBaseUrl: "wss://prod-b2-relay-mangal.braio.ai",
   providerKind: "cloudflare_tunnel",
 } as const;
 
@@ -48,12 +48,12 @@ describe("resolveMcpGate", () => {
   it("opens on a fresh reachable check, at the tunnel's MCP URL", () => {
     expect(resolveMcpGate(open)).toEqual({
       kind: "open",
-      mcpUrl: "https://prod-a1.relay-mangal.braio.ai/mcp",
+      mcpUrl: "https://prod-a1-relay-mangal.braio.ai/mcp",
     });
     // A saved machine's address comes from Mangal Connect, not from what it reports itself.
     expect(resolveMcpGate(saved)).toEqual({
       kind: "open",
-      mcpUrl: "https://prod-b2.relay-mangal.braio.ai/mcp",
+      mcpUrl: "https://prod-b2-relay-mangal.braio.ai/mcp",
     });
     // A disconnected saved machine follows Mangal Connect's list. Offline or an unreadable list keeps
     // a retry; only a list showing nothing wrong asks to reconnect.

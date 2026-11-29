@@ -22,7 +22,7 @@ Install the `mangal` CLI first ([Command line](./install.md#command-line)), then
 
 ## Local network access
 
-New services bind to localhost only. Run `mangal up --lan` (sets `MANGAL_LAN=true` in `service.env`) to listen on LAN and Tailscale addresses for direct desktop/mobile connections, or `mangal up --no-lan` to disable it. Anyone on that network can reach the port (gated by pairing). `MANGAL_HOST` overrides `MANGAL_LAN`. Hosted `app.mangal.braio.ai` always uses Mangal Connect.
+New services bind to localhost only. Run `mangal up --lan` (sets `MANGAL_LAN=true` in `service.env`) to listen on LAN and Tailscale addresses for direct desktop/mobile connections, or `mangal up --no-lan` to disable it. Anyone on that network can reach the port (gated by pairing). `MANGAL_HOST` overrides `MANGAL_LAN`. Hosted `app-mangal.braio.ai` always uses Mangal Connect.
 
 ## Configure the service environment
 

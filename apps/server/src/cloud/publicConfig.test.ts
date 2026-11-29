@@ -23,10 +23,10 @@ it.effect("rejects an insecure runtime relay URL override", () =>
 it.effect("rejects malformed or insecure hosted app URLs", () =>
   Effect.gen(function* () {
     for (const value of [
-      "app.mangal.braio.ai",
-      "http://app.mangal.braio.ai",
-      "https://app.mangal.braio.ai/nested",
-      "https://app.mangal.braio.ai?alias=true",
+      "app-mangal.braio.ai",
+      "http://app-mangal.braio.ai",
+      "https://app-mangal.braio.ai/nested",
+      "https://app-mangal.braio.ai?alias=true",
     ]) {
       const result = yield* hostedAppUrlConfig.pipe(
         provideEnv({ MANGAL_HOSTED_APP_URL: value }),

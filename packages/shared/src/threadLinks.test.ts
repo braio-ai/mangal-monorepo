@@ -179,7 +179,7 @@ describe("thread links", () => {
   it.each(["Release", "Release [draft]"])("keeps titled links with label %j", (label) => {
     for (const href of [
       "mangal-thread://v2/there/t1",
-      "https://app.mangal.braio.ai/threads/there/t1",
+      "https://app-mangal.braio.ai/threads/there/t1",
     ]) {
       const markdown = `[${label}](${href} "Title")`;
       expect(replaceThreadLinks(markdown, () => "linked")).toBe(markdown);
@@ -187,7 +187,7 @@ describe("thread links", () => {
   });
 
   it.each(["", "!"])("rewrites a plain multiline label (%j)", (prefix) => {
-    const markdown = `${prefix}[Release\nnotes](https://app.mangal.braio.ai/threads/there/t1)`;
+    const markdown = `${prefix}[Release\nnotes](https://app-mangal.braio.ai/threads/there/t1)`;
     expect(replaceThreadLinks(markdown, (_link, label) => `{${label}}`)).toBe(
       `${prefix}{Release\nnotes}`,
     );
@@ -196,17 +196,17 @@ describe("thread links", () => {
   it.each([
     [
       "Release [draft]",
-      String.raw`https://app.mangal.braio.ai/threads/there/task\.foo`,
+      String.raw`https://app-mangal.braio.ai/threads/there/task\.foo`,
       "task.foo",
     ],
-    ["Release [draft]", "https://app.mangal.braio.ai/threads/there/task&#46;foo", "task.foo"],
-    ['Release <i title="][">', "https://app.mangal.braio.ai/threads/there/t1", "t1"],
-    ["Release [draft]\nnotes", "https://app.mangal.braio.ai/threads/there/t1", "t1"],
-    ["Release [draft]", " https://app.mangal.braio.ai/threads/there/t1 ", "t1"],
-    ["Release `[` notes", "https://app.mangal.braio.ai/threads/there/t1", "t1"],
+    ["Release [draft]", "https://app-mangal.braio.ai/threads/there/task&#46;foo", "task.foo"],
+    ['Release <i title="][">', "https://app-mangal.braio.ai/threads/there/t1", "t1"],
+    ["Release [draft]\nnotes", "https://app-mangal.braio.ai/threads/there/t1", "t1"],
+    ["Release [draft]", " https://app-mangal.braio.ai/threads/there/t1 ", "t1"],
+    ["Release `[` notes", "https://app-mangal.braio.ai/threads/there/t1", "t1"],
     [String.raw`Release [[draft]] \[notes\]`, "<mangal-thread://v2/there/t1>", "t1"],
     ["Release [draft]", "mangal-thread://v2/there/task(a)", "task(a)"],
-    ["Release [draft]", "<https://app.mangal.braio.ai/threads/there/t1>", "t1"],
+    ["Release [draft]", "<https://app-mangal.braio.ai/threads/there/t1>", "t1"],
   ])("rewrites the whole link with nested label %s and destination %s", (label, href, threadId) => {
     expect(
       replaceThreadLinks(`See [${label}](${href}).`, (link, text) => `{${link.threadId}: ${text}}`),
@@ -214,18 +214,18 @@ describe("thread links", () => {
   });
 
   it.each(["", "!"])("keeps a thread URL inside an ordinary destination (%j)", (prefix) => {
-    const markdown = `${prefix}[Read [draft] https://app.mangal.braio.ai/threads/there/t1](https://example.com)`;
+    const markdown = `${prefix}[Read [draft] https://app-mangal.braio.ai/threads/there/t1](https://example.com)`;
     expect(replaceThreadLinks(markdown, () => "linked")).toBe(markdown);
   });
 
   it("rewrites a thread destination on a nested-bracket image like a flat image", () => {
-    const markdown = "![Release [draft]](https://app.mangal.braio.ai/threads/there/t1)";
+    const markdown = "![Release [draft]](https://app-mangal.braio.ai/threads/there/t1)";
     expect(replaceThreadLinks(markdown, (_link, label) => `{${label}}`)).toBe("!{Release [draft]}");
   });
 
   it("rewrites a nested label when Markdown nesting exceeds GFM's stack", () => {
     const quotes = ">".repeat(6000);
-    const markdown = `${quotes} [Release [draft]](https://app.mangal.braio.ai/threads/there/t1)`;
+    const markdown = `${quotes} [Release [draft]](https://app-mangal.braio.ai/threads/there/t1)`;
     expect(replaceThreadLinks(markdown, () => "linked")).toBe(`${quotes} linked`);
   });
 
@@ -367,7 +367,7 @@ describe("thread links", () => {
     ["quote after indented code", "    ```md\n>     ```\n>     <mangal-thread://v1/abc>", "> "],
     ["4 spaces after closer", "    ```md\n    a\n    ```\n    <mangal-thread://v1/abc>", ""],
     ["4 spaces with U+2028", "    ```\u2028<mangal-thread://v1/t1>```", ""],
-    ["hosted link", "    ```\n    https://app.mangal.braio.ai/threads/env/thr\n    ```", ""],
+    ["hosted link", "    ```\n    https://app-mangal.braio.ai/threads/env/thr\n    ```", ""],
   ])(
     "keeps links inside fence-looking indented code blocks literal (%s)",
     (_name, block, prose) => {
@@ -445,10 +445,10 @@ describe("thread links", () => {
       ["- ```bash", "  echo hi", "  ```", "", after],
       ["- ```text", `  ${hidden}`, "", after],
       ["- item", "", "  ```text", `  ${hidden}`, "", after],
-      ["[^note]: - ```text", "      https://app.mangal.braio.ai/threads/local/in-code", "", after],
+      ["[^note]: - ```text", "      https://app-mangal.braio.ai/threads/local/in-code", "", after],
       [
         "[^outer]: [^inner]: - ```text",
-        "          https://app.mangal.braio.ai/threads/local/in-code",
+        "          https://app-mangal.braio.ai/threads/local/in-code",
         "",
         after,
       ],
@@ -577,16 +577,16 @@ describe("hosted thread links", () => {
     const thread = ref("env.1", "thread:delegated/mcp%3A1.");
     const link = hostedThreadLink(thread);
     expect(link).toBe(
-      "https://app.mangal.braio.ai/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E",
+      "https://app-mangal.braio.ai/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E",
     );
     expect(parseThreadLinkHref(link)).toEqual({ ...thread, hosted: true });
-    expect(hostedThreadLink(thread, "https://preview.mangal.braio.ai/")).toMatch(
-      /^https:\/\/preview\.mangal\.braio\.ai\/threads\//,
+    expect(hostedThreadLink(thread, "https://preview-mangal.braio.ai/")).toMatch(
+      /^https:\/\/preview-mangal\.braio\.ai\/threads\//,
     );
 
     const literal = ref("local", "task%3A1");
     const literalUrl = hostedThreadLink(literal);
-    expect(literalUrl).toBe("https://app.mangal.braio.ai/threads/local/task%253A1");
+    expect(literalUrl).toBe("https://app-mangal.braio.ai/threads/local/task%253A1");
     expect(threadLinkCandidates(parseThreadLinkHref(literalUrl)!, local)).toEqual([literal]);
     expect(threadLinkRefs(literalUrl, local)).toEqual([literal]);
     expect(relabelThreadLinks(literalUrl, local, titlesIn({ local: { "task:1": "Other" } }))).toBe(
@@ -602,32 +602,32 @@ describe("hosted thread links", () => {
   });
 
   it("reads only a bare thread path on the hosted app", () => {
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1")).toEqual({
+    expect(parseThreadLinkHref("https://app-mangal.braio.ai/threads/env-1/thread-1")).toEqual({
       ...ref("env-1", "thread-1"),
       hosted: true,
     });
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/env.1/task.foo")).toEqual({
+    expect(parseThreadLinkHref("https://app-mangal.braio.ai/threads/env.1/task.foo")).toEqual({
       ...ref("env.1", "task.foo"),
       hosted: true,
     });
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/local/task.")).toBeNull();
+    expect(parseThreadLinkHref("https://app-mangal.braio.ai/threads/local/task.")).toBeNull();
     expect(
-      parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1?prompt=go"),
+      parseThreadLinkHref("https://app-mangal.braio.ai/threads/env-1/thread-1?prompt=go"),
     ).toBeNull();
     expect(
-      parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1/thread-1/extra"),
+      parseThreadLinkHref("https://app-mangal.braio.ai/threads/env-1/thread-1/extra"),
     ).toBeNull();
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/threads/env-1")).toBeNull();
-    expect(parseThreadLinkHref("https://app.mangal.braio.ai/env-1/thread-1")).toBeNull();
+    expect(parseThreadLinkHref("https://app-mangal.braio.ai/threads/env-1")).toBeNull();
+    expect(parseThreadLinkHref("https://app-mangal.braio.ai/env-1/thread-1")).toBeNull();
     expect(parseThreadLinkHref("https://evil.test/threads/env-1/thread-1")).toBeNull();
   });
 
   it("writes a copied link a reader can follow, labeled when it has a title", () => {
     expect(formatHostedThreadLink(ref("e", "t1"), "Fix [ci]")).toBe(
-      "[Fix ci](https://app.mangal.braio.ai/threads/e/t1)",
+      "[Fix ci](https://app-mangal.braio.ai/threads/e/t1)",
     );
     expect(formatHostedThreadLink(ref("e", "t1"), " ")).toBe(
-      "https://app.mangal.braio.ai/threads/e/t1",
+      "https://app-mangal.braio.ai/threads/e/t1",
     );
   });
 
@@ -636,14 +636,14 @@ describe("hosted thread links", () => {
     expect(
       relabelThreadLinks(
         [
-          "See https://app.mangal.braio.ai/threads/there/t1.",
-          "See https://app.mangal.braio.ai/threads/local/task.foo.",
-          "[old](https://app.mangal.braio.ai/threads/there/t1)",
-          "<https://app.mangal.braio.ai/threads/there/t1>",
-          "`https://app.mangal.braio.ai/threads/there/t1`",
-          "https://app.mangal.braio.ai/threads/there/t1?prompt=go",
-          "https://app.mangal.braio.ai/threads/local/task.foo?prompt=go",
-          "https://app.mangal.braio.ai/threads/local/task.foo/extra",
+          "See https://app-mangal.braio.ai/threads/there/t1.",
+          "See https://app-mangal.braio.ai/threads/local/task.foo.",
+          "[old](https://app-mangal.braio.ai/threads/there/t1)",
+          "<https://app-mangal.braio.ai/threads/there/t1>",
+          "`https://app-mangal.braio.ai/threads/there/t1`",
+          "https://app-mangal.braio.ai/threads/there/t1?prompt=go",
+          "https://app-mangal.braio.ai/threads/local/task.foo?prompt=go",
+          "https://app-mangal.braio.ai/threads/local/task.foo/extra",
         ].join("\n"),
         local,
         title,
@@ -654,28 +654,28 @@ describe("hosted thread links", () => {
         "See [Dotted](mangal-thread://v2/local/task.foo).",
         "[There](mangal-thread://v2/there/t1)",
         "[There](mangal-thread://v2/there/t1)",
-        "`https://app.mangal.braio.ai/threads/there/t1`",
-        "https://app.mangal.braio.ai/threads/there/t1?prompt=go",
-        "https://app.mangal.braio.ai/threads/local/task.foo?prompt=go",
-        "https://app.mangal.braio.ai/threads/local/task.foo/extra",
+        "`https://app-mangal.braio.ai/threads/there/t1`",
+        "https://app-mangal.braio.ai/threads/there/t1?prompt=go",
+        "https://app-mangal.braio.ai/threads/local/task.foo?prompt=go",
+        "https://app-mangal.braio.ai/threads/local/task.foo/extra",
       ].join("\n"),
     );
     expect(
-      relabelThreadLinks("https://app.mangal.braio.ai/threads/there/t1", local, () => undefined),
+      relabelThreadLinks("https://app-mangal.braio.ai/threads/there/t1", local, () => undefined),
     ).toBe("Thread on another machine");
-    expect(threadLinkRefs("Open https://app.mangal.braio.ai/threads/there/t%3A1", local)).toEqual([
+    expect(threadLinkRefs("Open https://app-mangal.braio.ai/threads/there/t%3A1", local)).toEqual([
       ref("there", "t:1"),
     ]);
-    expect(threadLinkRefs("https://app.mangal.braio.ai/threads/local/task.foo", local)).toEqual([
+    expect(threadLinkRefs("https://app-mangal.braio.ai/threads/local/task.foo", local)).toEqual([
       ref("local", "task.foo"),
     ]);
     expect(
-      threadLinkRefs("https://app.mangal.braio.ai/threads/local/task.foo?prompt=go", local),
+      threadLinkRefs("https://app-mangal.braio.ai/threads/local/task.foo?prompt=go", local),
     ).toEqual([]);
   });
 
   it("leaves a hosted link that is part of another link as written", () => {
-    const hosted = "https://app.mangal.braio.ai/threads/there/t1";
+    const hosted = "https://app-mangal.braio.ai/threads/there/t1";
     const relabeled = "[There](mangal-thread://v2/there/t1)";
     const title = titlesIn({ there: { t1: "There" } });
     for (const [markdown, expected] of [
@@ -701,7 +701,7 @@ describe("hosted thread links", () => {
   });
 
   it("keeps Markdown reference link definitions intact when relabeling", () => {
-    const hosted = "https://app.mangal.braio.ai/threads/local/demo";
+    const hosted = "https://app-mangal.braio.ai/threads/local/demo";
     for (const markdown of [
       `[Review][thread]\n\n[thread]: ${hosted}`,
       `[Review][thread]\n\n[thread]:${hosted}`,

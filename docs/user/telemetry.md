@@ -4,7 +4,7 @@ Mangal sends lightweight product usage events and relay connection traces to kee
 
 ## Product usage events
 
-The server sends usage events to `ingest.mangal.braio.ai` under a hashed random install ID (plus a hashed Mangal Connect account ID when signed in, and random client device IDs). Events contain provider, catalog model name (non-catalog models report as custom), reasoning effort, permission mode, turn/request outcome, duration, release channel, and token counts.
+The server sends usage events to `ingest-mangal.braio.ai` under a hashed random install ID (plus a hashed Mangal Connect account ID when signed in, and random client device IDs). Events contain provider, catalog model name (non-catalog models report as custom), reasoning effort, permission mode, turn/request outcome, duration, release channel, and token counts.
 
 ## Disable telemetry
 

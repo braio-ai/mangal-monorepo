@@ -196,7 +196,7 @@ it.effect("serves a thread only to a link's own session", () =>
       expect(yield* statusOf({ authorization: `Bearer ${agent.token}` })).toBe(403);
       // A browser page never holds a link's token, so no page's request is served.
       expect(
-        yield* statusOf({ authorization: linkBearer, origin: "https://app.mangal.braio.ai" }),
+        yield* statusOf({ authorization: linkBearer, origin: "https://app-mangal.braio.ai" }),
       ).toBe(403);
       yield* b.settings.updateSettings({ linkedEnvironmentsEnabled: false });
       expect(yield* statusOf({ authorization: linkBearer })).toBe(403);

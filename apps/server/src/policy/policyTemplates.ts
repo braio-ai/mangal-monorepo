@@ -96,7 +96,7 @@ const policies = (): ReadonlyArray<Policy> => [
         kind: "checkbox",
         list: "Clients",
         name: "remote",
-        label: "Remote: phones, other computers, app.mangal.braio.ai",
+        label: "Remote: phones, other computers, app-mangal.braio.ai",
         defaultChecked: false,
       },
     ],

@@ -99,7 +99,7 @@ describe("resolveThreadReferenceCopyTarget", () => {
       ],
     });
     // The plain text opens the thread anywhere and pastes back as the copied record's chip.
-    expect(target!.value).toBe("https://app.mangal.braio.ai/threads/env-1/thread-1");
+    expect(target!.value).toBe("https://app-mangal.braio.ai/threads/env-1/thread-1");
     expect(threadLinkContextReferences(target!.value, pasted!.records, () => undefined)).toEqual({
       text: `[Fix the login flow](mangal-context://v1/thread/${pasted!.records[0]!.contextId})`,
       records: pasted!.records,
@@ -110,8 +110,8 @@ describe("resolveThreadReferenceCopyTarget", () => {
     expect(
       resolveThreadReferenceCopyTarget({
         ...thread,
-        hostedAppUrl: "https://preview.mangal.braio.ai",
+        hostedAppUrl: "https://preview-mangal.braio.ai",
       })?.value,
-    ).toBe("https://preview.mangal.braio.ai/threads/env-1/thread-1");
+    ).toBe("https://preview-mangal.braio.ai/threads/env-1/thread-1");
   });
 });

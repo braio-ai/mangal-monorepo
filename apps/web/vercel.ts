@@ -1,9 +1,9 @@
 import { matchers, routes, type Transform, type VercelConfig } from "@vercel/config/v1";
 
-const ROUTER_HOST = "app.mangal.braio.ai";
+const ROUTER_HOST = "app-mangal.braio.ai";
 const HOSTED_WEB_CHANNEL_COOKIE = "mangal_web_channel";
-const LATEST_ORIGIN = "https://latest.app.mangal.braio.ai";
-const NIGHTLY_ORIGIN = "https://nightly.app.mangal.braio.ai";
+const LATEST_ORIGIN = "https://latest-app-mangal.braio.ai";
+const NIGHTLY_ORIGIN = "https://nightly-app-mangal.braio.ai";
 const CLEAN_CHANNEL_QUERY_TRANSFORMS = [
   {
     type: "request.query",

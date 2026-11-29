@@ -15,7 +15,7 @@ test(
     });
     const target = await mangal.thread({ project, title: "Release notes", messages: ["Notes"] });
     const environment = await runPromise(environmentId(app.baseUrl ?? ""));
-    const href = `https://app.mangal.braio.ai/threads/${environment}/${encodeURIComponent(source.threadId)}`;
+    const href = `https://app-mangal.braio.ai/threads/${environment}/${encodeURIComponent(source.threadId)}`;
     await mangal.open(target);
     await screen.getByRole("textbox").tap();
 

@@ -650,9 +650,9 @@ describe("threadLinkContextReferences", () => {
   it("makes a chip of a copied link, a v2 link, and a labeled link, titled here", () => {
     const pasted = threadLinkContextReferences(
       [
-        "https://app.mangal.braio.ai/threads/env-1/t1",
+        "https://app-mangal.braio.ai/threads/env-1/t1",
         "<mangal-thread://v2/env-1/t2>",
-        "[Written](https://app.mangal.braio.ai/threads/env-2/mangal)",
+        "[Written](https://app-mangal.braio.ai/threads/env-2/mangal)",
       ].join(" "),
       [],
       ({ threadId }) => (threadId === "mangal" ? undefined : `Title ${threadId}`),
@@ -674,14 +674,14 @@ describe("threadLinkContextReferences", () => {
   it("prefers the record the copy carried, and names an unknown thread plainly", () => {
     const copied = threadContextRecord(thread("env-1", "t1"), "Copied title");
     const pasted = threadLinkContextReferences(
-      "https://app.mangal.braio.ai/threads/env-1/t1 https://app.mangal.braio.ai/threads/env-9/t9",
+      "https://app-mangal.braio.ai/threads/env-1/t1 https://app-mangal.braio.ai/threads/env-9/t9",
       [copied],
       () => "Here",
     );
     expect(pasted.records).toEqual([copied, threadContextRecord(thread("env-9", "t9"), "Here")]);
     expect(
       threadLinkContextReferences(
-        "https://app.mangal.braio.ai/threads/env-9/t9",
+        "https://app-mangal.braio.ai/threads/env-9/t9",
         [],
         () => undefined,
       ).records,
@@ -709,9 +709,9 @@ describe("threadLinkContextReferences", () => {
 
   it("keeps links it may not chip, v1 links, and links in code as written", () => {
     const text = [
-      "https://app.mangal.braio.ai/threads/elsewhere/t1",
+      "https://app-mangal.braio.ai/threads/elsewhere/t1",
       "[Old](mangal-thread://v1/t2)",
-      "`https://app.mangal.braio.ai/threads/env-1/mangal`",
+      "`https://app-mangal.braio.ai/threads/env-1/mangal`",
     ].join(" ");
     const pasted = threadLinkContextReferences(
       text,
