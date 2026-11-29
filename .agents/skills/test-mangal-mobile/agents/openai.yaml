@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Mangal Mobile"
+  short_description: "Test iOS and Android in Mangal's Device panel"
+  default_prompt: "Use $test-mangal-mobile to verify the affected native mobile flow through Mangal's Device panel and AgentDevice."

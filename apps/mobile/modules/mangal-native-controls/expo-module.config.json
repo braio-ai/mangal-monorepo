@@ -1,0 +1,20 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MangalNativeControlsModule", "MangalKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "MangalWorkspaceOrientationSubscriber",
+      "MangalMenuDismissTouchGateSubscriber",
+      "MangalBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.mangalnativecontrols.MangalNativeControlsModule",
+      "expo.modules.mangalnativecontrols.MangalWorkspaceNavigationModule",
+      "expo.modules.mangalnativecontrols.MangalKeyboardCommandsModule",
+      "expo.modules.mangalnativecontrols.MangalFoldPostureModule",
+      "expo.modules.mangalnativecontrols.MangalSecretInputModule"
+    ]
+  }
+}

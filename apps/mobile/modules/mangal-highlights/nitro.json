@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["mangalhighlights"],
+  "ios": {
+    "iosModuleName": "MangalHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["mangalhighlights"],
+    "androidCxxLibName": "mangalhighlights"
+  },
+  "autolinking": {
+    "MangalHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridMangalHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

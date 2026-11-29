@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MangalTerminalModule"],
+    "podspecPath": "MangalTerminalNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.mangalterminal.MangalTerminalModule"]
+  }
+}
