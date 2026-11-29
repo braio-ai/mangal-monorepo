@@ -225,6 +225,8 @@ export function rebrandText(
   const kept = [];
   let s = text;
   if (dropUpstreamLinks) for (const [re, to] of UPSTREAM_LINKS) s = s.replace(re, to);
+  // Checks of those refs (`/pingdotgg\/t3code#\d+/`) follow them, in tests too.
+  s = s.replace(/pingdotgg\\\/t3code#/g, "upstream #");
   const hide = (m) => `\u0000${kept.push(m) - 1}\u0000`;
   for (const re of PROTECT) s = s.replace(re, hide);
   if (baked) s = s.replace(baked, hide);
