@@ -101,6 +101,20 @@ const EMAIL = [
 // Upstream's PostHog project key; Mangal supplies its own.
 const POSTHOG_KEY = [/\bphc_[A-Za-z0-9]{20,}\b/g, "phc_REPLACE_WITH_MANGAL_POSTHOG_KEY"];
 
+// The "T3" glyph (wordmark, widget mark, DMG, logo.svg) becomes the Braio mark from
+// braio-platform/frontend/brand/icon.svg, fitted into the glyph's box so every viewBox still holds.
+const T3_GLYPH =
+  "M33.4509 93V47.56H15.5309V37H64.3309V47.56H46.4109V93H33.4509ZM86.7253 93.96C82.832 93.96 78.9653 93.4533 75.1253 92.44C71.2853 91.3733 68.032 89.88 65.3653 87.96L70.4053 78.04C72.5386 79.5867 75.0186 80.8133 77.8453 81.72C80.672 82.6267 83.5253 83.08 86.4053 83.08C89.6586 83.08 92.2186 82.44 94.0853 81.16C95.952 79.88 96.8853 78.12 96.8853 75.88C96.8853 73.7467 96.0586 72.0667 94.4053 70.84C92.752 69.6133 90.0853 69 86.4053 69H80.4853V60.44L96.0853 42.76L97.5253 47.4H68.1653V37H107.365V45.4L91.8453 63.08L85.2853 59.32H89.0453C95.9253 59.32 101.125 60.8667 104.645 63.96C108.165 67.0533 109.925 71.0267 109.925 75.88C109.925 79.0267 109.099 81.9867 107.445 84.76C105.792 87.48 103.259 89.6933 99.8453 91.4C96.432 93.1067 92.0586 93.96 86.7253 93.96Z";
+const BRAIO_MARK =
+  "M59.601 37.219C61.19 36.986 63.368 37.371 64.863 37.9C67.972 38.998 70.511 41.296 71.911 44.281C73.92 48.546 73.294 53.622 70.05 57.045C68.011 59.196 66.202 59.836 65.1 62.982C64.71 64.114 64.587 65.322 64.741 66.51C64.996 68.641 66.007 70.219 67.596 71.633C68.217 72.186 68.909 72.676 69.508 73.259C70.502 74.215 71.31 75.346 71.894 76.594C73.29 79.584 73.419 83.011 72.253 86.097C69.95 92.342 62.418 95.244 56.32 92.957C53.649 91.863 52.94 90.748 51.037 88.821C49.228 87.018 47.431 85.203 45.645 83.377L39.522 77.238C38.449 76.16 36.619 74.421 35.809 73.235C34.58 71.408 33.811 69.309 33.568 67.12C33.116 62.964 34.437 58.944 37.369 55.989C38.139 55.213 38.899 54.415 39.668 53.635L45.014 48.197L50.199 42.904C53.123 39.916 55.111 37.675 59.601 37.219ZM69.857 37.001L76.61 37.019C79.915 37.023 82.178 36.782 85.246 38.385C88.19 39.958 90.403 42.618 91.415 45.799C92.854 50.387 91.49 55.309 87.979 58.539C86.469 59.928 85.219 60.384 84.21 62.354C82.82 65.049 83.348 68.336 85.512 70.46C86.593 71.503 87.958 72.168 89.025 73.41C90.114 74.677 90.893 76.108 91.408 77.695C92.38 80.768 92.112 84.098 90.662 86.975C89.008 90.204 86.409 92.322 82.987 93.431C80.683 94.121 77.584 93.939 75.119 93.937L68.104 93.926C70.368 92.704 72.367 90.626 73.635 88.394C76.512 83.381 75.888 77.095 72.082 72.745C70.243 70.652 68.118 69.948 67.388 67.085C66.796 65.101 67.422 62.59 68.951 61.128C70.804 59.355 72.362 58.085 73.687 55.746C75.44 52.681 75.883 49.039 74.916 45.643C73.843 41.804 71.525 38.94 68.071 37.006L69.857 37.001Z";
+// Match any separators, so Android's comma-separated pathData counts too.
+const T3_GLYPH_RE = new RegExp(
+  T3_GLYPH.match(/[A-Za-z]|-?\d+(?:\.\d+)?/g)
+    .map(escapeRe)
+    .join("[\\s,]*"),
+  "g",
+);
+
 // Links to upstream issues, PRs and discussions would point at the wrong tracker after the rename,
 // so outside tests they become plain text: `[text](url)` -> `text`, a bare link or ref -> `upstream #N`.
 const UPSTREAM_ITEM = String.raw`https?://github\.com/pingdotgg/t3code/(?:issues|pull|discussions)/(\d+)[^\s)"'\]>]*`;
@@ -230,6 +244,7 @@ export function rebrandText(
   const hide = (m) => `\u0000${kept.push(m) - 1}\u0000`;
   for (const re of PROTECT) s = s.replace(re, hide);
   if (baked) s = s.replace(baked, hide);
+  s = s.replace(T3_GLYPH_RE, BRAIO_MARK);
   for (const [re, to] of REGEX_FORMS) s = s.replace(re, to);
   s = s.replace(EMAIL[0], EMAIL[1]).replace(POSTHOG_KEY[0], POSTHOG_KEY[1]);
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
@@ -276,6 +291,7 @@ export function rebrandTree(root) {
   const files = walk(root);
   const baked = bakedNames(root, files);
   const words = new Map(); // collision check: target word -> set of source words
+  const leftoverGlyphs = []; // a changed upstream glyph no longer matches T3_GLYPH
   let changed = 0;
   for (const rel of files) {
     if (SKIP_CONTENT.some((re) => re.test(rel))) continue;
@@ -296,6 +312,7 @@ export function rebrandTree(root) {
     // The bare brand (`t3`, `t3code`, `t3tools` -> `mangal`) merging is intended; report compound names only.
     for (const [t, src] of local)
       if (src.size > 1 && !/^(mangal|Mangal|MANGAL)$/.test(t)) words.set(`${rel}: ${t}`, src);
+    if (/M33\.4509[\s,]*93V47\.56/.test(next)) leftoverGlyphs.push(rel);
     NodeFS.writeFileSync(abs, next);
     changed++;
   }
@@ -318,7 +335,7 @@ export function rebrandTree(root) {
     renames.push([p, target]);
   }
   const collisions = [...words].map(([t, src]) => [t, [...src]]);
-  return { changed, renames, collisions, baked: baked?.names ?? [] };
+  return { changed, renames, collisions, baked: baked?.names ?? [], leftoverGlyphs };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -327,7 +344,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.error("usage: node fork/rebrand.mjs <dir>");
     process.exit(2);
   }
-  const { changed, renames, collisions, baked } = rebrandTree(NodePath.resolve(root));
+  const { changed, renames, collisions, baked, leftoverGlyphs } = rebrandTree(
+    NodePath.resolve(root),
+  );
+  if (leftoverGlyphs.length)
+    console.log(
+      `T3 glyph left (update T3_GLYPH in fork/rebrand.mjs): ${leftoverGlyphs.join(", ")}`,
+    );
   console.log(`rewrote ${changed} files, renamed ${renames.length} paths`);
   if (baked.length) console.log(`kept names baked into binaries: ${baked.join(", ")}`);
   if (collisions.length) {
