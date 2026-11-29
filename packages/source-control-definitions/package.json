@@ -1,0 +1,25 @@
+{
+  "name": "@mangal/source-control-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
+  "dependencies": {
+    "@mangal/source-control-azure-devops": "workspace:*",
+    "@mangal/source-control-bitbucket": "workspace:*",
+    "@mangal/source-control-core": "workspace:*",
+    "@mangal/source-control-cursor-origin": "workspace:*",
+    "@mangal/source-control-forgejo": "workspace:*",
+    "@mangal/source-control-gitcafe": "workspace:*",
+    "@mangal/source-control-github": "workspace:*",
+    "@mangal/source-control-gitlab": "workspace:*",
+    "@mangal/source-control-tanstack-source": "workspace:*"
+  }
+}

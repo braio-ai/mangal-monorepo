@@ -1,0 +1,10 @@
+{
+  "uuid": "snap-shot@mangal.braio.ai",
+  "files": [
+    "metadata.json",
+    "extension.js",
+    "captureService.js",
+    "captureFeedback.js",
+    "feedbackGeometry.js"
+  ]
+}
