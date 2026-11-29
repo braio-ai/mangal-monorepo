@@ -66,7 +66,10 @@ describe("RemoteRequestHeaders", () => {
   });
 
   it("preserves headers for Clerk frontend API requests", () => {
-    for (const url of ["https://clerk.mangal.braio.ai/v1/client", "https://CLERK.MANGAL.BRAIO.AI./v1/client"]) {
+    for (const url of [
+      "https://clerk.mangal.braio.ai/v1/client",
+      "https://CLERK.MANGAL.BRAIO.AI./v1/client",
+    ]) {
       const headers = stripDesktopOriginHeaders(packagedPolicy, {
         url,
         webContentsId: 42,

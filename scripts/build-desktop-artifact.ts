@@ -2990,7 +2990,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     if (buildConfig.publish) {
       buildConfig.appImage = {
         artifactName:
-          updateChannel === "nightly" ? "Mangal-Nightly-${arch}.${ext}" : "Mangal-Code-${arch}.${ext}",
+          updateChannel === "nightly"
+            ? "Mangal-Nightly-${arch}.${ext}"
+            : "Mangal-Code-${arch}.${ext}",
       };
     }
     buildConfig.deb = {

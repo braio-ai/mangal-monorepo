@@ -35,9 +35,12 @@ describe("resolveMangalMcpToolPresentation", () => {
 
   it("matches OpenCode 2's per-thread server names, whose thread ids hold underscores", () => {
     expect(
-      resolveMangalMcpToolPresentation("mangal-code-thread_opencode2-adapter_delegate_task")?.displayName,
+      resolveMangalMcpToolPresentation("mangal-code-thread_opencode2-adapter_delegate_task")
+        ?.displayName,
     ).toBe("Delegate a child task");
-    expect(resolveMangalMcpToolPresentation("mangal-code-thread_opencode2-adapter_not_a_tool")).toBeNull();
+    expect(
+      resolveMangalMcpToolPresentation("mangal-code-thread_opencode2-adapter_not_a_tool"),
+    ).toBeNull();
   });
 });
 
@@ -46,9 +49,9 @@ describe("resolveMangalMcpToolDefinition", () => {
     expect(
       resolveMangalMcpToolDefinition("mcp__mangal-code__preview_act", { action: "type" })?.labels,
     ).toEqual(resolveMangalMcpToolDefinition("preview_type")?.labels);
-    expect(resolveMangalMcpToolDefinition("mangal_thread_transfer", { action: "fork" })?.displayName).toBe(
-      resolveMangalMcpToolDefinition("mangal_thread_fork")?.displayName,
-    );
+    expect(
+      resolveMangalMcpToolDefinition("mangal_thread_transfer", { action: "fork" })?.displayName,
+    ).toBe(resolveMangalMcpToolDefinition("mangal_thread_fork")?.displayName);
     expect(resolveMangalMcpToolDefinition("preview_act", { action: "unknown" })?.labels[2]).toBe(
       "Used",
     );
@@ -57,14 +60,16 @@ describe("resolveMangalMcpToolDefinition", () => {
 
 describe("resolveMangalMcpSummaryAction", () => {
   it("summarizes an action tool by the action each call ran", () => {
-    expect(resolveMangalMcpSummaryAction("mcp__mangal-code__mangal_queue", { action: "list" })).toBe(
-      "queue-list",
-    );
+    expect(
+      resolveMangalMcpSummaryAction("mcp__mangal-code__mangal_queue", { action: "list" }),
+    ).toBe("queue-list");
     expect(resolveMangalMcpSummaryAction("mangal_queue", { action: "edit" })).toBe("queue-edit");
     expect(resolveMangalMcpSummaryAction("mangal_thread_transfer", { action: "status" })).toBe(
       "thread-transfers",
     );
-    expect(resolveMangalMcpSummaryAction("mangal_thread_configure", {})).toBe("thread-configuration");
+    expect(resolveMangalMcpSummaryAction("mangal_thread_configure", {})).toBe(
+      "thread-configuration",
+    );
     expect(resolveMangalMcpSummaryAction("schedule_task", { scheduledTaskId: "task-1" })).toBe(
       "schedule-update",
     );

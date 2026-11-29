@@ -819,7 +819,9 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
         expect(yield* pending()).toBe(false);
 
         // Symlinked transcript fails closed.
-        const outside = yield* fs.makeTempDirectoryScoped({ prefix: "mangal-agy-pending-outside-" });
+        const outside = yield* fs.makeTempDirectoryScoped({
+          prefix: "mangal-agy-pending-outside-",
+        });
         const external = path.join(outside, "transcript.jsonl");
         yield* fs.writeFileString(
           external,

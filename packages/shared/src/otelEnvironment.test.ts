@@ -26,7 +26,12 @@ describe("OtelEnvironment", () => {
       disabled: false,
       warnings: [specIgnored("1")],
     },
-    { name: "mangal 1", env: { MANGAL_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [MANGAL_OFF] },
+    {
+      name: "mangal 1",
+      env: { MANGAL_OTEL_SDK_DISABLED: "1" },
+      disabled: true,
+      warnings: [MANGAL_OFF],
+    },
     {
       name: "mangal false overrides spec true",
       env: { MANGAL_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },

@@ -1,10 +1,7 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
 import type { PhoneViewer } from "@mangal/client-runtime/device/phone-viewer";
-import type {
-  DeviceAccessorySource,
-  DeviceModelSource,
-} from "@mangal/client-runtime/device/model";
+import type { DeviceAccessorySource, DeviceModelSource } from "@mangal/client-runtime/device/model";
 import type { DeviceShapeProfile } from "@mangal/client-runtime/device/shape-profile";
 import type { createPhoneInteraction } from "@mangal/client-runtime/device/phone-interaction";
 import type { DeviceScreenSize, DeviceStreamClient } from "@mangal/client-runtime/device/stream";

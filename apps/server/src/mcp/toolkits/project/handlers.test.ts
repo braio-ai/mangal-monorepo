@@ -1410,7 +1410,10 @@ it.effect("an agent's clone is not cut off while git is still transferring", () 
     );
 
     const clone = yield* toolkit
-      .handle("mangal_project_clone", { remoteUrl: "https://example.test/repo.git", destinationPath })
+      .handle("mangal_project_clone", {
+        remoteUrl: "https://example.test/repo.git",
+        destinationPath,
+      })
       .pipe(Stream.unwrap, Stream.runCollect, Effect.provide(repositories), Effect.forkChild);
     yield* Deferred.await(started);
     // A large repository over a slow link; agents' MCP calls get a far longer budget.

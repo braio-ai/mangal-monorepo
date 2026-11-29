@@ -14,7 +14,10 @@ export function mangalToolSentence(labels: ReadonlyArray<string>): MangalToolSen
   return MANGAL_TOOL_SENTENCES.get(labels.join("\n"));
 }
 
-const MANGAL_TOOL_SENTENCES: ReadonlyMap<string, MangalToolSentence> = new Map<string, MangalToolSentence>([
+const MANGAL_TOOL_SENTENCES: ReadonlyMap<string, MangalToolSentence> = new Map<
+  string,
+  MangalToolSentence
+>([
   [
     "Link\nLinking\nLinked\na pull request",
     {

@@ -303,10 +303,7 @@ import {
   splitLargeSocketFrames,
 } from "@mangal/shared/socketFrameParts";
 import { isTelemetryIdHash } from "@mangal/shared/telemetryId";
-import {
-  sameUsageLimitCommandCoverage,
-  withUsageLimitsCommands,
-} from "@mangal/shared/usageLimits";
+import { sameUsageLimitCommandCoverage, withUsageLimitsCommands } from "@mangal/shared/usageLimits";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
@@ -1761,7 +1758,8 @@ export const layerWsRpc = (
             if (importedThread !== null) {
               return yield* new AcpRegistryOperationError({
                 reason: "session_delete_failed",
-                message: "Delete the imported Mangal thread before deleting its native ACP session.",
+                message:
+                  "Delete the imported Mangal thread before deleting its native ACP session.",
               });
             }
             yield* manager.deleteSession({

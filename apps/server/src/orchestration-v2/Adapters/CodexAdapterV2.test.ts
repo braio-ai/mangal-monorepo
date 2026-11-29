@@ -170,12 +170,16 @@ describe("CodexAdapterV2 runtime policy", () => {
         });
 
       const sharing = yield* build(true);
-      const sharingInstructions = sharing.additionalContext?.["mangal_code_orchestration_01"]?.value;
+      const sharingInstructions =
+        sharing.additionalContext?.["mangal_code_orchestration_01"]?.value;
       assert.include(sharingInstructions, "Use `delegate_task` for subagents");
       assert.notInclude(sharingInstructions, "spawn_agent");
 
       const local = yield* build(false);
-      assert.include(local.additionalContext?.["mangal_code_orchestration_01"]?.value, "spawn_agent");
+      assert.include(
+        local.additionalContext?.["mangal_code_orchestration_01"]?.value,
+        "spawn_agent",
+      );
     }),
   );
 
@@ -285,7 +289,9 @@ describe("CodexAdapterV2 runtime policy", () => {
       assert.deepEqual((yield* build("approval-required")).sandboxPolicy, { type: "readOnly" });
       assert.deepEqual((yield* build("full-access")).sandboxPolicy, { type: "dangerFullAccess" });
       // The folder list reaches the model without Mangal's MCP tools.
-      assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), ["mangal_code_workspace"]);
+      assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), [
+        "mangal_code_workspace",
+      ]);
       assert.include(
         autoAcceptEdits.additionalContext?.["mangal_code_workspace"]?.value,
         "- api (Git repository): /work/api",
@@ -635,7 +641,8 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterV2RuntimePolicy
 });
 const MANGAL_THREAD_ENV_KEY = "shell_environment_policy.set.MANGAL_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
-  Predicate.hasProperty(params, "config") && Predicate.hasProperty(params.config, MANGAL_THREAD_ENV_KEY)
+  Predicate.hasProperty(params, "config") &&
+  Predicate.hasProperty(params.config, MANGAL_THREAD_ENV_KEY)
     ? params.config[MANGAL_THREAD_ENV_KEY]
     : undefined;
 

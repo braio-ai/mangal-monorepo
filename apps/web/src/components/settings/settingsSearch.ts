@@ -1388,7 +1388,9 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Actions"),
     to: "/settings/projects",
     scope: "project-defaults",
-    searchTerms: [msg("commands scripts setup run dev server checkout worktree mangal.json import")],
+    searchTerms: [
+      msg("commands scripts setup run dev server checkout worktree mangal.json import"),
+    ],
   },
   {
     id: "project-repositories",

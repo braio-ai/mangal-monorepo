@@ -205,7 +205,8 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-const MANGAL_INSTRUCTIONS_BODY = /<mangal_code_instructions>\n[\s\S]*?\n<\/mangal_code_instructions>/u;
+const MANGAL_INSTRUCTIONS_BODY =
+  /<mangal_code_instructions>\n[\s\S]*?\n<\/mangal_code_instructions>/u;
 
 function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructions: string) {
   const params = isRecord(frame.params) ? frame.params : undefined;
@@ -374,7 +375,10 @@ function normalizeEntries(input: {
 const DEFAULT_GROK_SETTINGS = Schema.decodeSync(GrokSettings)({});
 
 const RecorderEnv = Config.all({
-  MANGAL_GROK_BIN: Config.String("MANGAL_GROK_BIN").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  MANGAL_GROK_BIN: Config.String("MANGAL_GROK_BIN").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
   HOME: Config.String("HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
   USER: Config.String("USER").pipe(Config.option, Config.map(Option.getOrUndefined)),
 });

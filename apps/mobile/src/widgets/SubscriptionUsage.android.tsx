@@ -66,7 +66,13 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     // oxlint-disable-next-line mangal/no-untranslated-copy -- widget fallback until the app publishes translated text
     { name: "Codex", detail: "Open Mangal to connect", windows: [], expiresAt: 0, totalWindows: 0 },
     // oxlint-disable-next-line mangal/no-untranslated-copy -- widget fallback until the app publishes translated text
-    { name: "Claude", detail: "Open Mangal to connect", windows: [], expiresAt: 0, totalWindows: 0 },
+    {
+      name: "Claude",
+      detail: "Open Mangal to connect",
+      windows: [],
+      expiresAt: 0,
+      totalWindows: 0,
+    },
   ];
 
   const pad = 14;

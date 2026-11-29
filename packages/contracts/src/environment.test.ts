@@ -28,7 +28,11 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "mangal-launcher", launcher: "/opt/bin/mangal ", baseDir: " /data/mangal " };
+    const spaced = {
+      kind: "mangal-launcher",
+      launcher: "/opt/bin/mangal ",
+      baseDir: " /data/mangal ",
+    };
     expect(
       decodeDescriptor({
         ...descriptor,

@@ -182,9 +182,12 @@ export function CloudEnvironmentConnectRows({
           ? gt("Mangal Connect route added")
           : gt("Environment added"),
         description: savedWithoutRelay.has(environment.environmentId)
-          ? gt("{environment} falls back to Mangal Connect when its other routes are unreachable.", {
-              environment: environment.label,
-            })
+          ? gt(
+              "{environment} falls back to Mangal Connect when its other routes are unreachable.",
+              {
+                environment: environment.label,
+              },
+            )
           : gt("Connecting to {environment} through Mangal Connect.", {
               environment: environment.label,
             }),

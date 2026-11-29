@@ -52,8 +52,8 @@ For custom workspace generation (e.g., per-thread build dirs or submodule setup)
 
 `create` runs in the project folder (10-minute timeout, serialized per project) with these environment variables:
 
-| Variable                   | Value                                         |
-| -------------------------- | --------------------------------------------- |
+| Variable                       | Value                                         |
+| ------------------------------ | --------------------------------------------- |
 | `MANGAL_PROJECT_ROOT`          | The project folder.                           |
 | `MANGAL_WORKTREE_ROOT`         | Empty folder to populate for this thread.     |
 | `MANGAL_WORKTREE_PROJECT_PATH` | Target path for the project folder inside it. |
