@@ -82,7 +82,7 @@ describe("folderDropTarget", () => {
         ...thinClient,
         connection: {
           target: new RelayConnectionTarget(base),
-          httpBaseUrl: "https://relay.mangal.braio.ai",
+          httpBaseUrl: "https://relay-mangal.braio.ai",
         },
       },
       "remote",

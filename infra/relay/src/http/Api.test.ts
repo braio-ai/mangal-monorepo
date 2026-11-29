@@ -1525,7 +1525,7 @@ describe("relay routing fallback", () => {
 });
 
 describe("relay CORS", () => {
-  const origin = "https://app.mangal.braio.ai";
+  const origin = "https://app-mangal.braio.ai";
 
   class HandlerFailed extends Schema.TaggedError<HandlerFailed>()("HandlerFailed", {}) {}
 

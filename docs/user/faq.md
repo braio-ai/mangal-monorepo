@@ -35,7 +35,7 @@ Since v0.1.7, Claude in Mangal drains your 5-hour limit at the same rate as Clau
 
 ## How do I use Mangal remotely?
 
-Your agents run wherever the Mangal server runs (desktop, server, or VPS). Run `mangal up` on that machine and connect via Mangal Connect, LAN, Tailscale, or [app.mangal.braio.ai](https://app.mangal.braio.ai). See [Remote access](./remote-access.md).
+Your agents run wherever the Mangal server runs (desktop, server, or VPS). Run `mangal up` on that machine and connect via Mangal Connect, LAN, Tailscale, or [app-mangal.braio.ai](https://app-mangal.braio.ai). See [Remote access](./remote-access.md).
 
 ## How do I use Mangal on my phone?
 

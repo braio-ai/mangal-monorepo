@@ -83,7 +83,7 @@ const VARIANT_CONFIG = {
     scheme: "mangal-dev",
     iosBundleIdentifier: "ai.braio.mangal.dev",
     androidPackage: "ai.braio.mangal.dev",
-    relyingParty: "clerk.mangal.braio.ai",
+    relyingParty: "clerk-mangal.braio.ai",
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
@@ -91,7 +91,7 @@ const VARIANT_CONFIG = {
     scheme: "mangal-preview",
     iosBundleIdentifier: "ai.braio.mangal.preview",
     androidPackage: "ai.braio.mangal.preview",
-    relyingParty: "clerk.mangal.braio.ai",
+    relyingParty: "clerk-mangal.braio.ai",
     assets: PREVIEW_ASSETS,
   },
   production: {
@@ -99,7 +99,7 @@ const VARIANT_CONFIG = {
     scheme: "mangal",
     iosBundleIdentifier: "ai.braio.mangal",
     androidPackage: "ai.braio.mangal",
-    relyingParty: "clerk.mangal.braio.ai",
+    relyingParty: "clerk-mangal.braio.ai",
     assets: RELEASE_ASSETS,
   },
 } as const;
@@ -118,8 +118,8 @@ function resolveAppVariant(value: string | undefined): AppVariant {
 }
 
 const variant = VARIANT_CONFIG[APP_VARIANT];
-// Copied thread links open the app. app.mangal.braio.ai/.well-known lists every variant's identifiers.
-const HOSTED_APP_HOST = "app.mangal.braio.ai";
+// Copied thread links open the app. app-mangal.braio.ai/.well-known lists every variant's identifiers.
+const HOSTED_APP_HOST = "app-mangal.braio.ai";
 const iosBundleIdentifier = isIosPersonalTeamBuild
   ? personalTeamBundleIdentifier!
   : variant.iosBundleIdentifier;

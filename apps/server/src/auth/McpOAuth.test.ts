@@ -819,13 +819,13 @@ it.effect(
       const onTunnel = yield* handoff("box.example.ts.net");
       const hosted = new URL(onTunnel.location);
       expect(`${hosted.origin}${hosted.pathname}`).toBe(
-        "https://app.mangal.braio.ai/approve-agent",
+        "https://app-mangal.braio.ai/approve-agent",
       );
       expect(hosted.searchParams.get("environment")).toEqual(expect.any(String));
       hosted.searchParams.delete("environment");
       expect(hosted.searchParams.toString()).toBe(onTunnel.query);
 
-      const elsewhere = yield* handoff("other.relay-mangal.braio.ai");
+      const elsewhere = yield* handoff("other-relay-mangal.braio.ai");
       expect(elsewhere.location).toBe(`/connect-agent?${elsewhere.query}`);
       const peerLink = yield* handoff("box.example.ts.net", true);
       expect(peerLink.location).toBe(`/connect-agent?${peerLink.query}`);
