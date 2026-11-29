@@ -57,6 +57,8 @@ echo "$sha" > "$wt/fork/UPSTREAM_SHA"
 # Rebranded messages get new GT hash keys; move translations to them (needs gt installed).
 (cd "$wt" && pnpm install --frozen-lockfile --ignore-scripts --prefer-offline >/dev/null)
 node "$repo/fork/rekey-i18n.mjs" "$wt"
+# "Mangal" is longer than "T3", so some renamed lines need rewrapping; use the repo's formatter.
+(cd "$wt" && pnpm exec vp fmt >/dev/null)
 
 git -C "$wt" add -A
 if git -C "$wt" diff --cached --quiet; then

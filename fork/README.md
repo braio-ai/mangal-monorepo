@@ -26,21 +26,22 @@ Both branches are renamed the same way, so conflicts only appear where Mangal an
 
 `fork/rebrand.mjs` is deterministic. Its rules are tested in `fork/rebrand.test.mjs` (`node --test fork/rebrand.test.mjs`).
 
-| Upstream | Mangal |
-|---|---|
-| `T3 Code`, `T3Code`, `t3code`, `T3CODE_*` | `Mangal`, `mangal`, `MANGAL_*` |
-| `t3-code`, `t3_code` (MCP server id) | `mangal-code`, `mangal_code` |
-| `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`) | `Mangal`, `mangal`, `MANGAL` |
-| `@t3tools/*` | `@mangal/*` |
-| `com.t3tools.t3code` | `ai.braio.mangal` |
-| `t3.codes`, `app.t3.codes`, `t3coderelay.com` | `mangal.braio.ai`, `app.mangal.braio.ai`, `relay.mangal.braio.ai` |
-| `pingdotgg/t3code` | `braio-ai/mangal` |
+| Upstream                                                                             | Mangal                                                            |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `T3 Code`, `T3Code`, `t3code`, `T3CODE_*`                                            | `Mangal`, `mangal`, `MANGAL_*`                                    |
+| `t3-code`, `t3_code` (MCP server id)                                                 | `mangal-code`, `mangal_code`                                      |
+| `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`) | `Mangal`, `mangal`, `MANGAL`                                      |
+| `@t3tools/*`                                                                         | `@mangal/*`                                                       |
+| `com.t3tools.t3code`                                                                 | `ai.braio.mangal`                                                 |
+| `t3.codes`, `app.t3.codes`, `t3coderelay.com`                                        | `mangal.braio.ai`, `app.mangal.braio.ai`, `relay.mangal.braio.ai` |
+| `pingdotgg/t3code`                                                                   | `braio-ai/mangal`                                                 |
 
 The MCP server id keeps `-code` on purpose. Upstream's tools are named `t3_*`, so if the server were plain `mangal`, parsers would read the tool `mangal_queue` as server `mangal` plus tool `queue`.
 
 `pingdotgg/t3code` becomes `braio-ai/mangal`, not `braio-ai/mangal-monorepo`, because the owner and the repo name are renamed separately. Release and issue links therefore point at `github.com/braio-ai/mangal`.
 
 Left untouched on purpose:
+
 - `LICENSE` files and `third-party-licenses/`, because MIT requires keeping the copyright notice.
 - `.repos/`, which holds vendored third-party sources.
 - Names compiled into binary files, for example the WASM import `t3_write_pty`. The script finds these by itself and prints them.
