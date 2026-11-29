@@ -53,7 +53,9 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
   );
   const mangalProjectFileData = mangalProjectFileQuery.data as ProjectReadFileResult | null;
   const mangalProjectFile =
-    mangalProjectFileData === null || mangalProjectFileData.exists === false || mangalProjectFileData.truncated
+    mangalProjectFileData === null ||
+    mangalProjectFileData.exists === false ||
+    mangalProjectFileData.truncated
       ? null
       : parseMangalProjectFile(mangalProjectFileData.contents);
   const projectSettings = resolveProjectSettings(

@@ -1,8 +1,4 @@
-import type {
-  ModelCapabilities,
-  ProviderDriverKind,
-  ServerProviderModel,
-} from "@mangal/contracts";
+import type { ModelCapabilities, ProviderDriverKind, ServerProviderModel } from "@mangal/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

@@ -765,7 +765,10 @@ describe("AcpRuntimeModel", () => {
       { locations: [...inside, {}] },
       { locations: inside, rawInput: { path: 7 } },
       { locations: inside, content: [{ type: "diff", changes: [{ operation: "_swap" }] }] },
-      { locations: inside, content: [{ type: "_mangal_unknown", originalType: "_patch", raw: {} }] },
+      {
+        locations: inside,
+        content: [{ type: "_mangal_unknown", originalType: "_patch", raw: {} }],
+      },
     ]) {
       const tracked = trackedToolCall(update);
       // The card still lists the paths it can show.
@@ -1955,7 +1958,11 @@ describe("extractMcpToolCallIdentity", () => {
       kind: "other",
       title: "unrelated display title",
       status: "pending",
-      _meta: { toolName: "mcp::mangal-code::mangal_thread_send", serverId: "mangal-code", provenance: "mcp" },
+      _meta: {
+        toolName: "mcp::mangal-code::mangal_thread_send",
+        serverId: "mangal-code",
+        provenance: "mcp",
+      },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({

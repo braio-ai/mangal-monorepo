@@ -171,10 +171,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
         assert.include(identity.desktopEntry ?? "", "Name=Mangal (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/mangal;");
-        assert.include(
-          identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/ai.braio.Mangal.desktop.png",
-        );
+        assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/ai.braio.Mangal.desktop.png");
         assert.equal(
           copyFileSyncMock.mock.calls.length,
           0,
@@ -194,7 +191,9 @@ describe("DesktopPreReadyPlatform", () => {
       vi.stubEnv("VITE_DEV_SERVER_URL", "");
       getSwitchValueMock.mockReturnValue("");
       const entryPath = "/xdg/applications/ai.braio.Mangal.desktop";
-      const files = new Map([[entryPath, "Exec=/Applications/Mangal-Code-0.1.8-x86_64.AppImage %U\n"]]);
+      const files = new Map([
+        [entryPath, "Exec=/Applications/Mangal-Code-0.1.8-x86_64.AppImage %U\n"],
+      ]);
       readFileSyncMock.mockImplementation((path: string) => files.get(path) ?? "{}");
       writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
         files.set(path, String(contents));

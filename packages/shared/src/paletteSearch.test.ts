@@ -202,7 +202,9 @@ describe("scoreThreadSearch", () => {
 
   it("finds a branch pasted with the app's worktree prefix", () => {
     const subject = thread("Cmd+K search", { branch: "mangal/cmdk-search-v2" });
-    expect(scoreThreadSearch(foldSearchQuery("mangal/cmdk-search-v2"), subject, NOW)).not.toBeNull();
+    expect(
+      scoreThreadSearch(foldSearchQuery("mangal/cmdk-search-v2"), subject, NOW),
+    ).not.toBeNull();
     expect(scoreThreadSearch(foldSearchQuery("mangal/cmdk"), subject, NOW)).not.toBeNull();
   });
 

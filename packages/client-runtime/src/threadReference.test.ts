@@ -108,8 +108,10 @@ describe("resolveThreadReferenceCopyTarget", () => {
 
   it("links through the build's hosted app", () => {
     expect(
-      resolveThreadReferenceCopyTarget({ ...thread, hostedAppUrl: "https://preview.mangal.braio.ai" })
-        ?.value,
+      resolveThreadReferenceCopyTarget({
+        ...thread,
+        hostedAppUrl: "https://preview.mangal.braio.ai",
+      })?.value,
     ).toBe("https://preview.mangal.braio.ai/threads/env-1/thread-1");
   });
 });

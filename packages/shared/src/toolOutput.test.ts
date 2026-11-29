@@ -45,7 +45,10 @@ describe("compactDynamicToolOutput", () => {
       }),
     ).toEqual({ id: "thread-rec-1" });
     expect(
-      compactMangalMcpToolOutput("mangal-code.preview_recording_stop", { isError: true, id: "ignored" }),
+      compactMangalMcpToolOutput("mangal-code.preview_recording_stop", {
+        isError: true,
+        id: "ignored",
+      }),
     ).toEqual({ isError: true });
     expect(compactMangalMcpToolOutput("other.send_to_user", output)).toBeUndefined();
   });

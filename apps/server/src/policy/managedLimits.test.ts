@@ -331,7 +331,9 @@ it.effect(
           },
           Services: {
             "svc:mangal": {
-              Web: { "mangal:443": { Handlers: { "/mangal": { Proxy: "http://127.0.0.1:3773" } } } },
+              Web: {
+                "mangal:443": { Handlers: { "/mangal": { Proxy: "http://127.0.0.1:3773" } } },
+              },
             },
           },
         }),

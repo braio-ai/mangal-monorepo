@@ -7,7 +7,10 @@ import * as NodeVM from "node:vm";
 import { assert, describe, it } from "@effect/vitest";
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@mangal/provider-core/server/runtimeInstructions";
 
-import { PI_MANGAL_MCP_EXTENSION_SOURCE, PI_MANGAL_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import {
+  PI_MANGAL_MCP_EXTENSION_SOURCE,
+  PI_MANGAL_SERVICE_TIER_COMMAND,
+} from "./mcpExtensionSource.ts";
 import { loadMcpBridge } from "./mcpBridge.testkit.ts";
 
 type RequestHook = (
@@ -598,7 +601,10 @@ describe("Pi tool discovery permissions", () => {
       );
     }
     assert.equal(confirmations.length, 0);
-    const result = await toolCall!({ toolName: "mcp__mangal-code__preview_snapshot", input: {} }, ctx);
+    const result = await toolCall!(
+      { toolName: "mcp__mangal-code__preview_snapshot", input: {} },
+      ctx,
+    );
     assert.equal(result?.block, true);
     assert.deepEqual(confirmations, ["Allow mcp__mangal-code__preview_snapshot?"]);
 

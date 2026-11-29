@@ -19,12 +19,12 @@ const captureError = (run: () => unknown): unknown => {
 
 describe("Clerk relay auth", () => {
   it("derives a custom Frontend API hostname from a Clerk publishable key", () => {
-    expect(clerkFrontendApiHostnameFromPublishableKey(clerkPublishableKey("clerk.mangal.braio.ai"))).toBe(
-      "clerk.mangal.braio.ai",
-    );
-    expect(clerkFrontendApiUrlFromPublishableKey(clerkPublishableKey("clerk.mangal.braio.ai"))).toBe(
-      "https://clerk.mangal.braio.ai",
-    );
+    expect(
+      clerkFrontendApiHostnameFromPublishableKey(clerkPublishableKey("clerk.mangal.braio.ai")),
+    ).toBe("clerk.mangal.braio.ai");
+    expect(
+      clerkFrontendApiUrlFromPublishableKey(clerkPublishableKey("clerk.mangal.braio.ai")),
+    ).toBe("https://clerk.mangal.braio.ai");
   });
 
   it("reports semantic frontend API failures without inventing a cause", () => {

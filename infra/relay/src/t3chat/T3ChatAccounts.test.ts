@@ -110,7 +110,9 @@ describe("T3ChatAccounts", () => {
   );
 
   it.effect("asks T3 Chat for the link with the shared secret", () => {
-    const mangalChat = fakeT3Chat({ link: { email: "theo@t3.chat", plan: "premier", linkedAt: 1 } });
+    const mangalChat = fakeT3Chat({
+      link: { email: "theo@t3.chat", plan: "premier", linkedAt: 1 },
+    });
     return Effect.gen(function* () {
       const accounts = yield* T3ChatAccounts.T3ChatAccounts;
       const link = yield* accounts.getLink({ userId: "user_1" });

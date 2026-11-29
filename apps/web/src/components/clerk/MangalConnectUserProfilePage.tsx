@@ -107,8 +107,9 @@ function MangalConnectEnvironmentRow(props: {
               </p>
               <p className="mt-4 max-w-xl text-xs leading-4.5 text-muted-foreground">
                 <T>
-                  Mangal Connect access will be revoked, any managed tunnel will be removed, and a host
-                  space will become available. Local connections on your devices are not changed.
+                  Mangal Connect access will be revoked, any managed tunnel will be removed, and a
+                  host space will become available. Local connections on your devices are not
+                  changed.
                 </T>
               </p>
               <div className="mt-4 flex justify-end gap-2">
@@ -165,7 +166,10 @@ function MangalConnectTunnelUsage() {
             <>
               {tunnelUpgradeCopy(usage.upgrade, m)}{" "}
               {usage.upgrade === "link" ? (
-                <InlineButton disabled={mangalChat.pending !== null} onClick={() => void mangalChat.link()}>
+                <InlineButton
+                  disabled={mangalChat.pending !== null}
+                  onClick={() => void mangalChat.link()}
+                >
                   {mangalChat.pending === "link" ? gt("Opening…") : gt("Link T3 Chat")}
                 </InlineButton>
               ) : (

@@ -423,8 +423,16 @@ effectIt.effect("restores into a leftover worktree folder that cannot itself be 
 });
 
 it.each([
-  { label: "directly in the scratch root", folder: "/tmp/mangal-home/scratch/notes", recreated: true },
-  { label: "below another folder", folder: "/tmp/mangal-home/scratch/notes/deep", recreated: false },
+  {
+    label: "directly in the scratch root",
+    folder: "/tmp/mangal-home/scratch/notes",
+    recreated: true,
+  },
+  {
+    label: "below another folder",
+    folder: "/tmp/mangal-home/scratch/notes/deep",
+    recreated: false,
+  },
   {
     label: "in another project",
     folder: "/tmp/elsewhere/notes",
@@ -2133,7 +2141,9 @@ effectIt.effect.each([
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "mangal-restore-setup-" });
+    const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "mangal-restore-setup-",
+    });
     const worktreePath = path.join(worktreesDir, "project", "restore");
     const setupStarted = yield* Deferred.make<void>();
     const setupDone = yield* Deferred.make<ProjectSetupScriptRunner.ProjectSetupScriptCompletion>();
@@ -2195,7 +2205,9 @@ effectIt.effect("runs setup for a worktree a send recreated before dispatch", ()
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "mangal-sent-setup-" });
+    const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "mangal-sent-setup-",
+    });
     const worktreePath = path.join(worktreesDir, "project", "restore");
     yield* fileSystem.makeDirectory(path.join(worktreePath, ".git"), { recursive: true });
     const runSetup = vi.fn(() => Effect.succeed({ status: "no-script" as const }));

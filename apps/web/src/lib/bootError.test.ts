@@ -21,7 +21,9 @@ const notOnPath = (launcherPath: string | null): DesktopCliCommandState => ({
 describe("resolveTriageCommand", () => {
   it("prefers mangal on PATH, then the desktop launcher", async () => {
     const onPath = { ...notOnPath("/home/me/.mangal/bin/mangal"), onPath: true };
-    await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe("mangal triage");
+    await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe(
+      "mangal triage",
+    );
     await expect(
       resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.mangal/bin/mangal"))),
     ).resolves.toBe("/home/me/.mangal/bin/mangal triage");
@@ -32,7 +34,9 @@ describe("resolveTriageCommand", () => {
       resolveTriageCommand(desktopWith(async () => notOnPath("/Users/O'Neil/.mangal/bin/mangal"))),
     ).resolves.toBe(`'/Users/O'"'"'Neil/.mangal/bin/mangal' triage`);
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("C:\\Users\\Me\\.mangal\\bin\\mangal.cmd"))),
+      resolveTriageCommand(
+        desktopWith(async () => notOnPath("C:\\Users\\Me\\.mangal\\bin\\mangal.cmd")),
+      ),
     ).resolves.toBe("C:\\Users\\Me\\.mangal\\bin\\mangal.cmd triage");
     await expect(
       resolveTriageCommand(
