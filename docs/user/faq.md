@@ -27,7 +27,7 @@ Yes, for the source code. The [MIT License](../../LICENSE) covers source code on
 
 ## Can I connect more than 3 machines with Mangal Connect?
 
-Yes. Link a paid T3 Chat account from your account menu → **T3 Chat → Link T3 Chat**: T3 Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with T3 Chat](./remote-access.md#more-machines-with-t3-chat).
+Not through Mangal Connect. Deregister a host you no longer use, or pair extra machines over Tailscale or your LAN. See [Machine limit](./remote-access.md#machine-limit).
 
 ## Why is my Claude 5-hour limit draining so fast?
 

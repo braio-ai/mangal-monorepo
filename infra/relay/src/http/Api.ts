@@ -52,6 +52,7 @@ import {
   RelayManagedEndpointRecoveryProofPayload,
   type RelayDpopAccessTokenScope,
   RelayInternalError,
+  DEFAULT_MANAGED_TUNNEL_LIMIT,
 } from "@mangal/contracts/relay";
 import {
   normalizeRelayIssuer,
@@ -78,7 +79,6 @@ import * as ManagedTunnelLimits from "../environments/ManagedTunnelLimits.ts";
 import * as ManagedEndpointAllocations from "../environments/ManagedEndpointAllocations.ts";
 import * as EnvironmentPublishSignatures from "../environments/EnvironmentPublishSignatures.ts";
 import * as MobileRegistrations from "../agentActivity/MobileRegistrations.ts";
-import * as T3ChatAccounts from "../t3chat/T3ChatAccounts.ts";
 import { withSpanAttributes } from "../observability.ts";
 import { isRelayHookPath, redactRelayHookUrl } from "../hooks/HookForwarder.ts";
 import * as RelayDb from "../db.ts";
@@ -814,7 +814,6 @@ export const layerClientApi = HttpApiBuilder.group(
     const links = yield* EnvironmentLinks.EnvironmentLinks;
     const managedEndpointProvider = yield* ManagedEndpointProvider.ManagedEndpointProvider;
     const devices = yield* Devices.Devices;
-    const mangalChat = yield* T3ChatAccounts.T3ChatAccounts;
     const tunnelLimits = yield* ManagedTunnelLimits.ManagedTunnelLimits;
     return handlers
       .handle(
@@ -988,46 +987,14 @@ export const layerClientApi = HttpApiBuilder.group(
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "getT3ChatLink",
-        Effect.fn("relay.api.client.getT3ChatLink")(function* () {
+        "getManagedTunnelLimit",
+        Effect.fn("relay.api.client.getManagedTunnelLimit")(function* () {
           yield* appendRelayCredentialResponseHeaders;
           const { userId } = yield* RelayClientPrincipal;
-          const link = mangalChat.available
-            ? yield* mangalChat
-                .getLink({ userId })
-                .pipe(Effect.catch(() => relayInternalErrorResponse("upstream_unavailable")))
-            : null;
-          const maxTunnelsOverride = yield* tunnelLimits
+          const override = yield* tunnelLimits
             .getOverride({ userId })
             .pipe(Effect.catch(() => relayInternalErrorResponse("internal_error")));
-          return {
-            available: mangalChat.available,
-            link,
-            ...(maxTunnelsOverride === null ? {} : { maxTunnelsOverride }),
-          };
-        }, mapRelayCommonApiErrors("not_authorized")),
-      )
-      .handle(
-        "createT3ChatLinkRequest",
-        Effect.fn("relay.api.client.createT3ChatLinkRequest")(function* () {
-          const { userId } = yield* RelayClientPrincipal;
-          const url = yield* mangalChat.createLinkUrl({ userId }).pipe(
-            Effect.catchTags({
-              T3ChatNotConfigured: () => relayInternalErrorResponse("internal_error"),
-              ClerkUserLookupFailed: () => relayInternalErrorResponse("upstream_unavailable"),
-            }),
-          );
-          return { url };
-        }, mapRelayCommonApiErrors("not_authorized")),
-      )
-      .handle(
-        "unlinkT3Chat",
-        Effect.fn("relay.api.client.unlinkT3Chat")(function* () {
-          const { userId } = yield* RelayClientPrincipal;
-          yield* mangalChat
-            .unlink({ userId })
-            .pipe(Effect.catch(() => relayInternalErrorResponse("upstream_unavailable")));
-          return { ok: true };
+          return { maxTunnels: override ?? DEFAULT_MANAGED_TUNNEL_LIMIT };
         }, mapRelayCommonApiErrors("not_authorized")),
       );
   }),
