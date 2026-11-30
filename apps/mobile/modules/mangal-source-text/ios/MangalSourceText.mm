@@ -117,7 +117,7 @@ MangalSourceTextOutsideTapCoordinatorForWindow(UIWindow *window) {
   return coordinator;
 }
 
-@interface MangalSourceText () <RCTT3SourceTextViewProtocol, UITextViewDelegate,
+@interface MangalSourceText () <RCTMangalSourceTextViewProtocol, UITextViewDelegate,
                             MangalSourceTextOutsideTapTarget>
 @end
 

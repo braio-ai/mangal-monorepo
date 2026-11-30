@@ -6,7 +6,7 @@
 
 using namespace facebook::react;
 
-@interface MangalSourceTextRun () <RCTT3SourceTextRunViewProtocol>
+@interface MangalSourceTextRun () <RCTMangalSourceTextRunViewProtocol>
 
 @end
 
