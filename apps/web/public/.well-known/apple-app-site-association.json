@@ -3,9 +3,9 @@
     "details": [
       {
         "appIDs": [
-          "ARK85ZXQ4Z.ai.braio.mangal",
-          "ARK85ZXQ4Z.ai.braio.mangal.preview",
-          "ARK85ZXQ4Z.ai.braio.mangal.dev"
+          "G292C8CN3X.ai.braio.mangal",
+          "G292C8CN3X.ai.braio.mangal.preview",
+          "G292C8CN3X.ai.braio.mangal.dev"
         ],
         "components": [{ "/": "/threads/*" }]
       }
