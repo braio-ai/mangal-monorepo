@@ -1,4 +1,4 @@
-const PROJECT_ID = "d763fcb8-d37c-41ea-a773-b54a0ab4a454";
+const PROJECT_ID = "00000000-0000-0000-0000-000000000000";
 const APP_SCHEME = "mangal-code";
 
 function readState(body) {
