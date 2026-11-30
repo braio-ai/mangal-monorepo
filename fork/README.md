@@ -40,6 +40,8 @@ Hosts stay one label under `braio.ai`, because Cloudflare covers only third-leve
 
 The company `T3 Tools, Inc.` becomes `Braio`, every mailbox on an upstream domain becomes `team@braio.ai`, and upstream's PostHog key becomes `phc_REPLACE_WITH_MANGAL_POSTHOG_KEY`. The `LICENSE` copyright notice stays as MIT requires. The GNOME extension UUID `snap-shot@…` is an identifier, not a mailbox, so it keeps its own name.
 
+Upstream's Apple team `ARK85ZXQ4Z` becomes the developer's team `G292C8CN3X`. Upstream's Expo (EAS) project becomes the nil UUID, and its update URL becomes `https://mangal-updates.invalid`, so builds never talk to upstream's Expo project. Replace both once Mangal has its own Apple Developer Program team and EAS project.
+
 The "T3" glyph path (wordmark components, widget mark, DMG backgrounds, `assets/prod/logo.svg`, Android drawable) becomes the Braio mark, fitted into the glyph's box. If upstream redraws the glyph, the script names the files where it no longer matches.
 
 App icons are not part of the rename. Their Icon Composer sources in `assets/*/app-icon.icon` carry the Braio mark on `main`. After changing them, run `vp run icons:export` and `vp run icons:export:android`.

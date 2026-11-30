@@ -252,6 +252,14 @@ export function rebrandText(
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
+  // Upstream's Apple team and Expo project. Ours until Mangal has its own: the developer's team,
+  // and no Expo project (`.invalid` never resolves, the nil UUID matches nothing).
+  s = s.replaceAll("ARK85ZXQ4Z", "G292C8CN3X");
+  s = s.replaceAll(
+    "https://u.expo.dev/d763fcb8-d37c-41ea-a773-b54a0ab4a454",
+    "https://mangal-updates.invalid",
+  );
+  s = s.replaceAll("d763fcb8-d37c-41ea-a773-b54a0ab4a454", "00000000-0000-0000-0000-000000000000");
   // React Native codegen prefixes component names with RCT, hiding the camelCase boundary.
   s = s.replace(/\bRCTT3(?=[A-Z])/g, "RCTMangal");
   s = rebrandTokens(s, wordsOnly);
