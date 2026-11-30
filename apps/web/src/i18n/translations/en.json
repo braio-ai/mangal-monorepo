@@ -614,7 +614,6 @@
   "95415031a0ab40f5": "Relay could not link the environment ({reason}).",
   "cf6c0a128ca2424d": "Relay cannot provision the managed endpoint ({reason}). Failed stage: {stage}.",
   "b3ba3316beb56b56": "Relay cannot provision the managed endpoint ({reason}).",
-  "f3e5aaaa3fe5c97b": "Relay refused the link: this account already has its maximum of {maxTunnels} managed tunnels. Unlink an environment, or link a paid T3 Chat account in your Mangal Connect account settings on web or desktop. Pro raises the default limit to {pro} and Premier to {premier}.",
   "3fa8dd65853cde4a": "Relay refused the link: this account already has its maximum of {maxTunnels} managed tunnels. Unlink an environment to free one up.",
   "5860595dfbdb353d": "Relay rejected an expired agent activity publish proof.",
   "a9c2a00bd53a7ad6": "Relay rejected the agent activity publish proof ({reason}).",
@@ -635,9 +634,6 @@
   "7147a8d6ea393093": "Relay mobile device unregistration timed out.",
   "936e50d45c51c355": "Relay Live Activity registration timed out.",
   "37aced7201e3dfd5": "Relay agent activity snapshot timed out.",
-  "97a0e5a3bfc39f01": "Relay T3 Chat link lookup timed out.",
-  "90942977620bfa54": "Relay T3 Chat link request timed out.",
-  "89b6523bc5027dec": "Relay T3 Chat unlinking timed out.",
   "1b131f4a1e385e63": "Relay URL must be a secure absolute HTTPS origin.",
   "b78ffb07a78ccdaa": "Could not exchange relay DPoP access token.",
   "dcb4e4eac85cd701": "Could not exchange relay DPoP access token:",
@@ -663,12 +659,6 @@
   "39580b186af968a2": "Could not register relay live activity:",
   "eca3f17b9bacc81d": "Could not read relay agent activity snapshot.",
   "b807e9d8a69b58e7": "Could not read relay agent activity snapshot:",
-  "6631ca029bacc351": "Could not read linked T3 Chat account.",
-  "14d596018bb793a0": "Could not read linked T3 Chat account:",
-  "36432edd4485ea02": "Could not start T3 Chat linking.",
-  "a2ff94aae58fa7a5": "Could not start T3 Chat linking:",
-  "cc1e2c278f47a9a3": "Could not unlink T3 Chat account.",
-  "ba8abde6fed6eae8": "Could not unlink T3 Chat account:",
   "60f753a10ca45e3b": "Relay granted unexpected DPoP access token scopes.",
   "db175ac741d0a3c8": "Could not create relay token DPoP proof.",
   "f8a02d02a4ccb3a2": "Could not create relay request DPoP proof.",
@@ -676,8 +666,6 @@
   "1270cc3e1f1221ee": "Timed out obtaining the Mangal Connect session token.",
   "28d9fa3ad01f1ed6": "The Mangal Connect session token is unavailable.",
   "6853a54a54a4248c": "Sign in to Mangal Connect before deregistering an environment.",
-  "1fc20eae57b0eaa4": "Sign in to Mangal Connect before linking T3 Chat.",
-  "ee12acbedd6e6732": "Sign in to Mangal Connect before unlinking T3 Chat.",
   "46b843d8f8ab759b": "Sign in to Mangal Connect before loading relay data.",
   "39850a8629ab8581": "Could not load Mangal Connect data.",
   "815d11d0059f89b0": "This connection requires {scope}.",
@@ -5115,66 +5103,6 @@
     "."
   ],
   "3bd17825c03a079e": "Remove from this device",
-  "b9090eb6517e2e6e": "Link a paid T3 Chat account for more Mangal Connect tunnels: up to {pro} with Pro, {premier} with Premier.",
-  "fa83ec856513632c": "Not linked",
-  "24bab46ab33849d8": "You confirm the link on t3.chat.",
-  "beee4f20216dd965": "Unlinking…",
-  "ce63a11bca54e095": "Unlink",
-  "33816562fde5450a": "Opening…",
-  "059a4cf9769039b8": "Link T3 Chat",
-  "7a61689a0b789db0": [
-    "Premier · up to ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " tunnels"
-  ],
-  "eadafc8408e122aa": [
-    "Pro · up to ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " tunnels.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Upgrade on T3 Chat"
-    },
-    " ",
-    "to Premier for ",
-    {
-      "i": 3,
-      "k": "_gt_value_3",
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Upgrade on T3 Chat"
-    },
-    " ",
-    "for more tunnels"
-  ],
-  "c62b030942233a2e": "Could not load T3 Chat link",
-  "30ab11ae53a63137": "This Mangal Connect server does not support T3 Chat linking.",
-  "ac298836b1483a1a": [
-    "Confirm on",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "t3.chat"
-    },
-    ", then select Refresh."
-  ],
   "f6d3505a53044f73": "Retry Mangal Connect",
   "a0ffb88ab8027aed": "Sign in to Mangal Connect",
   "b28a147f66b0e088": "Link date unavailable",
@@ -5201,13 +5129,10 @@
     "” will be removed from this account."
   ],
   "766ec781fe1e67d9": "Mangal Connect access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
-  "7364ee75aca1673d": "Upgrade on T3 Chat",
   "c0c6eccf212e44ab": "Could not load Mangal Connect environments",
   "6e9c36110fff2893": "Loading environments…",
   "31a92fe1653b8fe5": "No Mangal Connect environments",
   "bdaf22d23a46290b": "Link an environment from its local Settings to make it available through Mangal Connect.",
-  "4ca5cd9620f5034e": "Could not start linking",
-  "cb9a3a318d10fcbf": "Could not unlink T3 Chat",
   "3fb9b9039357c0fe": "Mangal Connect route added",
   "97e57975f9afd3b5": "Environment added",
   "57e43d3356673c03": "{environment} falls back to Mangal Connect when its other routes are unreachable.",
@@ -5280,15 +5205,9 @@
     " locally."
   ],
   "f042fc0f38af7e57": "Download and install",
-  "ac6b00c217d156e2": "Link T3 Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.",
-  "4c7f00b3a935fda0": "Upgrade to T3 Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.",
-  "94d4efdfa061e791": "Upgrade to T3 Chat Premier for up to {premier} tunnels.",
   "c514527399c1187f": "{used} of {limit} tunnels in use",
   "00aaaf51b94cf89d": "Mangal Connect tunnels in use",
-  "43c211068ab48950": "Switch to Tailscale or get more tunnels by linking your T3 Chat sub (sorry!)",
-  "0d2e28cc30790c9f": "Switch to Tailscale or get more tunnels by upgrading your T3 Chat sub (sorry!)",
   "897c43fea0cdd373": "Switch to Tailscale or deregister an environment you no longer use (sorry!)",
-  "2e8204f5adb9ab51": "Link T3 Chat",
   "15d0b952ce2b6cf7": "Manage tunnels",
   "2851d4a61427a90d": "You're out of tunnels (they cost us money).",
   "c752acb0b7088295": "Connected",
@@ -9851,7 +9770,6 @@
   "579a261154e2db62": "Copy MCP URL",
   "4a1e6124e121d54f": "Copy trace ID",
   "ffd3cdd328e21c9d": "Copy",
-  "8693499e957364d1": "Get more tunnels",
   "903d91cbbe864b52": "No saved remote environments",
   "c6ecee717dfa118b": "Su",
   "47ef4ce689384c76": "Mo",

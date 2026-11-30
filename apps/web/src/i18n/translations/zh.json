@@ -614,7 +614,6 @@
   "95415031a0ab40f5": "中继无法关联环境（{reason}）。",
   "cf6c0a128ca2424d": "中继无法预配托管端点（{reason}）。失败阶段：{stage}。",
   "b3ba3316beb56b56": "中继无法配置托管端点（{reason}）。",
-  "f3e5aaaa3fe5c97b": "中继拒绝了关联：此账户的托管隧道已达上限 {maxTunnels} 个。请取消关联一个环境，或在网页版或桌面版的 Mangal Connect 账户设置中关联付费 T3 Chat 账户。Pro 会将默认上限提高到 {pro} 个，Premier 提高到 {premier} 个。",
   "3fa8dd65853cde4a": "中继拒绝了关联：此账户的托管隧道已达上限 {maxTunnels} 个。请取消关联一个环境以腾出名额。",
   "5860595dfbdb353d": "中继拒绝了已过期的智能体活动发布证明。",
   "a9c2a00bd53a7ad6": "中继拒绝了智能体活动发布证明（{reason}）。",
@@ -635,9 +634,6 @@
   "7147a8d6ea393093": "中继注销移动设备超时。",
   "936e50d45c51c355": "中继注册实时活动超时。",
   "37aced7201e3dfd5": "中继获取智能体活动快照超时。",
-  "97a0e5a3bfc39f01": "中继查询 T3 Chat 关联超时。",
-  "90942977620bfa54": "中继请求 T3 Chat 关联超时。",
-  "89b6523bc5027dec": "中继取消 T3 Chat 关联超时。",
   "1b131f4a1e385e63": "中继 URL 必须是安全的绝对 HTTPS 源地址。",
   "b78ffb07a78ccdaa": "无法通过中继交换 DPoP 访问 token。",
   "dcb4e4eac85cd701": "无法交换中继 DPoP 访问 token：",
@@ -663,12 +659,6 @@
   "39580b186af968a2": "无法注册中继实时活动：",
   "eca3f17b9bacc81d": "无法通过中继获取智能体活动快照。",
   "b807e9d8a69b58e7": "无法读取中继智能体活动快照：",
-  "6631ca029bacc351": "无法读取已关联的 T3 Chat 账户。",
-  "14d596018bb793a0": "无法读取已关联的 T3 Chat 账户：",
-  "36432edd4485ea02": "无法通过中继请求 T3 Chat 关联。",
-  "a2ff94aae58fa7a5": "无法开始关联 T3 Chat：",
-  "cc1e2c278f47a9a3": "无法通过中继取消 T3 Chat 关联。",
-  "ba8abde6fed6eae8": "无法取消关联 T3 Chat 账户：",
   "60f753a10ca45e3b": "中继授予了意外的 DPoP 访问 token 权限范围。",
   "db175ac741d0a3c8": "无法创建中继 token 的 DPoP 证明。",
   "f8a02d02a4ccb3a2": "无法创建中继请求的 DPoP 证明。",
@@ -676,8 +666,6 @@
   "1270cc3e1f1221ee": "获取 Mangal Connect 登录 token 超时。",
   "28d9fa3ad01f1ed6": "Mangal Connect 登录 token 不可用。",
   "6853a54a54a4248c": "请先登录 Mangal Connect，再注销环境。",
-  "1fc20eae57b0eaa4": "请先登录 Mangal Connect，再关联 T3 Chat。",
-  "ee12acbedd6e6732": "请先登录 Mangal Connect，再取消关联 T3 Chat。",
   "46b843d8f8ab759b": "请先登录 Mangal Connect，再加载中继数据。",
   "39850a8629ab8581": "无法加载 Mangal Connect 数据。",
   "815d11d0059f89b0": "此连接需要 {scope} 权限。",
@@ -5119,66 +5107,6 @@
     "。"
   ],
   "3bd17825c03a079e": "从此设备移除",
-  "b9090eb6517e2e6e": "关联付费 T3 Chat 账户可获得更多 Mangal Connect 隧道：Pro 最多 {pro} 条，Premier 最多 {premier} 条。",
-  "fa83ec856513632c": "未关联",
-  "24bab46ab33849d8": "你需要在 t3.chat 上确认关联。",
-  "beee4f20216dd965": "正在取消关联…",
-  "ce63a11bca54e095": "取消关联",
-  "33816562fde5450a": "正在打开…",
-  "059a4cf9769039b8": "关联 T3 Chat",
-  "7a61689a0b789db0": [
-    "Premier · 最多 ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " 个隧道"
-  ],
-  "eadafc8408e122aa": [
-    "Pro · 最多 ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " 个隧道。",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "在 T3 Chat 上升级"
-    },
-    " ",
-    "到 Premier 可获得 ",
-    {
-      "i": 3,
-      "k": "_gt_value_3",
-      "v": "v"
-    },
-    " 个。"
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "在 T3 Chat 上升级"
-    },
-    " ",
-    "以获得更多隧道"
-  ],
-  "c62b030942233a2e": "无法加载 T3 Chat 关联",
-  "30ab11ae53a63137": "此 Mangal Connect 服务器不支持关联 T3 Chat。",
-  "ac298836b1483a1a": [
-    "请在",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "t3.chat"
-    },
-    " 上确认，然后选择“刷新”。"
-  ],
   "f6d3505a53044f73": "重试 Mangal Connect",
   "a0ffb88ab8027aed": "登录 Mangal Connect",
   "b28a147f66b0e088": "关联日期不可用",
@@ -5205,13 +5133,10 @@
     "”将从此账户中移除。"
   ],
   "766ec781fe1e67d9": "将撤销 Mangal Connect 访问权限、移除托管隧道，并释放一个主机名额。你设备上的本地连接不受影响。",
-  "7364ee75aca1673d": "在 T3 Chat 升级",
   "c0c6eccf212e44ab": "无法加载 Mangal Connect 环境",
   "6e9c36110fff2893": "正在加载环境…",
   "31a92fe1653b8fe5": "没有 Mangal Connect 环境",
   "bdaf22d23a46290b": "在环境本地的“设置”中关联它，即可通过 Mangal Connect 访问。",
-  "4ca5cd9620f5034e": "无法开始关联",
-  "cb9a3a318d10fcbf": "无法取消关联 T3 Chat",
   "3fb9b9039357c0fe": "已添加 Mangal Connect 线路",
   "97e57975f9afd3b5": "已添加环境",
   "57e43d3356673c03": "当其他线路无法访问时，{environment} 会改用 Mangal Connect。",
@@ -5284,15 +5209,9 @@
     "。"
   ],
   "f042fc0f38af7e57": "下载并安装",
-  "ac6b00c217d156e2": "关联 T3 Chat Pro 最多可用 {pro} 条隧道，Premier 最多 {premier} 条。",
-  "4c7f00b3a935fda0": "升级到 T3 Chat Pro 最多可用 {pro} 条隧道，Premier 最多 {premier} 条。",
-  "94d4efdfa061e791": "升级到 T3 Chat Premier 最多可用 {premier} 条隧道。",
   "c514527399c1187f": "已使用 {used}/{limit} 条隧道",
   "00aaaf51b94cf89d": "已使用的 Mangal Connect 隧道",
-  "43c211068ab48950": "可以改用 Tailscale，或关联你的 T3 Chat 订阅来获取更多隧道（抱歉！）",
-  "0d2e28cc30790c9f": "可以改用 Tailscale，或升级你的 T3 Chat 订阅来获取更多隧道（抱歉！）",
   "897c43fea0cdd373": "可以改用 Tailscale，或注销一个不再使用的环境（抱歉！）",
-  "2e8204f5adb9ab51": "关联 T3 Chat",
   "15d0b952ce2b6cf7": "管理隧道",
   "2851d4a61427a90d": "你的隧道已用完（隧道需要我们付费）。",
   "c752acb0b7088295": "已连接",
@@ -9858,7 +9777,6 @@
   "579a261154e2db62": "复制 MCP URL",
   "4a1e6124e121d54f": "复制追踪 ID",
   "ffd3cdd328e21c9d": "复制",
-  "8693499e957364d1": "获取更多隧道",
   "903d91cbbe864b52": "没有已保存的远程环境",
   "c6ecee717dfa118b": "日",
   "47ef4ce689384c76": "一",

@@ -22,13 +22,12 @@ on:
           - dark
           - light
       theme:
-        description: Palette to capture (all multiplies the run by six)
+        description: Palette to capture (all multiplies the run by five)
         required: true
         default: mangal-code
         type: choice
         options:
           - mangal-code
-          - t3-chat
           - grove
           - ocean
           - ember

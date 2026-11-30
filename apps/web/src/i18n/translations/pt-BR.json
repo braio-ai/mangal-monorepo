@@ -614,7 +614,6 @@
   "95415031a0ab40f5": "O relay não conseguiu vincular o ambiente ({reason}).",
   "cf6c0a128ca2424d": "O relay não consegue provisionar o endpoint gerenciado ({reason}). Etapa com falha: {stage}.",
   "b3ba3316beb56b56": "O relay não consegue provisionar o endpoint gerenciado ({reason}).",
-  "f3e5aaaa3fe5c97b": "O relay recusou o vínculo: esta conta já atingiu o máximo de {maxTunnels} túneis gerenciados. Desvincule um ambiente ou vincule uma conta paga do T3 Chat nas configurações da sua conta do Mangal Connect na web ou no desktop. O Pro aumenta o limite padrão para {pro} e o Premier para {premier}.",
   "3fa8dd65853cde4a": "O relay recusou o vínculo: esta conta já atingiu o máximo de {maxTunnels} túneis gerenciados. Desvincule um ambiente para liberar um.",
   "5860595dfbdb353d": "O relay rejeitou uma prova de publicação de atividade dos agentes expirada.",
   "a9c2a00bd53a7ad6": "O relay rejeitou a prova de publicação de atividade dos agentes ({reason}).",
@@ -635,9 +634,6 @@
   "7147a8d6ea393093": "O cancelamento do registro de dispositivo móvel no relay atingiu o tempo limite.",
   "936e50d45c51c355": "O registro de Live Activity no relay atingiu o tempo limite.",
   "37aced7201e3dfd5": "O snapshot de atividade dos agentes do relay atingiu o tempo limite.",
-  "97a0e5a3bfc39f01": "A consulta do vínculo com o T3 Chat no relay atingiu o tempo limite.",
-  "90942977620bfa54": "A solicitação de vínculo com o T3 Chat no relay atingiu o tempo limite.",
-  "89b6523bc5027dec": "A desvinculação do T3 Chat no relay atingiu o tempo limite.",
   "1b131f4a1e385e63": "A URL do relay precisa ser uma origem HTTPS absoluta e segura.",
   "b78ffb07a78ccdaa": "Não foi possível trocar o token de acesso DPoP do relay.",
   "dcb4e4eac85cd701": "Não foi possível trocar o token de acesso DPoP do relay:",
@@ -663,12 +659,6 @@
   "39580b186af968a2": "Não foi possível registrar a Live Activity no relay:",
   "eca3f17b9bacc81d": "Não foi possível ler o snapshot de atividade dos agentes do relay.",
   "b807e9d8a69b58e7": "Não foi possível ler o snapshot de atividade dos agentes do relay:",
-  "6631ca029bacc351": "Não foi possível ler a conta vinculada do T3 Chat.",
-  "14d596018bb793a0": "Não foi possível ler a conta vinculada do T3 Chat:",
-  "36432edd4485ea02": "Não foi possível iniciar a vinculação com o T3 Chat.",
-  "a2ff94aae58fa7a5": "Não foi possível iniciar a vinculação com o T3 Chat:",
-  "cc1e2c278f47a9a3": "Não foi possível desvincular a conta do T3 Chat.",
-  "ba8abde6fed6eae8": "Não foi possível desvincular a conta do T3 Chat:",
   "60f753a10ca45e3b": "O relay concedeu escopos inesperados ao token de acesso DPoP.",
   "db175ac741d0a3c8": "Não foi possível criar a prova DPoP do token do relay.",
   "f8a02d02a4ccb3a2": "Não foi possível criar a prova DPoP da solicitação ao relay.",
@@ -676,8 +666,6 @@
   "1270cc3e1f1221ee": "Tempo esgotado ao obter o token de sessão do Mangal Connect.",
   "28d9fa3ad01f1ed6": "O token de sessão do Mangal Connect não está disponível.",
   "6853a54a54a4248c": "Entre no Mangal Connect antes de cancelar o registro de um ambiente.",
-  "1fc20eae57b0eaa4": "Entre no Mangal Connect antes de vincular o T3 Chat.",
-  "ee12acbedd6e6732": "Entre no Mangal Connect antes de desvincular o T3 Chat.",
   "46b843d8f8ab759b": "Entre no Mangal Connect antes de carregar os dados do relay.",
   "39850a8629ab8581": "Não foi possível carregar os dados do Mangal Connect.",
   "815d11d0059f89b0": "Esta conexão exige {scope}.",
@@ -5113,66 +5101,6 @@
     "."
   ],
   "3bd17825c03a079e": "Remover deste dispositivo",
-  "b9090eb6517e2e6e": "Vincule uma conta paga do T3 Chat para ter mais túneis do Mangal Connect: até {pro} com o Pro e {premier} com o Premier.",
-  "fa83ec856513632c": "Não vinculado",
-  "24bab46ab33849d8": "Você confirma o vínculo no t3.chat.",
-  "beee4f20216dd965": "Desvinculando…",
-  "ce63a11bca54e095": "Desvincular",
-  "33816562fde5450a": "Abrindo…",
-  "059a4cf9769039b8": "Vincular T3 Chat",
-  "7a61689a0b789db0": [
-    "Premier · até ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " túneis"
-  ],
-  "eadafc8408e122aa": [
-    "Pro · até ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " túneis.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Faça upgrade no T3 Chat"
-    },
-    " ",
-    "para o Premier e tenha ",
-    {
-      "i": 3,
-      "k": "_gt_value_3",
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Faça upgrade no T3 Chat"
-    },
-    " ",
-    "para ter mais túneis"
-  ],
-  "c62b030942233a2e": "Não foi possível carregar o vínculo com o T3 Chat",
-  "30ab11ae53a63137": "Este servidor do Mangal Connect não permite vincular o T3 Chat.",
-  "ac298836b1483a1a": [
-    "Confirme no",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "t3.chat"
-    },
-    " e selecione Atualizar."
-  ],
   "f6d3505a53044f73": "Tentar o Mangal Connect novamente",
   "a0ffb88ab8027aed": "Entrar no Mangal Connect",
   "b28a147f66b0e088": "Data do vínculo indisponível",
@@ -5199,13 +5127,10 @@
     "” será removido desta conta."
   ],
   "766ec781fe1e67d9": "O acesso ao Mangal Connect será revogado, os túneis gerenciados serão removidos e um espaço de host ficará disponível. As conexões locais nos seus dispositivos não mudam.",
-  "7364ee75aca1673d": "Fazer upgrade no T3 Chat",
   "c0c6eccf212e44ab": "Não foi possível carregar os ambientes do Mangal Connect",
   "6e9c36110fff2893": "Carregando ambientes…",
   "31a92fe1653b8fe5": "Nenhum ambiente do Mangal Connect",
   "bdaf22d23a46290b": "Vincule um ambiente pelas Configurações locais dele para disponibilizá-lo pelo Mangal Connect.",
-  "4ca5cd9620f5034e": "Não foi possível iniciar o vínculo",
-  "cb9a3a318d10fcbf": "Não foi possível desvincular o T3 Chat",
   "3fb9b9039357c0fe": "Rota do Mangal Connect adicionada",
   "97e57975f9afd3b5": "Ambiente adicionado",
   "57e43d3356673c03": "{environment} usa o Mangal Connect como alternativa quando as outras rotas estão inacessíveis.",
@@ -5278,15 +5203,9 @@
     " localmente."
   ],
   "f042fc0f38af7e57": "Baixar e instalar",
-  "ac6b00c217d156e2": "Vincule o T3 Chat Pro para ter até {pro} túneis ou o Premier para ter até {premier}.",
-  "4c7f00b3a935fda0": "Faça upgrade para o T3 Chat Pro para ter até {pro} túneis ou para o Premier para ter até {premier}.",
-  "94d4efdfa061e791": "Faça upgrade para o T3 Chat Premier para ter até {premier} túneis.",
   "c514527399c1187f": "{used} de {limit} túneis em uso",
   "00aaaf51b94cf89d": "Túneis do Mangal Connect em uso",
-  "43c211068ab48950": "Mude para o Tailscale ou ganhe mais túneis vinculando sua assinatura do T3 Chat (desculpe!)",
-  "0d2e28cc30790c9f": "Mude para o Tailscale ou ganhe mais túneis fazendo upgrade da sua assinatura do T3 Chat (desculpe!)",
   "897c43fea0cdd373": "Mude para o Tailscale ou cancele o registro de um ambiente que você não usa mais (desculpe!)",
-  "2e8204f5adb9ab51": "Vincular T3 Chat",
   "15d0b952ce2b6cf7": "Gerenciar túneis",
   "2851d4a61427a90d": "Seus túneis acabaram (eles custam dinheiro para nós).",
   "c752acb0b7088295": "Conectado",
@@ -9842,7 +9761,6 @@
   "579a261154e2db62": "Copiar URL do MCP",
   "4a1e6124e121d54f": "Copiar ID de rastreamento",
   "ffd3cdd328e21c9d": "Copiar",
-  "8693499e957364d1": "Obter mais túneis",
   "903d91cbbe864b52": "Nenhum ambiente remoto salvo",
   "c6ecee717dfa118b": "Do",
   "47ef4ce689384c76": "Se",

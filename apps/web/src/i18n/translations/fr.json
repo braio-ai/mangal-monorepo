@@ -614,7 +614,6 @@
   "95415031a0ab40f5": "Le relais n’a pas pu associer l’environnement ({reason}).",
   "cf6c0a128ca2424d": "Le relais ne peut pas provisionner le point de terminaison géré ({reason}). Étape en échec : {stage}.",
   "b3ba3316beb56b56": "Le relais ne peut pas provisionner le point de terminaison géré ({reason}).",
-  "f3e5aaaa3fe5c97b": "Le relais a refusé l’association : ce compte a déjà atteint son maximum de {maxTunnels} tunnels gérés. Dissociez un environnement, ou associez un compte T3 Chat payant dans les paramètres de votre compte Mangal Connect sur le web ou sur desktop. Pro relève la limite par défaut à {pro} et Premier à {premier}.",
   "3fa8dd65853cde4a": "Le relais a refusé l’association : ce compte a déjà atteint son maximum de {maxTunnels} tunnels gérés. Dissociez un environnement pour en libérer un.",
   "5860595dfbdb353d": "Le relais a rejeté une preuve de publication d’activité d’agent expirée.",
   "a9c2a00bd53a7ad6": "Le relais a rejeté la preuve de publication d’activité d’agent ({reason}).",
@@ -635,9 +634,6 @@
   "7147a8d6ea393093": "Délai dépassé pour la désinscription de l’appareil mobile du relais.",
   "936e50d45c51c355": "Délai dépassé pour l’inscription de la Live Activity auprès du relais.",
   "37aced7201e3dfd5": "Délai dépassé pour l’instantané d’activité des agents du relais.",
-  "97a0e5a3bfc39f01": "Délai dépassé pour la recherche de l’association T3 Chat du relais.",
-  "90942977620bfa54": "Délai dépassé pour la demande d’association T3 Chat du relais.",
-  "89b6523bc5027dec": "Délai dépassé pour la dissociation de T3 Chat du relais.",
   "1b131f4a1e385e63": "L’URL du relais doit être une origine HTTPS absolue et sécurisée.",
   "b78ffb07a78ccdaa": "Impossible d’échanger le jeton d’accès DPoP du relais.",
   "dcb4e4eac85cd701": "Impossible d’échanger le jeton d’accès DPoP du relais :",
@@ -663,12 +659,6 @@
   "39580b186af968a2": "Impossible d’inscrire la Live Activity auprès du relais :",
   "eca3f17b9bacc81d": "Impossible de lire l’instantané d’activité des agents du relais.",
   "b807e9d8a69b58e7": "Impossible de lire l’instantané d’activité des agents du relais :",
-  "6631ca029bacc351": "Impossible de lire le compte T3 Chat associé.",
-  "14d596018bb793a0": "Impossible de lire le compte T3 Chat associé :",
-  "36432edd4485ea02": "Impossible de lancer l’association à T3 Chat.",
-  "a2ff94aae58fa7a5": "Impossible de lancer l’association à T3 Chat :",
-  "cc1e2c278f47a9a3": "Impossible de dissocier le compte T3 Chat.",
-  "ba8abde6fed6eae8": "Impossible de dissocier le compte T3 Chat :",
   "60f753a10ca45e3b": "Le relais a accordé des portées inattendues au jeton d’accès DPoP.",
   "db175ac741d0a3c8": "Impossible de créer la preuve DPoP du jeton du relais.",
   "f8a02d02a4ccb3a2": "Impossible de créer la preuve DPoP de la requête au relais.",
@@ -676,8 +666,6 @@
   "1270cc3e1f1221ee": "Délai dépassé pour l’obtention du jeton de session Mangal Connect.",
   "28d9fa3ad01f1ed6": "Le jeton de session Mangal Connect n’est pas disponible.",
   "6853a54a54a4248c": "Connectez-vous à Mangal Connect avant de désinscrire un environnement.",
-  "1fc20eae57b0eaa4": "Connectez-vous à Mangal Connect avant d’associer T3 Chat.",
-  "ee12acbedd6e6732": "Connectez-vous à Mangal Connect avant de dissocier T3 Chat.",
   "46b843d8f8ab759b": "Connectez-vous à Mangal Connect avant de charger les données du relais.",
   "39850a8629ab8581": "Impossible de charger les données Mangal Connect.",
   "815d11d0059f89b0": "Cette connexion nécessite {scope}.",
@@ -5114,66 +5102,6 @@
     "."
   ],
   "3bd17825c03a079e": "Retirer de cet appareil",
-  "b9090eb6517e2e6e": "Associez un compte T3 Chat payant pour plus de tunnels Mangal Connect : jusqu’à {pro} avec Pro, {premier} avec Premier.",
-  "fa83ec856513632c": "Non associé",
-  "24bab46ab33849d8": "Vous confirmez l’association sur t3.chat.",
-  "beee4f20216dd965": "Dissociation…",
-  "ce63a11bca54e095": "Dissocier",
-  "33816562fde5450a": "Ouverture…",
-  "059a4cf9769039b8": "Associer T3 Chat",
-  "7a61689a0b789db0": [
-    "Premier · jusqu’à ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " tunnels"
-  ],
-  "eadafc8408e122aa": [
-    "Pro · jusqu’à ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " tunnels.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Passez à Premier sur T3 Chat"
-    },
-    " ",
-    "pour en avoir ",
-    {
-      "i": 3,
-      "k": "_gt_value_3",
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Passez à l’offre supérieure sur T3 Chat"
-    },
-    " ",
-    "pour plus de tunnels"
-  ],
-  "c62b030942233a2e": "Impossible de charger l’association T3 Chat",
-  "30ab11ae53a63137": "Ce serveur Mangal Connect ne prend pas en charge l’association à T3 Chat.",
-  "ac298836b1483a1a": [
-    "Confirmez sur",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "t3.chat"
-    },
-    ", puis sélectionnez Actualiser."
-  ],
   "f6d3505a53044f73": "Réessayer Mangal Connect",
   "a0ffb88ab8027aed": "Se connecter à Mangal Connect",
   "b28a147f66b0e088": "Date d’association indisponible",
@@ -5200,13 +5128,10 @@
     " » sera retiré de ce compte."
   ],
   "766ec781fe1e67d9": "L’accès Mangal Connect sera révoqué, tout tunnel géré sera supprimé et un emplacement d’hôte se libérera. Les connexions locales de vos appareils ne sont pas modifiées.",
-  "7364ee75aca1673d": "Passer à l’offre supérieure sur T3 Chat",
   "c0c6eccf212e44ab": "Impossible de charger les environnements Mangal Connect",
   "6e9c36110fff2893": "Chargement des environnements…",
   "31a92fe1653b8fe5": "Aucun environnement Mangal Connect",
   "bdaf22d23a46290b": "Associez un environnement depuis ses Paramètres locaux pour le rendre disponible via Mangal Connect.",
-  "4ca5cd9620f5034e": "Impossible de lancer l’association",
-  "cb9a3a318d10fcbf": "Impossible de dissocier T3 Chat",
   "3fb9b9039357c0fe": "Route Mangal Connect ajoutée",
   "97e57975f9afd3b5": "Environnement ajouté",
   "57e43d3356673c03": "{environment} se rabat sur Mangal Connect quand ses autres routes sont injoignables.",
@@ -5279,15 +5204,9 @@
     " en local."
   ],
   "f042fc0f38af7e57": "Télécharger et installer",
-  "ac6b00c217d156e2": "Associez T3 Chat Pro pour jusqu’à {pro} tunnels, ou Premier pour jusqu’à {premier}.",
-  "4c7f00b3a935fda0": "Passez à T3 Chat Pro pour jusqu’à {pro} tunnels, ou Premier pour jusqu’à {premier}.",
-  "94d4efdfa061e791": "Passez à T3 Chat Premier pour jusqu’à {premier} tunnels.",
   "c514527399c1187f": "{used} tunnels utilisés sur {limit}",
   "00aaaf51b94cf89d": "Tunnels Mangal Connect utilisés",
-  "43c211068ab48950": "Passez à Tailscale ou obtenez plus de tunnels en associant votre abonnement T3 Chat (désolé !)",
-  "0d2e28cc30790c9f": "Passez à Tailscale ou obtenez plus de tunnels en améliorant votre abonnement T3 Chat (désolé !)",
   "897c43fea0cdd373": "Passez à Tailscale ou désinscrivez un environnement que vous n’utilisez plus (désolé !)",
-  "2e8204f5adb9ab51": "Associer T3 Chat",
   "15d0b952ce2b6cf7": "Gérer les tunnels",
   "2851d4a61427a90d": "Vous n’avez plus de tunnels (ils nous coûtent de l’argent).",
   "c752acb0b7088295": "Connecté",
@@ -9842,7 +9761,6 @@
   "579a261154e2db62": "Copier l’URL MCP",
   "4a1e6124e121d54f": "Copier l’ID de trace",
   "ffd3cdd328e21c9d": "Copier",
-  "8693499e957364d1": "Obtenir plus de tunnels",
   "903d91cbbe864b52": "Aucun environnement distant enregistré",
   "c6ecee717dfa118b": "Di",
   "47ef4ce689384c76": "Lu",
