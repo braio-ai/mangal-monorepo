@@ -252,6 +252,8 @@ export function rebrandText(
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
+  // React Native codegen prefixes component names with RCT, hiding the camelCase boundary.
+  s = s.replace(/\bRCTT3(?=[A-Z])/g, "RCTMangal");
   s = rebrandTokens(s, wordsOnly);
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => kept[Number(n)]);
 }

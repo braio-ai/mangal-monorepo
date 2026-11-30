@@ -59,6 +59,7 @@ const cases = [
     "ai.braio.Mangal.png ai.braio.mangal.png client_label=Mangal+Mobile",
   ],
   ["the-host-runs-an-older-t3-code", "the-host-runs-an-older-mangal"],
+  ["<RCTT3SourceTextViewProtocol>", "<RCTMangalSourceTextViewProtocol>"],
   [
     "t3-code-delegate_task t3-code-c26f2f1f Run mcp_t3-code_delegate_task t3-code-lime-320.webp",
     "mangal-code-delegate_task mangal-code-c26f2f1f Run mcp_mangal-code_delegate_task mangal-lime-320.webp",
