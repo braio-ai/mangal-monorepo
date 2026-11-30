@@ -191,8 +191,8 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
       <MangalWordmark aria-label="Mangal" className="h-[1cap] w-auto shrink-0" />
       <span
         className={cn(
-          "truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
-          onBackdrop ? "text-white/70" : "text-muted-foreground",
+          "truncate font-bold [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
+          onBackdrop ? "text-white" : "text-foreground",
         )}
       >
         {"Mangal"}
