@@ -13,7 +13,7 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "Mangal (Dev)" : "Mangal (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "Mangal (Dev)" : "Mangal";
 const APP_BUNDLE_ID = isDevelopment
   ? `ai.braio.mangal.dev.${devBundleIdSuffix || "local"}`
   : "ai.braio.mangal";

@@ -16,12 +16,13 @@
   Push $1
   ${If} $IsPowerShellAvailable == 0
     System::Call 'kernel32::SetEnvironmentVariable(t "MANGAL_INSTALL_DIR", t "$INSTDIR")'
-    nsExec::ExecToStack `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:MANGAL_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Mangal (Alpha)', 'Mangal (Beta)', 'Mangal (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
+    nsExec::ExecToStack `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:MANGAL_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Mangal', 'Mangal (Alpha)', 'Mangal (Beta)', 'Mangal (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
     Pop $0
     Pop $1
     System::Call 'kernel32::SetEnvironmentVariable(t "MANGAL_INSTALL_DIR", p 0)'
     ${If} $0 == 0
-      ${If} $1 == "Mangal (Alpha)"
+      ${If} $1 == "Mangal"
+      ${OrIf} $1 == "Mangal (Alpha)"
       ${OrIf} $1 == "Mangal (Beta)"
       ${OrIf} $1 == "Mangal (Nightly)"
         ${MangalStrRep} $appRunningMessage $appRunningMessage "${PRODUCT_NAME}" $1
