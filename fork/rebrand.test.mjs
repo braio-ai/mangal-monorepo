@@ -136,6 +136,10 @@ NodeTest.test("company, mailboxes and PostHog key", () => {
       "https://mangal-task-cache.invalid/projects/mangal",
     ],
     [
+      'ARK85ZXQ4Z.ai.braio.mangal url: "https://u.expo.dev/d763fcb8-d37c-41ea-a773-b54a0ab4a454" d763fcb8-d37c-41ea-a773-b54a0ab4a454',
+      'G292C8CN3X.ai.braio.mangal url: "https://mangal-updates.invalid" 00000000-0000-0000-0000-000000000000',
+    ],
+    [
       'withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m")',
       'withDefault("phc_REPLACE_WITH_MANGAL_POSTHOG_KEY")',
     ],
