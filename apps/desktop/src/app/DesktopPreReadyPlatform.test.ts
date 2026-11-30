@@ -169,7 +169,7 @@ describe("DesktopPreReadyPlatform", () => {
         const identity = yield* Effect.promise(() => portalIdentity);
         assert.equal(identity.desktopName, "ai.braio.Mangal.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
-        assert.include(identity.desktopEntry ?? "", "Name=Mangal (Beta)");
+        assert.include(identity.desktopEntry ?? "", "Name=Mangal\n");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/mangal;");
         assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/ai.braio.Mangal.desktop.png");
         assert.equal(

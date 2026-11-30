@@ -195,8 +195,7 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
           onBackdrop ? "text-white/70" : "text-muted-foreground",
         )}
       >
-        {/* oxlint-disable-next-line mangal/no-untranslated-copy -- product wordmark */}
-        {"Code"}
+        {"Mangal"}
       </span>
     </span>
   );
