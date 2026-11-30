@@ -65,7 +65,7 @@ GT catalogs key each message by a hash of its English text, so a rebranded messa
 
 ## Not imported from upstream
 
-`README.md`, `LICENSE`, `TRADEMARK.md`, `SECURITY.md`, `.github/SECURITY.md` and the contributor lists `.github/VOUCHED.td` and `.github/TRIAGE_EXEMPTIONS.td` are not imported. Mangal keeps its own versions of these on `main`.
+`README.md`, `LICENSE`, `TRADEMARK.md`, `SECURITY.md`, `.github/SECURITY.md` the contributor lists `.github/VOUCHED.td` and `.github/TRIAGE_EXEMPTIONS.td`, and the upstream README art in `.github/readme/` are not imported. Mangal keeps its own versions of these on `main`.
 
 ## Contributing a fix back to T3 Code
 

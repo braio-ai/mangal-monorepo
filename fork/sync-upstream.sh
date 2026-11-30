@@ -19,6 +19,7 @@ EXCLUDES=(
   LICENSE
   .github/VOUCHED.td
   .github/TRIAGE_EXEMPTIONS.td
+  .github/readme/
   TRADEMARK.md
   SECURITY.md
   .github/SECURITY.md
