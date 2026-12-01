@@ -1,76 +1,45 @@
-name: Issue Labels
-
+name: Issue labels
+# Copies the Priority and Area(s) answers of a new issue into labels, then removes from the body
+# the sections that became labels: the label is the live value, the body keeps the content.
+# An issue created by another workflow with GITHUB_TOKEN does not start this workflow: that
+# workflow passes --label itself.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/ISSUE_TEMPLATE/**
-      - .github/workflows/issue-labels.yml
-  workflow_dispatch:
-
-permissions: {}
-
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
 jobs:
-  sync:
-    name: Sync issue labels
-    runs-on: ubuntu-24.04
-    permissions:
-      issues: write
+  issue-labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Ensure managed issue labels exist
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          script: |
-            const managedLabels = [
-              {
-                name: "bug",
-                color: "d73a4a",
-                description: "Something is broken or behaving incorrectly.",
-              },
-              {
-                name: "enhancement",
-                color: "a2eeef",
-                description: "Requested improvement or new capability.",
-              },
-              {
-                name: "needs-triage",
-                color: "fbca04",
-                description: "Issue needs maintainer review and initial categorization.",
-              },
-            ];
-
-            for (const label of managedLabels) {
-              try {
-                const { data: existing } = await github.rest.issues.getLabel({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  name: label.name,
-                });
-
-                if (
-                  existing.color !== label.color ||
-                  (existing.description ?? "") !== label.description
-                ) {
-                  await github.rest.issues.updateLabel({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    name: label.name,
-                    color: label.color,
-                    description: label.description,
-                  });
-                }
-              } catch (error) {
-                if (error.status !== 404) {
-                  throw error;
-                }
-
-                await github.rest.issues.createLabel({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  name: label.name,
-                  color: label.color,
-                  description: label.description,
-                });
-              }
-            }
+          sparse-checkout: scripts
+          persist-credentials: false
+      - name: Labels from the form answers
+        env: # untrusted text goes through the environment, never into the script
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          LABELS=()
+          while IFS='|' read -r name color desc; do
+            # A missing label is created; an existing one is left as it is (no --force).
+            gh label create "$name" --color "$color" --description "$desc" || true
+            LABELS+=("$name")
+          done < <(bash scripts/issue-labels)
+          if [ "${#LABELS[@]}" -eq 0 ]; then echo "No priority or area answer found."; exit 0; fi
+          echo "Adding: ${LABELS[*]}"
+          gh issue edit "$NUMBER" --add-label "$(IFS=,; echo "${LABELS[*]}")"
+          SECTIONS=()
+          [[ " ${LABELS[*]} " == *" P"[0-3]" "* ]] && SECTIONS+=(Priority)
+          [[ " ${LABELS[*]}" == *" area:"* ]] && SECTIONS+=('Area(s)')
+          # Someone may have edited the body since it was filed; their edit wins.
+          if [ "$(gh issue view "$NUMBER" --json body --jq .body)" != "$(printf '%s' "$BODY")" ]; then
+            echo "The body changed after filing; sections left in place."; exit 0
+          fi
+          bash scripts/issue-body-strip "${SECTIONS[@]}" | gh issue edit "$NUMBER" --body-file -
+          echo "Removed from the body: ${SECTIONS[*]}"

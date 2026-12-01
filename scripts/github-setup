@@ -1,0 +1,112 @@
+#!/bin/bash
+# Sets up the GitHub side that files cannot: labels, merge settings and the ruleset on the
+# default branch. Prints the commands by default; run them with --apply.
+# Usage: github-setup [--apply]      (needs gh, jq and admin rights on the repository)
+# Safe to run again: labels are updated, the ruleset is replaced by name.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+# shellcheck source=/dev/null
+. scripts/config.env
+APPLY=0
+case "${1:-}" in
+  --apply) APPLY=1;;
+  ""|--dry-run) ;;
+  *) echo "usage: github-setup [--apply]" >&2; exit 64;;
+esac
+RULESET="main"
+APPROVALS=${REQUIRED_APPROVALS:-1}
+FAILED=0
+PAID_ONLY="Upgrade to GitHub Pro"   # GitHub's message for a feature a private repository on the Free plan lacks
+
+# Print a command; with --apply also run it.
+run() { printf '+'; printf ' %q' "$@"; printf '\n'; if [ "$APPLY" = 1 ]; then "$@"; fi; }
+
+echo "# Labels from scripts/labels and scripts/areas (routing only; status and size belong in Project fields)"
+label_lines() { grep -v -e '^#' -e '^[[:space:]]*$' scripts/labels; grep -v -e '^#' -e '^[[:space:]]*$' scripts/areas | sed 's/^/area:/'; }
+while IFS='|' read -r name color desc; do
+  [ -n "$name" ] && run gh label create "$name" --color "$color" --description "$desc" --force
+done < <(label_lines)
+
+echo "# Merge settings: squash and merge commits (the upstream sync PR merges with a merge commit), branches deleted after merge"
+# A branch must be up to date before merging; update-branch and auto-merge make that practical.
+run gh repo edit --enable-squash-merge --enable-merge-commit --enable-rebase-merge=false \
+  --delete-branch-on-merge --squash-merge-commit-message pr-title-description \
+  --allow-update-branch --enable-auto-merge
+if [ "$APPLY" = 1 ] && [ "$(gh api "repos/{owner}/{repo}" --jq .allow_auto_merge)" != true ]; then
+  echo "github-setup: auto-merge is still off. GitHub offers it on private repositories only with a paid plan;" >&2
+  echo "             until then merge by hand when the checks pass." >&2
+fi
+
+if [ -f SECURITY.md ]; then
+  echo "# Private vulnerability reporting (SECURITY.md points to it; GitHub offers it on public repositories)"
+  printf '+ gh api --method PUT repos/{owner}/{repo}/private-vulnerability-reporting\n'
+  if [ "$APPLY" = 1 ] && ! gh api --method PUT "repos/{owner}/{repo}/private-vulnerability-reporting" >/dev/null 2>&1; then
+    echo "github-setup: note: private vulnerability reporting was not turned on (a private repository has none; otherwise check your admin rights)." >&2
+  fi
+fi
+
+# Required checks: only jobs whose workflow exists here. The project's own CI goes in
+# .github/workflows/ci.yml; its gate job "Check" passes only when every CI job passes. A required check without a
+# workflow blocks every PR.
+CHECKS=()
+[ -f .github/workflows/pr-size.yml ] && CHECKS+=(pr-size pr-rules)
+[ -f .github/workflows/ci.yml ] && CHECKS+=(Check)
+
+ruleset_json() {
+  jq -n --arg name "$RULESET" --argjson n "$APPROVALS" --args '
+    { name: $name, target: "branch", enforcement: "active",
+      conditions: { ref_name: { include: ["~DEFAULT_BRANCH"], exclude: [] } },
+      # RepositoryRole 5 = admin. bypass_mode "pull_request": the owner may merge their own PR
+      # without a second approval, but cannot push to the default branch directly.
+      bypass_actors: [ { actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "pull_request" } ],
+      rules: (
+        [ { type: "deletion" },
+          { type: "non_fast_forward" },
+          { type: "pull_request", parameters: {
+              required_approving_review_count: $n,
+              dismiss_stale_reviews_on_push: true,
+              require_code_owner_review: ($n > 0),
+              require_last_push_approval: false,
+              required_review_thread_resolution: false } } ]
+        + (if ($ARGS.positional | length) > 0 then
+            [ { type: "required_status_checks", parameters: {
+                  strict_required_status_checks_policy: true,
+                  required_status_checks: ($ARGS.positional | map({ context: . })) } } ]
+           else [] end) ) }' ${CHECKS[@]+"${CHECKS[@]}"}
+}
+
+echo "# Ruleset \"$RULESET\" on the default branch: PR required, $APPROVALS code owner approval(s), no force push;"
+echo "# admins (the owner) may merge their own PR through the bypass, never push directly"
+echo "# Required checks: ${CHECKS[*]:-none}"
+echo "# A private repository on GitHub Free gets no ruleset and no auto-merge (both need a paid plan)."
+ruleset_json
+if [ "$APPLY" = 1 ]; then
+  if ! LIST=$(gh api "repos/{owner}/{repo}/rulesets" 2>&1); then
+    FAILED=1
+    if grep -qF "$PAID_ONLY" <<<"$LIST"; then
+      echo "github-setup: the ruleset was NOT created: GitHub offers rulesets on private repositories only" >&2
+      echo "             with a paid plan. Make the repository public or upgrade, then run --apply again." >&2
+      echo "             Until then only the local pre-push hook keeps agents off main." >&2
+    else
+      echo "github-setup: cannot read the rulesets: $LIST" >&2
+    fi
+  else
+    OTHER=$(jq -r --arg n "$RULESET" '.[] | select(.name != $n) | .name' <<<"$LIST")
+    [ -z "$OTHER" ] || echo "github-setup: note: other rulesets apply too, and GitHub enforces all of them: $(echo "$OTHER" | paste -sd, -)" >&2
+    ID=$(jq -r --arg n "$RULESET" '.[] | select(.name == $n) | .id' <<<"$LIST" | head -1)
+    if [ -n "$ID" ]; then ruleset_json | gh api --method PUT "repos/{owner}/{repo}/rulesets/$ID" --input - >/dev/null
+    else ruleset_json | gh api --method POST "repos/{owner}/{repo}/rulesets" --input - >/dev/null; fi
+  fi
+  if [ "$FAILED" = 1 ]; then echo "github-setup: applied, except the ruleset (see above)."; else echo "github-setup: applied."; fi
+else
+  echo "+ gh api --method POST repos/{owner}/{repo}/rulesets --input <the JSON above>"
+  echo "github-setup: dry run. Nothing was changed. Run with --apply to do it."
+fi
+
+cat <<'EOF'
+
+# Still by hand (no API for them here, or they need a decision):
+# - Settings → Actions → General: turn off "Allow GitHub Actions to create and approve pull requests".
+# - Issue types: Task, Bug, Feature, Epic and Decision (a sub-issue that blocks its parent). Add any that are missing once (organization: Settings → Planning → Issue types).
+EOF
+exit "$FAILED"

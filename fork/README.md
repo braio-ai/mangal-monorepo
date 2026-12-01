@@ -13,12 +13,17 @@ The fork carries no upstream git history. Each upstream snapshot is rebranded by
 
 ## Sync upstream
 
+File a sync issue first. Then:
+
 ```sh
-fork/sync-upstream.sh          # latest upstream main
-fork/sync-upstream.sh <sha>    # or a specific tag / SHA
-git merge upstream-mangal      # resolve conflicts, then run checks
+fork/sync-upstream.sh                       # latest upstream main
+fork/sync-upstream.sh <sha>                 # or a specific tag / SHA
+git switch -c chore/<issue>-upstream-sync origin/main
+git merge upstream-mangal                   # resolve conflicts, then run checks
 pnpm install && pnpm typecheck && pnpm test
 ```
+
+Push the branch and open a PR whose body links the sync issue (`Closes #N`; `scripts/pr-rules` requires it). Add the `size-exception` label: a sync is always over the size limit. Merge it with a merge commit, never squash, so `upstream-mangal` stays an ancestor of `main` and the next sync merges only the new snapshot.
 
 Both branches are renamed the same way, so conflicts only appear where Mangal and upstream changed the same lines.
 
@@ -67,7 +72,12 @@ GT catalogs key each message by a hash of its English text, so a rebranded messa
 
 ## Not imported from upstream
 
-`README.md`, `LICENSE`, `TRADEMARK.md`, `SECURITY.md`, `.github/SECURITY.md` the contributor lists `.github/VOUCHED.td` and `.github/TRIAGE_EXEMPTIONS.td`, and the upstream README art in `.github/readme/` are not imported. Mangal keeps its own versions of these on `main`.
+`fork/sync-upstream.sh` leaves these upstream paths out (`EXCLUDES`):
+
+- `README.md`, `LICENSE`, `TRADEMARK.md`, `SECURITY.md`, `.github/SECURITY.md` and the upstream README art in `.github/readme/`.
+- Upstream's public-contribution process: the contributor lists `.github/VOUCHED.td` and `.github/TRIAGE_EXEMPTIONS.td`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md`, the workflows `issue-labels.yml`, `issue-vouch.yml`, `pr-vouch.yml`, `pr-size.yml`, `pr-limits.yml` and `stale-needs-more-info.yml`, the `.agents/skills/contribution-triage/` skill and `CONTRIBUTING.md`.
+
+Mangal keeps its own versions of these on `main` (see [docs/process.md](../docs/process.md)). A copy that is already on `upstream-mangal` stays there unchanged, so merges never touch it.
 
 ## Contributing a fix back to T3 Code
 
