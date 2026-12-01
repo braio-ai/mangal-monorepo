@@ -1,0 +1,29 @@
+#!/bin/bash
+# Checks the tools and settings this setup needs on your machine, and sets the git hook path.
+# Run it once after cloning and after tool updates.
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 1
+# shellcheck source=/dev/null
+. scripts/config.env || { echo "doctor: cannot read scripts/config.env" >&2; exit 1; }
+OK=1
+need() { command -v "$1" >/dev/null 2>&1 || { echo "MISSING  $1 — $2"; OK=0; }; }
+
+need git "install git"; need gh "https://cli.github.com"; need jq "the guard hooks block every call without it"
+need claude "Claude Code"
+gh auth status >/dev/null 2>&1 || { echo "LOGIN    gh auth login"; OK=0; }
+
+if [ "${BRANCH_NAMES:-owner}" != project ] && [ -z "${GIT_OWNER:-}" ]; then
+  echo "SET      GIT_OWNER=<your GitHub login> in your shell profile (branch rules need it)"; OK=0
+fi
+if git remote get-url origin >/dev/null 2>&1; then
+  git remote get-url origin | grep -q '^https://' \
+    || { echo "SWITCH   origin to HTTPS and run: gh auth setup-git (agent sandboxes deny ~/.ssh)"; OK=0; }
+fi
+HOOKS_PATH=$(git config core.hooksPath 2>/dev/null || true)
+if [ -z "$HOOKS_PATH" ] || [ "$HOOKS_PATH" = .githooks ]; then
+  if git config core.hooksPath .githooks 2>/dev/null; then echo "ok       git core.hooksPath = .githooks (pre-push rules)"
+  else echo "RUN      git config core.hooksPath .githooks   (in your own terminal: an agent sandbox cannot write .git/config)"; OK=0; fi
+else
+  echo "CHECK    git uses the hooks in '$HOOKS_PATH': call .githooks/pre-push from your pre-push hook"
+fi
+
+if [ "$OK" = 1 ]; then echo "doctor: all good"; else exit 1; fi

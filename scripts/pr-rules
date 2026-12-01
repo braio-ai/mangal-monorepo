@@ -1,0 +1,24 @@
+#!/bin/bash
+# Branch name and PR body rules, the same for every tool and person. CI runs it for each PR
+# (pr-rules job in .github/workflows/pr-size.yml); it can also run by hand before opening a PR.
+# Usage: BRANCH=<head branch> BODY=<PR body> scripts/pr-rules
+# With BRANCH_NAMES="project" the project keeps its own branch rule and may link an issue
+# with "Part of #N". The check summary is asked for only if the project's PR template has it.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 1
+BRANCH_NAMES=owner
+# shellcheck source=/dev/null
+[ -f scripts/config.env ] && . scripts/config.env
+BRANCH=${BRANCH:?set BRANCH}; BODY=${BODY-}
+fail() { echo "::error::$*"; exit 1; }
+
+if [ "$BRANCH_NAMES" != project ] && ! [[ "$BRANCH" =~ ^[^/]+/([0-9]+|xs)-[a-z0-9-]+$ || "$BRANCH" == release/* ]]; then
+  fail "Branch '$BRANCH' must be <owner>/<issue>-<slug>, agent/<issue>-<slug> or <owner>/xs-<slug>."
+fi
+LINK='(Closes|Fixes) #[0-9]+|No issue: XS'
+[ "$BRANCH_NAMES" = project ] && LINK="$LINK|Part of #[0-9]+"
+grep -qE "$LINK" <<<"$BODY" || fail "PR body needs 'Closes #<issue>' (or 'No issue: XS')."
+if grep -qF 'Full check summary:' .github/pull_request_template.md 2>/dev/null; then
+  grep -qE 'Full check summary: *[^< ]' <<<"$BODY" || fail "Paste the full check summary into the PR body."
+fi
+exit 0

@@ -1,34 +1,45 @@
-<!--
-Read CONTRIBUTING.md before opening a PR. Review capacity is limited, and meeting
-the requirements does not guarantee review or merging. Solve one underlying problem.
-The same requirements apply to drafts. Draft status does not defer triage or closure.
-Use a conventional commit title in plain language, such as "fix(web): new threads no longer spike CPU".
--->
+Closes #
+
+<!-- One PR solves one problem. Title: a Conventional Commit in plain language,
+     for example "fix(web): new threads no longer spike CPU". -->
 
 ## Problem
 
-<!-- Explain the problem in a sentence or two. Include expected behavior and
-reproduction steps or environment where relevant. -->
+<!-- What is broken or missing, in one or two sentences. For a bug: what you expected
+     and how to reproduce it, or the environment where it happens. -->
 
-## Change
+## What changed
 
-<!-- Explain how this fixes the problem. If it spans components or clients,
-explain why those changes are needed for the same fix. Split independent fixes. -->
+<!-- How this solves the problem. If it spans components or clients, say why each one is
+     needed for the same problem. An independent fix or cleanup goes in its own PR. -->
 
-## Scope
+-
 
-<!-- We accept bug fixes, not features. Link the issue that shows the bug. For a
-small fix of an obvious bug, say why it needs no issue. If a maintainer asked for
-this PR, link the request. -->
+## Acceptance criteria → evidence
 
-## Verification
+<!-- One row per criterion of the issue. "Tests pass" alone is not evidence: name the
+     test or command and what you saw. UI change: clear before and after screenshots;
+     motion, timing, transitions or interaction details: a short recording. Upload the
+     evidence to GitHub and embed or link it here. Never commit PR-only assets. -->
 
-<!-- Describe the focused tests or manual checks you ran and the observed results
-for the changed behavior. State anything you could not check. "Tests pass" alone
-is insufficient; broad repo-wide checks are not required.
+| Criterion | Evidence (test, command output, screenshot, preview URL) |
+| --------- | -------------------------------------------------------- |
+|           |                                                          |
 
-For UI changes, include clear before/after screenshots. Include a short recording
-when motion, timing, transitions, or interaction details are needed to demonstrate
-the change. Upload evidence to GitHub and embed or link it here. Never commit PR-only assets. -->
+## Not checked
 
-<!-- If you used an agent, end with the model and harness that did the work. -->
+<!-- What you could not check, and why. Write "nothing" when everything was checked. -->
+
+-
+
+## Risk
+
+- [ ] Touches auth, guest links, MCP, the relay, wire contracts or migrations (add label `risk`)
+
+## Agent notes
+
+<!-- If an agent wrote the code: the model and the harness that did the work. -->
+
+- Model and harness: <model, tool, session id>
+- Files outside the expected scope: none / list + reason
+- Full check summary: <paste>

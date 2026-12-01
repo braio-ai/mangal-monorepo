@@ -1,0 +1,92 @@
+name: Feature
+description: "An outcome for users: XS, S, or M with 2-5 sub-issues."
+type: "Feature"
+body:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before filing
+      options:
+        - label: I searched open and closed issues and found no duplicate.
+          required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 — drop everything
+        - P1 — critical path of a current goal
+        - P2 — normal queue
+        - P3 — someday
+      default: 2
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Plain-language outcome
+      description: For someone who does not read code. No file, component or token names.
+      value: |
+        <!-- plain-language-outcome -->
+        **What will change:**
+        **Outcome:**
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Each line with the test or command that proves it.
+      value: |
+        - [ ] <criterion> → `<test or command>`
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: file-scope
+    attributes:
+      label: Expected file scope
+  - type: dropdown
+    id: areas
+    attributes:
+      label: Area(s)
+      multiple: true
+      options:
+        # BEGIN areas
+        - "web"
+        - "server"
+        - "desktop"
+        - "mobile"
+        - "contracts"
+        - "connect"
+        - "providers"
+        - "marketing"
+        - "ci-release"
+        - "docs"
+        - "fork"
+        # END areas
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: "M means 2-5 sub-issues: file them before any code."
+      options:
+        - XS
+        - S
+        - M
+  - type: input
+    id: parent
+    attributes:
+      label: Parent
+      description: "#N of the parent feature or epic. Attach after filing: gh issue edit <parent> --add-sub-issue <this>"

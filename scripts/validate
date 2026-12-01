@@ -1,0 +1,41 @@
+#!/bin/bash
+# Checks the process files: the areas list, the issue forms against it, and instruction file sizes.
+# Exit 1 on any error.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 1
+ERR=0; err() { echo "validate: $*" >&2; ERR=1; }
+
+# Instruction files: size limits.
+if [ -f AGENTS.md ]; then
+  [ "$(wc -l < AGENTS.md)" -gt 180 ] && err "AGENTS.md: more than 180 lines"
+else
+  err "AGENTS.md is missing"
+fi
+[ -f CLAUDE.md ] && [ "$(wc -l < CLAUDE.md)" -gt 45 ] && err "CLAUDE.md: more than ~40 lines after the import"
+
+# Areas: scripts/areas is the one list; the issue forms must carry the same names between # BEGIN areas and # END areas.
+if [ -f scripts/areas ]; then
+  # The same exact format github-setup and issue-labels read: no spaces around the name or the color.
+  AREAS=$(awk -F'|' '/^#/ || /^[[:space:]]*$/ { next }
+    /^[a-z0-9]+(-[a-z0-9]+)*\|[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]\|/ { print $1; next }
+    { printf "BAD\t%d\t%s\n", NR, $0 }' scripts/areas)
+  [ -n "$AREAS" ] || err "scripts/areas: no areas (add at least one line name|color|description)"
+  while IFS=$'\t' read -r tag line text; do
+    [ "$tag" = BAD ] && err "scripts/areas:$line: bad line '$text' (want name|RRGGBB|description; the name in lowercase letters and digits, words joined by \"-\", no spaces)"
+  done <<<"$AREAS"
+  DUP=$(awk -F'\t' '$1 != "BAD"' <<<"$AREAS" | sort | uniq -d | paste -sd' ' -)
+  [ -n "$DUP" ] && err "scripts/areas: duplicate areas: $DUP"
+  for f in .github/ISSUE_TEMPLATE/*.yml .github/ISSUE_TEMPLATE/*.yaml; do
+    [ -f "$f" ] || continue
+    if ! grep -qE '^ *# BEGIN areas$' "$f"; then
+      grep -qF 'label: Area(s)' "$f" && err "$f: Area(s) has no '# BEGIN areas' and '# END areas' markers"
+      continue
+    fi
+    IN_FORM=$(sed -n '/^ *# BEGIN areas$/,/^ *# END areas$/p' "$f" | sed '1d;$d' | sed 's/^ *- *//; s/^"\(.*\)"$/\1/')
+    [ "$IN_FORM" = "$(awk -F'\t' '$1 != "BAD"' <<<"$AREAS")" ] || err "$f: Area(s) differ from scripts/areas (edit the form or scripts/areas)"
+  done
+else
+  err "scripts/areas is missing"
+fi
+
+exit $ERR

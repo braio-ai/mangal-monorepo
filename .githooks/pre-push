@@ -1,0 +1,5 @@
+#!/bin/bash
+# The project's pre-push hook. It runs the branch rules in scripts/pre-push. Add your own checks below.
+IN=$(cat)
+[ -z "$IN" ] || printf '%s\n' "$IN" | bash scripts/pre-push "$@" || exit 1
+exit 0

@@ -1,0 +1,13 @@
+# Process labels: name|color|description, one per line. Lines starting with "#" and empty lines are skipped.
+# scripts/github-setup --apply creates these labels.
+# The project's areas are in scripts/areas.
+P0|b60205|Drop everything
+P1|d93f0b|This cycle
+P2|fbca04|Next cycle
+P3|c2e0c6|Someday
+needs-info|d4c5f9|Waiting for the reporter
+needs-discovery|c5def5|Run research before sizing
+risk|b60205|Auth, migrations, public contracts or money: the area owner must approve
+size-exception|ededed|PR over the size limit, approved by a reviewer
+bug:reproduced|e99695|Failing test exists
+bug:needs-info|f9d0c4|Could not reproduce; information requested

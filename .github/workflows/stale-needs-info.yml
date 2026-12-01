@@ -1,0 +1,48 @@
+name: Close issues that got no reply
+# An issue that has carried needs-info or bug:needs-info for 7 days with no activity is closed.
+# Any activity on the issue removes the label, so the issue stays open. Nothing is marked by this workflow: a person
+# or intake sets the labels.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write # the action keeps its state in the cache
+      issues: write
+    steps:
+      # One step per label, one after the other: the action keeps one state for the whole workflow.
+      - name: needs-info
+        uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639 # v9.1.0
+        with:
+          only-issue-labels: needs-info
+          stale-issue-label: needs-info
+          # Never mark an issue here; close 7 days after the label was set.
+          days-before-issue-stale: -1
+          days-before-issue-close: 7
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          remove-issue-stale-when-updated: true
+          close-issue-reason: not_planned
+          close-issue-message: >-
+            Closing: no reply in 7 days after more information was requested.
+            Add the missing details in a comment and ask a maintainer to reopen the issue.
+      - name: "bug:needs-info"
+        uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639 # v9.1.0
+        with:
+          only-issue-labels: "bug:needs-info"
+          stale-issue-label: "bug:needs-info"
+          # Never mark an issue here; close 7 days after the label was set.
+          days-before-issue-stale: -1
+          days-before-issue-close: 7
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          remove-issue-stale-when-updated: true
+          close-issue-reason: not_planned
+          close-issue-message: >-
+            Closing: no reply in 7 days after more information was requested.
+            Add the missing details in a comment and ask a maintainer to reopen the issue.

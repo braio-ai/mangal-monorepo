@@ -1,0 +1,15 @@
+#!/bin/bash
+# Prints the issue body from $BODY without the form sections named as arguments, for example
+# `issue-body-strip Priority 'Area(s)'`. A section is its exact "### <name>" heading and every line
+# up to the next "### " heading; only the first one of each name goes, the same one issue-labels
+# reads. The issue-labels workflow passes only the sections that became labels, so nothing is lost.
+set -uo pipefail
+printf '%s' "${BODY:-}" | NAMES=$(printf '%s\n' "$@") awk '
+  BEGIN { n = split(ENVIRON["NAMES"], a, "\n"); for (i = 1; i <= n; i++) if (a[i] != "") want["### " a[i]] = 1 }
+  { line = $0; sub(/\r$/, "", line) }
+  line ~ /^### / { skip = 0; if (line in want && !(line in done)) { done[line] = 1; skip = 1; next } }
+  !skip { out[++m] = $0 }
+  END {
+    s = 1; while (s <= m && out[s] ~ /^[[:space:]]*$/) s++   # no blank lines before the first section left
+    for (i = s; i <= m; i++) print out[i]
+  }'
