@@ -64,6 +64,10 @@ const cases = [
     "t3-code-delegate_task t3-code-c26f2f1f Run mcp_t3-code_delegate_task t3-code-lime-320.webp",
     "mangal-code-delegate_task mangal-code-c26f2f1f Run mcp_mangal-code_delegate_task mangal-lime-320.webp",
   ],
+  [
+    "printf '  Run %st3%s to use T3 Code here, or %st3 up%s'",
+    "printf '  Run %smangal%s to use Mangal here, or %smangal up%s'",
+  ],
   // must stay
   ["Apples green\\t3\\tAfter https://t3.gg/blog", null],
   ["uint32_t Int32Array part3 test3 INT32_MAX i32_load8_u_default32", null],
@@ -71,6 +75,7 @@ const cases = [
   ["sha512-myRT3DiWPHqho5PrJaIRyaMv2kgYf0mUVgBNOYMuCH5Ki1yEiQaf", null],
   ["t3.chat T3Chat t3-chat-light @t3dotgg", null],
   ["uT3vstAtepqSm bT3tnUiPNgnTXzc AT3( XT3: __t3f t3u-", null],
+  ["%st3x %st30", null],
 ];
 
 NodeTest.test("rebrand rules", () => {
