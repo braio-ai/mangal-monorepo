@@ -386,6 +386,27 @@ describe("index.html boot script", () => {
     expect(boot.metaContent).toBe(DEFAULT_DARK_CHROME);
   });
 
+  it("uses the runtime light default for a malformed custom accent", () => {
+    const boot = runBootScript({
+      storage: {
+        [THEME_STORAGE_KEY]: "partial",
+        [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true",
+        [CUSTOM_THEMES_STORAGE_KEY]: JSON.stringify([
+          {
+            id: "partial",
+            label: "Partial",
+            appearance: "light",
+            colors: { canvas: "#ffffff", text: "#101010", accent: "nope" },
+          },
+        ]),
+      },
+      prefersDark: false,
+    });
+
+    expect(boot.themeId).toBe("partial");
+    expect(boot.bootVariables["--boot-accent"]).toBe(getDefaultThemeColors("light").accent);
+  });
+
   it("follows the OS appearance when storage is unavailable", () => {
     const light = runBootScript({ storageThrows: true, prefersDark: false });
     expect(light.isDark).toBe(false);
