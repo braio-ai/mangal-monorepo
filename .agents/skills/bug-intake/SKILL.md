@@ -22,8 +22,8 @@ pass `--body-file`.
 
 - Never fix the bug. Change no production code: the only files you add or change are test files.
 - Every claim about the code has a `file:line` reference.
-- Never put a key, token, password or home folder path into an issue or a comment: write `~` for `/Users/<name>` and
-  `/home/<name>`, and leave out anything you are not sure about.
+- Never put a key, token, password or home folder path into an issue or a comment: write `~` in place of the home
+  folder, and leave out anything you are not sure about.
 - Labels you may set, and no others: `bug:reproduced`, `bug:needs-info`. Never set `risk`,
   `needs-discovery`, `size-exception` or a priority: name them in the report when they apply.
 
