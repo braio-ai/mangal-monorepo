@@ -242,3 +242,34 @@ NodeTest.test("sync copy leaves out the process files Mangal owns", async () => 
     NodeFS.rmSync(root, { recursive: true, force: true });
   }
 });
+
+NodeTest.test("sync formats the Rust crates under native/", async (t) => {
+  const NodeChildProcess = await import("node:child_process");
+  const NodeFS = await import("node:fs");
+  const NodeOS = await import("node:os");
+  const NodePath = await import("node:path");
+  if (NodeChildProcess.spawnSync("cargo", ["--version"]).status !== 0) {
+    t.skip("cargo is not on PATH");
+    return;
+  }
+  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "mangal-sync-fmt-"));
+  try {
+    const crate = NodePath.join(root, "native/demo");
+    NodeFS.mkdirSync(NodePath.join(crate, "src"), { recursive: true });
+    NodeFS.writeFileSync(
+      NodePath.join(crate, "Cargo.toml"),
+      '[package]\nname = "demo"\nversion = "0.1.0"\nedition = "2021"\n',
+    );
+    const lib = NodePath.join(crate, "src/lib.rs");
+    NodeFS.writeFileSync(lib, "pub fn a( ) {}");
+    const script = NodePath.join(import.meta.dirname, "sync-upstream.sh");
+    const result = NodeChildProcess.spawnSync("bash", [script, "--fmt-rust", root], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    NodeAssert.equal(result.status, 0, result.stderr);
+    NodeAssert.equal(NodeFS.readFileSync(lib, "utf8"), "pub fn a() {}\n");
+  } finally {
+    NodeFS.rmSync(root, { recursive: true, force: true });
+  }
+});
