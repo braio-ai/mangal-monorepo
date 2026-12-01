@@ -120,36 +120,28 @@ of \`main\` for that work, never the tag-pinned diagnosis clone.
 
 ## 8. File the issue well
 
-- Match the structure of the \`via-triage\` issue template
-  (\`.github/ISSUE_TEMPLATE/via-triage.yml\` in the repo): what happened, diagnosis,
-  repro steps, environment, evidence, related issues.
+- Structure the body in this order: what happened, diagnosis, repro steps,
+  version, environment, evidence, related issues, and the fix applied or a
+  workaround.
 - Under Version, give the version the bug happened on from step 4, or say it is
   unknown. Name the triage CLI version only as the CLI's.
-- Label it \`via-triage\`. Use a plain, specific title with no prefix.
+- Use a plain, specific title with no prefix. Add no label.
 - Show the user the complete final issue text and get an explicit yes before
   posting. Never post without it.
 - Note at the end of the issue which model and agent produced it.
-- If \`gh\` is authenticated to github.com, post through the "Triage report"
-  issue template. It applies \`via-triage\` for every reporter, while
-  \`gh issue create --label\` drops the label without triage permission. Write
-  the approved title and body to files, the title without a trailing newline,
-  so the shell never parses their text. Then run:
+- If \`gh\` is authenticated to github.com, write the approved title and body to
+  files, the title without a trailing newline, so the shell never parses their
+  text. Then run:
 
-      gh api --hostname github.com graphql -f repo="$(gh api --hostname github.com repos/braio-ai/mangal --jq .node_id)" -f template="Triage report" -F title=@<title-file> -F body=@<body-file> -f query='mutation($repo:ID!,$template:String!,$title:String!,$body:String!){createIssue(input:{repositoryId:$repo,issueTemplate:$template,title:$title,body:$body}){issue{url labels(first:20){nodes{name}}}}}'
+      gh api --hostname github.com repos/braio-ai/mangal/issues -F title=@<title-file> -F body=@<body-file> --jq .html_url
 
-  Report the issue URL and whether its labels include \`via-triage\`. Never file a
-  second issue to repair a label. If you cannot tell whether the issue was
-  created, check the user's recent issues before you retry.
+  Report the issue URL. If you cannot tell whether the issue was created, check
+  the user's recent issues before you retry.
 
 - If \`gh\` is not authenticated, or the request was rejected and created
-  nothing, build a prefilled
-  https://github.com/braio-ai/mangal/issues/new?template=via-triage.yml URL.
-  The form applies the label whoever submits it. Add \`title\` plus one
-  URL-encoded query parameter per form field id: \`what-happened\`, \`diagnosis\`,
-  \`steps\`, \`version\`, \`environment\`, \`evidence\`, \`related\`, \`workaround\` and
-  \`agent\`. Keep the full encoded URL below 6,000 characters by shortening any
-  fields as needed. Give the user any omitted text to paste into the form before
-  submitting. Print the URL, and open it in their browser only after they approve.
+  nothing, give the user the approved title and body to paste at
+  https://github.com/braio-ai/mangal/issues/new/choose. Open that page in their
+  browser only after they approve.
 - If the user pasted screenshots, remind them to drag the images into the issue
   after it is created; they cannot be attached from here.
 
