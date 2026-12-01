@@ -192,3 +192,48 @@ NodeTest.test("converted MCP prefix regex keeps tool names intact", () => {
   NodeAssert.equal(re.exec("mangal_queue"), null);
   NodeAssert.equal(re.exec("mangal-queue"), null);
 });
+
+NodeTest.test("sync copy leaves out the process files Mangal owns", async () => {
+  const NodeChildProcess = await import("node:child_process");
+  const NodeFS = await import("node:fs");
+  const NodeOS = await import("node:os");
+  const NodePath = await import("node:path");
+  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "mangal-sync-copy-"));
+  try {
+    const src = NodePath.join(root, "src");
+    const dst = NodePath.join(root, "dst");
+    const workflows = [
+      "issue-labels",
+      "issue-vouch",
+      "pr-vouch",
+      "pr-size",
+      "pr-limits",
+      "stale-needs-more-info",
+      "ci",
+    ].map((name) => `.github/workflows/${name}.yml`);
+    for (const file of [
+      ".github/ISSUE_TEMPLATE/bug_report.yml",
+      ".github/pull_request_template.md",
+      ...workflows,
+      ".agents/skills/contribution-triage/SKILL.md",
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+    ]) {
+      NodeFS.mkdirSync(NodePath.dirname(NodePath.join(src, file)), { recursive: true });
+      NodeFS.writeFileSync(NodePath.join(src, file), "upstream\n");
+    }
+    NodeFS.mkdirSync(dst);
+    const script = NodePath.join(import.meta.dirname, "sync-upstream.sh");
+    const result = NodeChildProcess.spawnSync("bash", [script, "--copy", src, dst], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    NodeAssert.equal(result.status, 0, result.stderr);
+    const files = NodeFS.readdirSync(dst, { recursive: true })
+      .filter((path) => NodeFS.statSync(NodePath.join(dst, path)).isFile())
+      .toSorted();
+    NodeAssert.deepEqual(files, [".github/workflows/ci.yml", "AGENTS.md"]);
+  } finally {
+    NodeFS.rmSync(root, { recursive: true, force: true });
+  }
+});

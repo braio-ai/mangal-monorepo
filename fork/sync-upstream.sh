@@ -3,6 +3,7 @@
 # the `upstream-mangal` branch. Then merge that branch into main.
 #
 #   fork/sync-upstream.sh [ref]      # ref: branch, tag or SHA (default: main)
+#   fork/sync-upstream.sh --copy <src> <dst>   # only the copy step (tests)
 #
 # upstream-mangal holds only rebranded upstream snapshots, one commit per sync.
 # Never commit Mangal changes there: main owns those.
@@ -10,7 +11,6 @@ set -euo pipefail
 
 UPSTREAM_URL="https://github.com/pingdotgg/t3code.git"
 BRANCH="upstream-mangal"
-REF="${1:-main}"
 
 # Upstream paths we never import. Mangal owns its own versions of these on main.
 EXCLUDES=(
@@ -24,7 +24,29 @@ EXCLUDES=(
   SECURITY.md
   .github/SECURITY.md
   fork/
+  # Upstream's public-contribution process; Mangal's own process replaces it.
+  .github/ISSUE_TEMPLATE/
+  .github/pull_request_template.md
+  .github/workflows/issue-labels.yml
+  .github/workflows/issue-vouch.yml
+  .github/workflows/pr-vouch.yml
+  .github/workflows/pr-size.yml
+  .github/workflows/pr-limits.yml
+  .github/workflows/stale-needs-more-info.yml
+  .agents/skills/contribution-triage/
+  CONTRIBUTING.md
 )
+rsync_excludes=()
+for e in "${EXCLUDES[@]}"; do rsync_excludes+=(--exclude "/$e"); done
+
+# Excluded paths already on upstream-mangal stay there unchanged (no --delete-excluded).
+copy_upstream() { rsync -a --delete "${rsync_excludes[@]}" "$1/" "$2/"; }
+
+if [ "${1:-}" = --copy ]; then
+  copy_upstream "$2" "$3"
+  exit 0
+fi
+REF="${1:-main}"
 
 repo="$(git rev-parse --show-toplevel)"
 cd "$repo"
@@ -48,9 +70,7 @@ else
   git worktree add -q --orphan -b "$BRANCH" "$wt"
 fi
 
-rsync_excludes=()
-for e in "${EXCLUDES[@]}"; do rsync_excludes+=(--exclude "/$e"); done
-rsync -a --delete "${rsync_excludes[@]}" "$tmp/src/" "$wt/"
+copy_upstream "$tmp/src" "$wt"
 
 node "$repo/fork/rebrand.mjs" "$wt"
 mkdir -p "$wt/fork"
