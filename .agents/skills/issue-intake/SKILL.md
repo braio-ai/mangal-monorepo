@@ -50,7 +50,7 @@ split, so it is at least M. Risk or Reversibility 3 → at least L.
      `### Out of scope` lists what an agent would likely do by accident.
    - `### Size`: the first line is the size name alone (`XS`, `S`, `M`, `L` or `XL`), the next line the six
      scores, e.g. `Files 0 · Domains 0 · Unknowns 1 · Risk 0 · Reversibility 0 · External 0 = 1`.
-   - A `Bug` filed with `new` has only the report sections (Steps to reproduce, Expected behavior, Actual behavior,
+   - A `Bug` filed with `new` has only the report sections (Steps to reproduce, Expected behavior, Actual behavior, Impact,
      Version or commit, Environment, Evidence / logs, Workaround, Parent): no task sections, no `### Size`, no validation block. `/bug-intake <N>` adds them.
    - `new`: the last line of the body is `Filed by: <agent> (<model>)`.
    - `<N>`: keep the author's text as it is; add only the missing sections.
