@@ -64,6 +64,10 @@ const cases = [
     "t3-code-delegate_task t3-code-c26f2f1f Run mcp_t3-code_delegate_task t3-code-lime-320.webp",
     "mangal-code-delegate_task mangal-code-c26f2f1f Run mcp_mangal-code_delegate_task mangal-lime-320.webp",
   ],
+  [
+    "printf '  Run %st3%s to use T3 Code here, or %st3 up%s'",
+    "printf '  Run %smangal%s to use Mangal here, or %smangal up%s'",
+  ],
   // must stay
   ["Apples green\\t3\\tAfter https://t3.gg/blog", null],
   ["uint32_t Int32Array part3 test3 INT32_MAX i32_load8_u_default32", null],
@@ -71,6 +75,7 @@ const cases = [
   ["sha512-myRT3DiWPHqho5PrJaIRyaMv2kgYf0mUVgBNOYMuCH5Ki1yEiQaf", null],
   ["t3.chat T3Chat t3-chat-light @t3dotgg", null],
   ["uT3vstAtepqSm bT3tnUiPNgnTXzc AT3( XT3: __t3f t3u-", null],
+  ["%st3x %st30", null],
 ];
 
 NodeTest.test("rebrand rules", () => {
@@ -233,6 +238,37 @@ NodeTest.test("sync copy leaves out the process files Mangal owns", async () => 
       .filter((path) => NodeFS.statSync(NodePath.join(dst, path)).isFile())
       .toSorted();
     NodeAssert.deepEqual(files, [".github/workflows/ci.yml", "AGENTS.md"]);
+  } finally {
+    NodeFS.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+NodeTest.test("sync formats the Rust crates under native/", async (t) => {
+  const NodeChildProcess = await import("node:child_process");
+  const NodeFS = await import("node:fs");
+  const NodeOS = await import("node:os");
+  const NodePath = await import("node:path");
+  if (NodeChildProcess.spawnSync("cargo", ["--version"]).status !== 0) {
+    t.skip("cargo is not on PATH");
+    return;
+  }
+  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "mangal-sync-fmt-"));
+  try {
+    const crate = NodePath.join(root, "native/demo");
+    NodeFS.mkdirSync(NodePath.join(crate, "src"), { recursive: true });
+    NodeFS.writeFileSync(
+      NodePath.join(crate, "Cargo.toml"),
+      '[package]\nname = "demo"\nversion = "0.1.0"\nedition = "2021"\n',
+    );
+    const lib = NodePath.join(crate, "src/lib.rs");
+    NodeFS.writeFileSync(lib, "pub fn a( ) {}");
+    const script = NodePath.join(import.meta.dirname, "sync-upstream.sh");
+    const result = NodeChildProcess.spawnSync("bash", [script, "--fmt-rust", root], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    NodeAssert.equal(result.status, 0, result.stderr);
+    NodeAssert.equal(NodeFS.readFileSync(lib, "utf8"), "pub fn a() {}\n");
   } finally {
     NodeFS.rmSync(root, { recursive: true, force: true });
   }
