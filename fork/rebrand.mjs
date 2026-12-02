@@ -197,10 +197,12 @@ export function rebrandTokens(s, wordsOnly = false) {
     }
     const afterEscape = /[ntr]/.test(prev ?? "") && s[i - 2] === "\\"; // "\nt3McpExtension"
     const urlEncoded = /^%[0-9A-Fa-f]{2}$/.test(s.slice(i - 3, i)); // "urn%3At3%3Aparams"
+    const printfArg = prev === "s" && s[i - 2] === "%"; // "Run %st3%s"
     const leftOk =
       !isAlnum(prev) ||
       afterEscape ||
       urlEncoded ||
+      printfArg ||
       (upper && isLower(prev) && isLower(s[i - 2])) ||
       suffix !== "";
     if (!leftOk) {

@@ -4,6 +4,7 @@
 #
 #   fork/sync-upstream.sh [ref]      # ref: branch, tag or SHA (default: main)
 #   fork/sync-upstream.sh --copy <src> <dst>   # only the copy step (tests)
+#   fork/sync-upstream.sh --fmt-rust <dir>     # only the Rust format step
 #
 # upstream-mangal holds only rebranded upstream snapshots, one commit per sync.
 # Never commit Mangal changes there: main owns those.
@@ -41,9 +42,19 @@ for e in "${EXCLUDES[@]}"; do rsync_excludes+=(--exclude "/$e"); done
 
 # Excluded paths already on upstream-mangal stay there unchanged (no --delete-excluded).
 copy_upstream() { rsync -a --delete "${rsync_excludes[@]}" "$1/" "$2/"; }
+# vp fmt skips Rust, and renamed strings can push a line past rustfmt's width (CI checks it).
+fmt_rust() {
+  for manifest in "$1"/native/*/Cargo.toml; do
+    cargo fmt --manifest-path "$manifest"
+  done
+}
 
 if [ "${1:-}" = --copy ]; then
   copy_upstream "$2" "$3"
+  exit 0
+fi
+if [ "${1:-}" = --fmt-rust ]; then
+  fmt_rust "$2"
   exit 0
 fi
 REF="${1:-main}"
@@ -82,6 +93,7 @@ echo "$sha" > "$wt/fork/UPSTREAM_SHA"
 node "$repo/fork/rekey-i18n.mjs" "$wt"
 # "Mangal" is longer than "T3", so some renamed lines need rewrapping; use the repo's formatter.
 (cd "$wt" && pnpm exec vp fmt >/dev/null)
+fmt_rust "$wt"
 
 git -C "$wt" add -A
 if git -C "$wt" diff --cached --quiet; then
