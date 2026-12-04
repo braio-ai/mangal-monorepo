@@ -22,4 +22,4 @@ Repository and package scripts are written in TypeScript with Effect and `effect
 
 ## Exceptions
 
-Thin bootstrap shims that run before dependencies exist (such as `scripts/install.sh` / `scripts/install.ps1` and the zero-dependency `scripts/npm-launcher/mangal.mjs`) and e2e test files under `scripts/scenarios/` (which run under the `e2e` runner) do not use `effect/cli`. The extensionless process scripts copied from `mangal-repo-template` (`scripts/validate`, `scripts/pr-rules`, `scripts/pre-push` and their siblings) are Bash, because CI sparse checkouts and git hooks run them before dependencies exist.
+Thin bootstrap shims that run before dependencies exist (such as `scripts/install.sh` / `scripts/install.ps1` and the zero-dependency `scripts/npm-launcher/mangal.mjs`) and e2e test files under `scripts/scenarios/` (which run under the `e2e` runner) do not use `effect/cli`.

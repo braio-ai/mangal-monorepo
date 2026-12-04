@@ -34,8 +34,7 @@ New to Mangal? Start with the **[User Guide & Index](./user/README.md)** for how
 ## Working on Mangal
 
 Start with the [development runbook](./operations/00_development.md),
-[issue and agent process](./process.md), [contribution policy](../CONTRIBUTING.md), and
-[trademark policy](../TRADEMARK.md).
+[contribution policy](../CONTRIBUTING.md), and [trademark policy](../TRADEMARK.md).
 
 Internal docs preserve architectural decisions, trust boundaries, conventions, and cross-cutting
 traps that the source alone does not explain. Most code changes do not need an internal
