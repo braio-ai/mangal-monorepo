@@ -3,7 +3,6 @@
 # the `upstream-mangal` branch. Then merge that branch into main.
 #
 #   fork/sync-upstream.sh [ref]      # ref: branch, tag or SHA (default: main)
-#   fork/sync-upstream.sh --copy <src> <dst>   # only the copy step (tests)
 #   fork/sync-upstream.sh --fmt-rust <dir>     # only the Rust format step
 #
 # upstream-mangal holds only rebranded upstream snapshots, one commit per sync.
@@ -12,6 +11,7 @@ set -euo pipefail
 
 UPSTREAM_URL="https://github.com/pingdotgg/t3code.git"
 BRANCH="upstream-mangal"
+REF="${1:-main}"
 
 # Upstream paths we never import. Mangal owns its own versions of these on main.
 EXCLUDES=(
@@ -25,23 +25,7 @@ EXCLUDES=(
   SECURITY.md
   .github/SECURITY.md
   fork/
-  # Upstream's public-contribution process; Mangal's own process replaces it.
-  .github/ISSUE_TEMPLATE/
-  .github/pull_request_template.md
-  .github/workflows/issue-labels.yml
-  .github/workflows/issue-vouch.yml
-  .github/workflows/pr-vouch.yml
-  .github/workflows/pr-size.yml
-  .github/workflows/pr-limits.yml
-  .github/workflows/stale-needs-more-info.yml
-  .agents/skills/contribution-triage/
-  CONTRIBUTING.md
 )
-rsync_excludes=()
-for e in "${EXCLUDES[@]}"; do rsync_excludes+=(--exclude "/$e"); done
-
-# Excluded paths already on upstream-mangal stay there unchanged (no --delete-excluded).
-copy_upstream() { rsync -a --delete "${rsync_excludes[@]}" "$1/" "$2/"; }
 # vp fmt skips Rust, and renamed strings can push a line past rustfmt's width (CI checks it).
 fmt_rust() {
   for manifest in "$1"/native/*/Cargo.toml; do
@@ -49,15 +33,10 @@ fmt_rust() {
   done
 }
 
-if [ "${1:-}" = --copy ]; then
-  copy_upstream "$2" "$3"
-  exit 0
-fi
 if [ "${1:-}" = --fmt-rust ]; then
   fmt_rust "$2"
   exit 0
 fi
-REF="${1:-main}"
 
 repo="$(git rev-parse --show-toplevel)"
 cd "$repo"
@@ -81,7 +60,9 @@ else
   git worktree add -q --orphan -b "$BRANCH" "$wt"
 fi
 
-copy_upstream "$tmp/src" "$wt"
+rsync_excludes=()
+for e in "${EXCLUDES[@]}"; do rsync_excludes+=(--exclude "/$e"); done
+rsync -a --delete "${rsync_excludes[@]}" "$tmp/src/" "$wt/"
 
 node "$repo/fork/rebrand.mjs" "$wt"
 mkdir -p "$wt/fork"

@@ -62,8 +62,6 @@ Restart `vp run dev --share` and open its printed pairing URL once per browser p
 
 ## Checks
 
-- `scripts/doctor` — once per clone, after `vp i`: checks the tools the [issue and agent process](../process.md) needs.
-- `bash scripts/validate` — the issue forms against `scripts/areas`, and the sizes of `AGENTS.md` and `CLAUDE.md`.
 - `vp run check:changed` — CI's fast checks for your branch (format, lint, knip, affected typechecks, nearby tests, and React Compiler coverage).
 - Focused iteration: `vp test run <files>`, `vp lint <files>`, `vp run --filter <pkg> typecheck`, `vp run knip:check`, `vp run lint:mobile`.
 - `apps/web` uses real Chromium (`*.browser.test.{ts,tsx}`) for DOM/React tests (no jsdom) and Node for `*.test.ts`.
