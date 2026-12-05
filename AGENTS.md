@@ -96,6 +96,15 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 - One request is one PR. Split only when asked. Outside contributions follow [CONTRIBUTING.md](CONTRIBUTING.md#one-problem).
 - When babysitting: call `watch_pull_request` and end your turn. Do not poll or sleep. Verify each bot finding against the source, fix real ones, dismiss false positives with a written reason. Stay quiet when nothing is new; stop when bots are green on the latest commit.
 
+## Issues
+
+- Search open and closed issues first. Comment on a matching issue instead of filing a new one.
+- Build the body from the `bug.yml`, `feature.yml`, or `task.yml` form in `.github/ISSUE_TEMPLATE/`: one `###` section per field. Follow each field's `description`; its `placeholder` is an example, never copy it. `bug_report.yml` and `via-triage.yml` are the product's forms for user reports.
+- `gh` skips the forms, so set the issue type, one `P0`–`P3` label, and an `area:*` label yourself, then read the issue back with `gh issue view`.
+- Use only existing labels. Propose a new one first; once approved, add it to `.github/labels.yml`.
+- Add `tracker` to a parent issue before its first sub-issue.
+- Assign the issue before you start. Leave issues assigned to others.
+
 ## Documentation
 
 Most code changes do not need an internal documentation change. Agents can read the code.
