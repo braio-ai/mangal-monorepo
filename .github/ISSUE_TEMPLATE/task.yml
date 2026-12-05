@@ -1,0 +1,44 @@
+name: Task
+description: Maintenance, refactoring, docs, investigation.
+type: Task
+body:
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Applied as the matching `P0`–`P3` label automatically.
+      options:
+        - P0 — Drop everything
+        - P1 — Next up
+        - P2 — Normal queue
+        - P3 — Someday
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Exactly two lines, starting with "What will change:" and "Outcome:". For a reader outside engineering. No file paths or component names.
+      placeholder: |
+        What will change: Report export works for files over 100 MB.
+        Outcome: Large reports download without an error.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What needs doing, and the reason.
+      placeholder: |
+        Upgrade the HTTP client: the current version is unsupported.
+    validations:
+      required: true
+  - type: textarea
+    id: done_when
+    attributes:
+      label: Done when
+      description: A checklist. The work is finished when every box can be ticked.
+      placeholder: |
+        - [ ] A 200k-row report exports without an error
+    validations:
+      required: true
