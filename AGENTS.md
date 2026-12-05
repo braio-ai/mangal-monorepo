@@ -6,11 +6,11 @@ You can think of Mangal as an open source "bring-your-own-subscription" alternat
 
 ## What makes Mangal special?
 
-We have over 500,000 users who love Mangal. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+Here's a brief list of the things we can never compromise on.
 
 ### 1. Open at the core
 
-Mangal is truly open. We share our roadmap, we share how we think about things, and of course we share all our code. A large number of our users run forks (our MIT license covers source code only, not Mangal's trademarks or branding; see [TRADEMARK.md](TRADEMARK.md)). We work in the open, and should strive to stay that way.
+Mangal is truly open. We share our roadmap, we share how we think about things, and of course we share all our code. Our MIT license covers source code only, not Mangal's trademarks or branding; see [TRADEMARK.md](TRADEMARK.md). We work in the open, and should strive to stay that way.
 
 ### 2. Performance without compromise
 
@@ -30,11 +30,7 @@ Mangal has 3 key app surfaces: **web**, **desktop**, and **mobile**.
 
 **Mobile** is a React Native app for both iOS and Android, available on the App Store and Google Play. The mobile app allows for connecting to any Mangal server to control work remotely.
 
-## A note from Theo
-
-I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
-
-Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to honor the dev's intent in both a minimal and realistic fashion.
+## How to use this file
 
 The rest of this document is meant to help you navigate the codebase and make changes effectively. Think of these instructions less as "hard rules", more as "good defaults". The developer's preferences should be able to override anything here.
 
@@ -42,7 +38,7 @@ Of note: Most Mangal contributions will come from Mangal itself, often controlle
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building Mangal. **user** = person driving coding agents in Mangal. **agent** = coding agent running inside Mangal.
+- **you** = the agent reading this file. **we / us / maintainers** = the people building Mangal. **user** = person driving coding agents in Mangal. **agent** = coding agent running inside Mangal.
 - Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
 
 ## The three ways to hurt yourself
