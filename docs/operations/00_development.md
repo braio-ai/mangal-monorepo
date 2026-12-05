@@ -80,6 +80,23 @@ vp run dist:desktop:win
 
 Run `vp run dist:desktop:artifact --help` for `--arch`, `--signed`, and `--keep-stage`.
 
+### Signed macOS build for your own Mac
+
+An unsigned build gets a new ad hoc identity each time, so macOS asks for camera, microphone and other permissions again. A build signed with your `Apple Development` certificate keeps them.
+
+1. In the Apple Developer portal, register the Mac (its Provisioning UDID from `system_profiler SPHardwareDataType`), enable Associated Domains on the `ai.braio.mangal` App ID, and create a **macOS App Development** profile for that App ID, certificate and Mac.
+2. Put these in `.env.local`:
+
+   ```sh
+   MANGAL_APPLE_TEAM_ID=G292C8CN3X
+   MANGAL_MACOS_PROVISIONING_PROFILE=/absolute/path/to/profile.provisionprofile
+   MANGAL_CLERK_PASSKEY_RP_DOMAINS=app-mangal.braio.ai
+   ```
+
+3. Run `vp run dist:desktop:artifact --platform mac --target dmg --arch arm64 --signed`.
+
+electron-builder picks the signing certificate from the login keychain: `Developer ID Application` if there is one, otherwise `Apple Development`. Without `APPLE_API_KEY` it skips notarization, so the app opens only on Macs listed in the profile. Check the result with `codesign -dv` (`TeamIdentifier=G292C8CN3X`).
+
 ### Linux AppImage prerequisites
 
 Build on Linux (the browser-secret helper links against `libsecret`). Install Rust stable (`rustup`), C/C++ build tools, `libsecret` dev headers, `pkg-config`, ImageMagick, and Electron runtime libs (`gtk3`, `nss`, `alsa`, `gbm`):
