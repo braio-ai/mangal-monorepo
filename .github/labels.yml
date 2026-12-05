@@ -1,0 +1,50 @@
+# Labels for this repository. `labels-sync.yml` creates and updates them; it never deletes.
+# `bug`, `enhancement` and `needs-triage` come from upstream's `issue-labels.yml`.
+- name: P0
+  color: "b60205"
+  description: Drop everything. Production is broken or work is blocked.
+- name: P1
+  color: "d93f0b"
+  description: Next up. On the critical path of a current goal.
+- name: P2
+  color: "fbca04"
+  description: Normal queue.
+- name: P3
+  color: "c2e0c6"
+  description: Someday. Valid, but not moving a goal now.
+- name: tracker
+  color: "5319e7"
+  description: Parent issue of a large feature. Work is attached as sub-issues.
+- name: area:web
+  color: "bfd4f2"
+  description: apps/web, the React/Vite UI.
+- name: area:server
+  color: "bfd4f2"
+  description: apps/server, orchestration and checkpointing.
+- name: area:desktop
+  color: "bfd4f2"
+  description: apps/desktop, the Electron shell.
+- name: area:mobile
+  color: "bfd4f2"
+  description: apps/mobile, the React Native app.
+- name: area:contracts
+  color: "bfd4f2"
+  description: packages/contracts, shared and client-runtime.
+- name: area:connect
+  color: "bfd4f2"
+  description: Mangal Connect, relay and remote routes.
+- name: area:providers
+  color: "bfd4f2"
+  description: Provider adapters and ACP.
+- name: area:marketing
+  color: "bfd4f2"
+  description: apps/marketing, the site.
+- name: area:ci-release
+  color: "bfd4f2"
+  description: CI, build and release tooling.
+- name: area:docs
+  color: "bfd4f2"
+  description: Documentation.
+- name: area:fork
+  color: "bfd4f2"
+  description: Upstream sync and rebrand in fork/.
