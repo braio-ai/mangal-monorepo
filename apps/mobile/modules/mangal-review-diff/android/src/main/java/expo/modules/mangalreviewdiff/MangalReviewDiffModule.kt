@@ -15,6 +15,7 @@ private val REVIEW_DIFF_EVENTS = arrayOf(
 )
 
 class MangalReviewDiffModule : Module() {
+  @Suppress("LongMethod") // A flat list of the module's functions and events.
   override fun definition() = ModuleDefinition {
     Name("MangalReviewDiffSurface")
 

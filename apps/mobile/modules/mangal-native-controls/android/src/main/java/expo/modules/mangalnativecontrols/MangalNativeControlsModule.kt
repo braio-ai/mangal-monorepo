@@ -21,7 +21,8 @@ import java.net.URI
 class MangalNativeControlsModule : Module() {
   private var filePreviewPromise: Promise? = null
 
-  @Suppress("TooGenericExceptionCaught") // Clear the pending promise before rethrowing.
+  // Clear the pending promise before rethrowing. A flat list of the module's functions.
+  @Suppress("TooGenericExceptionCaught", "LongMethod")
   override fun definition() = ModuleDefinition {
     Name("MangalNativeControls")
 
