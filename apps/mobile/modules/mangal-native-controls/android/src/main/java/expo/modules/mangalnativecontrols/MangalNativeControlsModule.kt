@@ -21,7 +21,8 @@ import java.net.URI
 class MangalNativeControlsModule : Module() {
   private var filePreviewPromise: Promise? = null
 
-  @Suppress("TooGenericExceptionCaught") // Clear the pending promise before rethrowing.
+  // Clear the pending promise before rethrowing. A flat list of the module's functions.
+  @Suppress("TooGenericExceptionCaught", "LongMethod")
   override fun definition() = ModuleDefinition {
     Name("MangalNativeControls")
 
@@ -45,7 +46,9 @@ class MangalNativeControlsModule : Module() {
       MangalDpopKeys.matches(privateKey, publicKey)
     }
 
-    AsyncFunction("signDpop") { key: ByteArray, input: ByteArray -> MangalDpopKeys.sign(key, input) }
+    AsyncFunction("signDpop") { key: ByteArray, input: ByteArray ->
+      MangalDpopKeys.sign(key, input)
+    }
 
     AsyncFunction("openFile") { uri: String, mimeType: String, promise: Promise ->
       check(filePreviewPromise == null) { "A document viewer is already open." }

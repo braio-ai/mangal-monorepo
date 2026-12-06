@@ -2,7 +2,7 @@
 
 The `mangal` command runs and manages Mangal servers, background services, remote access, threads, workflows, and diagnostics. Run `mangal --help` or `mangal <command> --help` for full flags.
 
-See [Install Mangal](./install.md#command-line) for installation (`curl -fsSL https://mangal.braio.ai/install.sh | sh`, `irm https://mangal.braio.ai/install.ps1 | iex`, or `npx mangal@latest`).
+See [Install Mangal](./install.md#command-line) for installation (`curl -fsSL https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.sh | sh`, `irm https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.ps1 | iex`, or `npx mangal@latest`).
 
 ## Running and connecting
 

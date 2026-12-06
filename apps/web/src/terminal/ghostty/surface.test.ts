@@ -980,7 +980,7 @@ describe("terminalLinkAtPositionWithRange", () => {
     const cells = [
       cell("🙂"),
       cell(""),
-      ...Array.from("https://mangal.braio.ai", (character) => cell(character)),
+      ...Array.from("https://braio.ai/mangal", (character) => cell(character)),
     ];
     const row: GhosttyRow = {
       cells,
@@ -992,9 +992,9 @@ describe("terminalLinkAtPositionWithRange", () => {
       wrapsToNext: false,
     };
 
-    expect(terminalLinkAtPositionWithRange([row], 0, 2)?.text).toBe("https://mangal.braio.ai");
+    expect(terminalLinkAtPositionWithRange([row], 0, 2)?.text).toBe("https://braio.ai/mangal");
     expect(terminalLinkAtPositionWithRange([row], 0, cells.length - 1)?.text).toBe(
-      "https://mangal.braio.ai",
+      "https://braio.ai/mangal",
     );
     expect(terminalLinkAtPositionWithRange([row], 0, 0)).toBeNull();
     expect(terminalLinkAtPositionWithRange([row], 0, 8)?.range).toEqual({
@@ -1047,10 +1047,10 @@ describe("terminalLinkAtPositionWithRange", () => {
     });
     const headCut = [row("ple.com/missing", true), row("head", true)];
     expect(terminalLinkAtPositionWithRange(headCut, 0, 4)).toBeNull();
-    const tailCut = [row("https://mangal.braio.ai", false, true)];
+    const tailCut = [row("https://braio.ai/mangal", false, true)];
     expect(terminalLinkAtPositionWithRange(tailCut, 0, 8)).toBeNull();
-    const complete = [row("https://mangal.braio.ai", false), row("", false)];
-    expect(terminalLinkAtPositionWithRange(complete, 0, 8)?.text).toBe("https://mangal.braio.ai");
+    const complete = [row("https://braio.ai/mangal", false), row("", false)];
+    expect(terminalLinkAtPositionWithRange(complete, 0, 8)?.text).toBe("https://braio.ai/mangal");
     const wideFull: GhosttyRow = {
       cells: [
         { ...cell("🙂"), wide: 1 },
@@ -1064,16 +1064,16 @@ describe("terminalLinkAtPositionWithRange", () => {
     expect(terminalLinkAtPositionWithRange([wideFull], 0, 8)).toBeNull();
     const unwrittenTail: GhosttyRow = {
       cells: [
-        ...Array.from("https://mangal.braio.ai", (character) => cell(character)),
+        ...Array.from("https://braio.ai/mangal", (character) => cell(character)),
         cell(""),
         cell(""),
       ],
-      text: "https://mangal.braio.ai",
+      text: "https://braio.ai/mangal",
       isWrapContinuation: false,
       wrapsToNext: false,
     };
     expect(terminalLinkAtPositionWithRange([unwrittenTail], 0, 8)?.text).toBe(
-      "https://mangal.braio.ai",
+      "https://braio.ai/mangal",
     );
   });
 });

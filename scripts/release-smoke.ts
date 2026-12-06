@@ -21,7 +21,6 @@ const workspaceFiles = [
   "apps/mobile/modules/mangal-source-text/package.json",
   "apps/mobile/modules/mangal-review-diff/package.json",
   "apps/mobile/modules/mangal-terminal/package.json",
-  "apps/marketing/package.json",
   "infra/relay/package.json",
   "oxlint-plugin-mangal/package.json",
   "packages/client-runtime/package.json",

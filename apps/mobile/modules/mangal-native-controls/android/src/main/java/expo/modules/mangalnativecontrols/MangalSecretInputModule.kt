@@ -35,7 +35,9 @@ class MangalSecretInputModule : Module() {
       Prop("inputLabel") { view: MangalSecretInputView, value: String ->
         view.input.contentDescription = value
       }
-      Prop("textColor") { view: MangalSecretInputView, value: Int -> view.input.setTextColor(value) }
+      Prop("textColor") { view: MangalSecretInputView, value: Int ->
+        view.input.setTextColor(value)
+      }
       Prop("placeholderColor") { view: MangalSecretInputView, value: Int ->
         view.input.setHintTextColor(value)
       }
@@ -43,7 +45,9 @@ class MangalSecretInputModule : Module() {
       Prop("fontSize") { view: MangalSecretInputView, value: Float ->
         view.input.setTextSize(TypedValue.COMPLEX_UNIT_DIP, value)
       }
-      Prop("editable") { view: MangalSecretInputView, value: Boolean -> view.input.isEnabled = value }
+      Prop("editable") { view: MangalSecretInputView, value: Boolean ->
+        view.input.isEnabled = value
+      }
       Prop("revealed") { view: MangalSecretInputView, value: Boolean -> view.setRevealed(value) }
       Prop("returnKey") { view: MangalSecretInputView, value: String ->
         view.input.imeOptions =
@@ -61,7 +65,10 @@ class MangalSecretInputModule : Module() {
  * credential autofill, so password managers offer logins above the keyboard; this view owns the
  * EditText so it can.
  */
-class MangalSecretInputView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
+class MangalSecretInputView(
+  context: Context,
+  appContext: AppContext
+) : ExpoView(context, appContext) {
   // Yoga sizes this view; the EditText inside is laid out by Android.
   override val shouldUseAndroidLayout = true
 

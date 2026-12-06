@@ -21,6 +21,7 @@ EXCLUDES=(
   .github/VOUCHED.td
   .github/TRIAGE_EXEMPTIONS.td
   .github/readme/
+  apps/marketing/
   TRADEMARK.md
   SECURITY.md
   .github/SECURITY.md

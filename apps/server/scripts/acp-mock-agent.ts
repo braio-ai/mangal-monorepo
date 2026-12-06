@@ -1451,8 +1451,8 @@ const program = Effect.gen(function* () {
                 type: "search",
                 query: "mangal",
                 sources: [
-                  { type: "url", url: "https://mangal.braio.ai" },
-                  { type: "url", url: "https://mangal.braio.ai" },
+                  { type: "url", url: "https://braio.ai/mangal" },
+                  { type: "url", url: "https://braio.ai/mangal" },
                   { type: "url", url: "https://github.com/braio-ai/mangal-monorepo" },
                 ],
               },
@@ -1463,13 +1463,13 @@ const program = Effect.gen(function* () {
           {
             sessionUpdate: "tool_call_update",
             toolCallId: "grok-web-fetch",
-            title: "Fetch: https://mangal.braio.ai",
+            title: "Fetch: https://braio.ai/mangal",
             kind: "fetch",
             status: "completed",
-            rawInput: { variant: "WebFetch", url: "https://mangal.braio.ai" },
+            rawInput: { variant: "WebFetch", url: "https://braio.ai/mangal" },
             rawOutput: {
               type: "WebFetch",
-              Content: { url: "https://mangal.braio.ai", content: "Mangal page" },
+              Content: { url: "https://braio.ai/mangal", content: "Mangal page" },
             },
             content: [{ type: "content", content: { type: "text", text: "Mangal page" } }],
           },

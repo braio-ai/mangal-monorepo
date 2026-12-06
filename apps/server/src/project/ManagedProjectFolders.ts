@@ -203,7 +203,7 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [Mangal](https://mangal.braio.ai).",
+    "Created in [Mangal](https://braio.ai/mangal).",
     "",
   ].join("\n");
 }

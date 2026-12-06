@@ -30,7 +30,10 @@ import kotlin.math.abs
  * never reach another's.
  */
 @SuppressLint("SetJavaScriptEnabled")
-class MangalTunnelWebView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
+class MangalTunnelWebView(
+  context: Context,
+  appContext: AppContext
+) : ExpoView(context, appContext) {
   override val shouldUseAndroidLayout = true
 
   private val onAccessRequest by EventDispatcher()

@@ -15,6 +15,7 @@ private val REVIEW_DIFF_EVENTS = arrayOf(
 )
 
 class MangalReviewDiffModule : Module() {
+  @Suppress("LongMethod") // A flat list of the module's functions and events.
   override fun definition() = ModuleDefinition {
     Name("MangalReviewDiffSurface")
 
@@ -34,7 +35,10 @@ class MangalReviewDiffModule : Module() {
       Prop("selectedRowIdsJson") { view: MangalReviewDiffView, selectedRowIdsJson: String ->
         view.setSelectedRowIdsJson(selectedRowIdsJson)
       }
-      Prop("collapsedCommentIdsJson") { view: MangalReviewDiffView, collapsedCommentIdsJson: String ->
+      Prop("collapsedCommentIdsJson") {
+          view: MangalReviewDiffView,
+          collapsedCommentIdsJson: String
+        ->
         view.setCollapsedCommentIdsJson(collapsedCommentIdsJson)
       }
       Prop("appearanceScheme") { view: MangalReviewDiffView, appearanceScheme: String ->
@@ -66,13 +70,21 @@ class MangalReviewDiffModule : Module() {
 
       Events(REVIEW_DIFF_EVENTS)
 
-      AsyncFunction("scrollToFile") { view: MangalReviewDiffView, fileId: String, animated: Boolean ->
+      AsyncFunction("scrollToFile") {
+          view: MangalReviewDiffView,
+          fileId: String,
+          animated: Boolean
+        ->
         view.scrollToFile(fileId, animated)
       }
       AsyncFunction("scrollToTop") { view: MangalReviewDiffView, animated: Boolean ->
         view.scrollToTop(animated)
       }
-      AsyncFunction("setRowsJson") { view: MangalReviewDiffView, rowsJson: String, resetKey: String ->
+      AsyncFunction("setRowsJson") {
+          view: MangalReviewDiffView,
+          rowsJson: String,
+          resetKey: String
+        ->
         view.setContentResetKey(resetKey)
         view.setRowsJson(rowsJson)
       }

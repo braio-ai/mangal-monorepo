@@ -1,4 +1,4 @@
-const DEFAULT_MARKETING_SITE_URL = "https://mangal.braio.ai";
+const DEFAULT_MARKETING_SITE_URL = "https://braio.ai/mangal";
 
 function resolveMarketingSiteUrl(override: string | undefined): URL {
   try {

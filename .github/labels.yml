@@ -36,9 +36,6 @@
 - name: area:providers
   color: "bfd4f2"
   description: Provider adapters and ACP.
-- name: area:marketing
-  color: "bfd4f2"
-  description: apps/marketing, the site.
 - name: area:ci-release
   color: "bfd4f2"
   description: CI, build and release tooling.
