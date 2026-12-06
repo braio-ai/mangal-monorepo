@@ -24,7 +24,7 @@ describe("parseMangalProjectFile", () => {
   it("reads project defaults from JSONC with a URL in a block comment", () => {
     expect(
       parseMangalProjectFile(`{
-        /* See https://mangal.braio.ai/schema/mangal.json */
+        /* See https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/packages/shared/schema/mangal.json */
         "defaultThreadEnvMode": "worktree"
       }`),
     ).toEqual({ defaultThreadEnvMode: "worktree" });

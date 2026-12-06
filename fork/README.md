@@ -33,7 +33,7 @@ Both branches are renamed the same way, so conflicts only appear where Mangal an
 | `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`)             | `Mangal`, `mangal`, `MANGAL`                                                                                                      |
 | `@t3tools/*`                                                                                     | `@mangal/*`                                                                                                                       |
 | `com.t3tools.t3code`                                                                             | `ai.braio.mangal`                                                                                                                 |
-| `t3.codes`, `app.t3.codes`, `nightly.app.t3.codes`, `t3coderelay.com`, `prod-a1.t3coderelay.com` | `mangal.braio.ai`, `app-mangal.braio.ai`, `nightly-app-mangal.braio.ai`, `relay-mangal.braio.ai`, `prod-a1-relay-mangal.braio.ai` |
+| `t3.codes`, `app.t3.codes`, `nightly.app.t3.codes`, `t3coderelay.com`, `prod-a1.t3coderelay.com` | `braio.ai/mangal`, `app-mangal.braio.ai`, `nightly-app-mangal.braio.ai`, `relay-mangal.braio.ai`, `prod-a1-relay-mangal.braio.ai` |
 | `pingdotgg/t3code`                                                                               | `braio-ai/mangal-monorepo` (tests: `braio-ai/mangal`)                                                                             |
 
 Hosts stay one label under `braio.ai`, because Cloudflare covers only third-level names there. Subdomain labels join with `-`.

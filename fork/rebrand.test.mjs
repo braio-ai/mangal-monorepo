@@ -86,7 +86,7 @@ NodeTest.test("hosts flatten to one label under braio.ai", () => {
   for (const [input, want] of [
     [
       "https://t3.codes https://relay.t3.codes ingest.t3.codes",
-      "https://mangal.braio.ai https://relay-mangal.braio.ai ingest-mangal.braio.ai",
+      "https://braio.ai/mangal https://relay-mangal.braio.ai ingest-mangal.braio.ai",
     ],
     [
       "nightly.app.t3.codes ${branch}-nightly.app.t3.codes legal@t3.codes",
@@ -95,6 +95,22 @@ NodeTest.test("hosts flatten to one label under braio.ai", () => {
     ["t3coderelay.com other.t3coderelay.com", "relay-mangal.braio.ai other-relay-mangal.braio.ai"],
     ["with T3 Tools, Inc. Using it", "with Braio. Using it"],
     ["T3 Tools, Inc. owns it", "Braio owns it"],
+    [
+      "see https://t3.codes. Or t3.codes/download",
+      "see https://braio.ai/mangal. Or braio.ai/mangal/download",
+    ],
+    [
+      "curl -fsSL https://t3.codes/install.sh | sh",
+      "curl -fsSL https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.sh | sh",
+    ],
+    [
+      "https://t3.codes/schema/t3.json",
+      "https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/packages/shared/schema/mangal.json",
+    ],
+    [
+      "https://t3.codes/mobile https://t3.codes/privacy-policy",
+      "https://braio.ai/mobile https://braio.ai/privacy-policy",
+    ],
   ])
     NodeAssert.equal(rebrandText(input), want, input);
 });

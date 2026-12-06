@@ -12,12 +12,12 @@ Install the `mangal` command to `~/.local/bin`:
 
 ```bash
 # macOS / Linux
-curl -fsSL https://mangal.braio.ai/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://mangal.braio.ai/install.ps1 | iex
+irm https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.ps1 | iex
 ```
 
 Set `MANGAL_CHANNEL=nightly` for nightly builds or `MANGAL_VERSION=<ver>` to pin a version. To try once without installing, run `npx mangal@latest` (requires Node.js; always runs the latest stable release).

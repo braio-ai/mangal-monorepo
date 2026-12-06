@@ -81,7 +81,7 @@ describe("thread links", () => {
   });
 
   it("rejects other links and an empty id", () => {
-    expect(parseThreadLinkHref("https://mangal.braio.ai")).toBeNull();
+    expect(parseThreadLinkHref("https://braio.ai/mangal")).toBeNull();
     expect(parseThreadLinkHref("mangal-thread://v1/")).toBeNull();
     expect(parseThreadLinkHref("mangal-thread://v1/ ")).toBeNull();
     expect(parseThreadLinkHref("mangal-thread://v2/env-1")).toBeNull();

@@ -13,11 +13,11 @@ Settings that `mangal.json` can declare resolve in this order (first non-inherit
 
 ## Schema reference
 
-Add `"$schema": "https://mangal.braio.ai/schema/mangal.json"` for editor autocomplete and validation:
+Add `"$schema": "https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/packages/shared/schema/mangal.json"` for editor autocomplete and validation:
 
 ```json
 {
-  "$schema": "https://mangal.braio.ai/schema/mangal.json",
+  "$schema": "https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/packages/shared/schema/mangal.json",
   "iconPath": "assets/logo.svg",
   "defaultThreadEnvMode": "worktree",
   "worktreeSubmodules": "top-level",

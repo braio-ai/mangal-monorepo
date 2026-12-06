@@ -1,7 +1,7 @@
 # Installs the Mangal CLI from a GitHub Release archive on Windows. Needs
 # only PowerShell 5.1+; no Node, npm, or compiler.
 #
-#   irm https://mangal.braio.ai/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.ps1 | iex
 #
 # Environment:
 #   MANGAL_CHANNEL           release train to follow: stable, nightly, or preview

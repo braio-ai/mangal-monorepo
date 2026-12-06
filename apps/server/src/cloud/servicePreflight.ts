@@ -51,7 +51,7 @@ export function runServicePreflight(input: {
       // reinstall itself and report success, so name the exact install and the path check.
       reason: [
         `The installed service launcher speaks protocol ${launcherProtocol}, but mangal@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://mangal.braio.ai/install.sh | MANGAL_VERSION=${version} sh\`.`,
+        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.sh | MANGAL_VERSION=${version} sh\`.`,
         `Check that \`mangal --version\` prints ${version} and that \`which -a mangal\` lists no older mangal (such as an npm or nvm install) first, then run \`~/.local/bin/mangal service install\` (the installer's default path).`,
         "Updating the desktop app does not update this CLI, and `mangal service update` only repairs the service with whichever CLI runs it.",
       ].join(" "),

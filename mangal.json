@@ -1,5 +1,5 @@
 {
-  "$schema": "https://mangal.braio.ai/schema/mangal.json",
+  "$schema": "https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/packages/shared/schema/mangal.json",
   "iconPath": "assets/dev/blueprint-web-apple-touch-180.png",
   "scripts": [
     {

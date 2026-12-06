@@ -7,7 +7,8 @@ import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.t
 
 export const MANGAL_PROJECT_FILE_NAME = "mangal.json";
 
-export const MANGAL_PROJECT_FILE_SCHEMA_URL = "https://mangal.braio.ai/schema/mangal.json";
+export const MANGAL_PROJECT_FILE_SCHEMA_URL =
+  "https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/packages/shared/schema/mangal.json";
 
 const MANGAL_PROJECT_FILE_PATH_MAX_LENGTH = 512;
 const MANGAL_PROJECT_FILE_COMMAND_MAX_LENGTH = 4096;
@@ -151,7 +152,7 @@ export const MangalProjectFile = Schema.Struct({
 }).annotate({
   title: "Mangal project file",
   description:
-    "Checked-in project configuration for Mangal (mangal.json at the repository root). See https://mangal.braio.ai for documentation.",
+    "Checked-in project configuration for Mangal (mangal.json at the repository root). See https://braio.ai/mangal for documentation.",
 });
 export type MangalProjectFile = typeof MangalProjectFile.Type;
 

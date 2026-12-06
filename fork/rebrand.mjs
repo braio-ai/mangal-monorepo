@@ -7,10 +7,28 @@ import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
 // Cloudflare serves only third-level names under braio.ai, so every upstream host flattens to one
-// label: `nightly.app.t3.codes` -> `nightly-app-mangal.braio.ai`, `t3.codes` -> `mangal.braio.ai`.
+// label: `nightly.app.t3.codes` -> `nightly-app-mangal.braio.ai`. Bare `t3.codes` then moves to
+// braio.ai/mangal (see SITE_URL).
 const HOST_ZONES = [
   ["t3coderelay.com", "relay-mangal", "braio.ai"],
   ["t3.codes", "mangal", "braio.ai"],
+];
+
+// Mangal's site is a section of braio.ai, built in the braio-website repository, so `t3.codes`
+// (now `mangal.braio.ai`) moves under it. Install scripts and the project-file schema are not on
+// that site: they are served from this repository's `main`.
+const MANGAL_RAW = "https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main";
+export const SITE_URL = [
+  /(?<![-\w.@\\])(https?:\/\/)?mangal\.braio\.ai((?:\/[\w.-]*)*)/gi,
+  (_, scheme = "", rawPath = "") => {
+    const [, path, dots] = /^(.*?)(\.*)$/.exec(rawPath);
+    if (/^\/install\.(sh|ps1)$/.test(path)) return `${MANGAL_RAW}/scripts${path}${dots}`;
+    if (/^\/schema\/[\w-]+\.json$/.test(path))
+      return `${MANGAL_RAW}/packages/shared/schema/mangal.json${dots}`;
+    if (/^\/(mobile|legal|privacy-policy|terms-of-service|security-policy)$/.test(path))
+      return `${scheme}braio.ai${path}${dots}`;
+    return `${scheme}braio.ai/mangal${path === "/" ? "" : path}${dots}`;
+  },
 ];
 
 // Never rewritten: third-party code and legal notices (MIT requires keeping them).
@@ -256,6 +274,7 @@ export function rebrandText(
   // Upstream's own Workers (remote task cache) until Mangal runs its own: `.invalid` never resolves.
   s = s.replace(/([A-Za-z0-9-]+)\.pinglabs\.workers\.dev/g, "$1.invalid");
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
+  s = s.replace(SITE_URL[0], SITE_URL[1]);
   // `Inc.` can end a sentence: keep that period when the company name is replaced.
   s = s.replace(/T3 Tools,? Inc\.(?=\s+[A-Z]|\s*$)/gm, "Braio.");
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mangal.braio.ai/sitemap.xml

@@ -8,7 +8,7 @@ Braio claims the following marks and brand assets, whether registered or unregis
 
 - The names **Mangal** and **Mangal Connect**
 - The Mangal wordmark, logos, application icons (including the brand assets in [`assets/`](./assets/) and `MangalWordmark`), and visual trade dress
-- Official domains (`mangal.braio.ai`, `app-mangal.braio.ai`) and official package or app store listings
+- Official domains (`braio.ai/mangal`, `app-mangal.braio.ai`) and official package or app store listings
 
 ## Forks and derivative projects
 
@@ -28,9 +28,9 @@ Mangal is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code). 
 
 The only official Mangal websites and distributions are:
 
-- Websites: [mangal.braio.ai](https://mangal.braio.ai) and [app-mangal.braio.ai](https://app-mangal.braio.ai)
+- Websites: [braio.ai/mangal](https://braio.ai/mangal) and [app-mangal.braio.ai](https://app-mangal.braio.ai)
 - Source repository and releases: [github.com/braio-ai/mangal-monorepo](https://github.com/braio-ai/mangal-monorepo)
-- Mobile apps: the App Store and Google Play listings linked from [mangal.braio.ai](https://mangal.braio.ai)
+- Mobile apps: the App Store and Google Play listings linked from [braio.ai/mangal](https://braio.ai/mangal)
 
 ## Contact
 

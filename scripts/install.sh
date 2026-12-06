@@ -2,7 +2,7 @@
 # Installs the Mangal CLI from a GitHub Release archive. Needs only sh, tar,
 # sha256sum or shasum, and curl or wget; no Node, npm, or compiler.
 #
-#   curl -fsSL https://mangal.braio.ai/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.sh | sh
 #
 # Environment:
 #   MANGAL_CHANNEL           release train to follow: stable, nightly, or preview
@@ -171,7 +171,7 @@ case "$(uname -m)" in
   *) fail "unsupported architecture $(uname -m)" ;;
 esac
 if [ "${platform}-${arch}" = darwin-x64 ]; then
-  fail "there is no mangal CLI for Intel Macs. Install the desktop app from https://mangal.braio.ai/download, or run a server from source: https://github.com/${repo}/blob/main/docs/user/install.md#intel-macs"
+  fail "there is no mangal CLI for Intel Macs. Install the desktop app from https://braio.ai/mangal/download, or run a server from source: https://github.com/${repo}/blob/main/docs/user/install.md#intel-macs"
 fi
 command -v tar >/dev/null 2>&1 || fail "tar is required"
 if command -v sha256sum >/dev/null 2>&1; then
