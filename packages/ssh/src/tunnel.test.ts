@@ -338,7 +338,10 @@ describe("ssh tunnel scripts", () => {
           assert.include(result.stderr, "download attempt");
           // A bare curl error does not tell the user that mangal itself could not be downloaded.
           assert.include(result.stderr, ARCHIVE.archiveVersion);
-          assert.include(result.stderr, "https://github.com/braio-ai/mangal/releases/download");
+          assert.include(
+            result.stderr,
+            "https://github.com/braio-ai/mangal-monorepo/releases/download",
+          );
         } else {
           assert.notInclude(result.stderr, "download attempt");
           assert.include(result.stderr, "has no mangal release archive.");

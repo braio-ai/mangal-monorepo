@@ -16,7 +16,7 @@
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = "braio-ai/mangal"
+$repo = "braio-ai/mangal-monorepo"
 $baseUrl = if ($env:MANGAL_RELEASE_BASE_URL) { $env:MANGAL_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
 $mangalHome = if ($env:MANGAL_HOME) { $env:MANGAL_HOME } else { Join-Path $HOME ".mangal" }
 $binDir = if ($env:MANGAL_INSTALL_BIN_DIR) { $env:MANGAL_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }

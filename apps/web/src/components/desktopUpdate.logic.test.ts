@@ -156,10 +156,10 @@ describe("desktop update UI helpers", () => {
     "falls back to upstream for an invalid configured repository: %s",
     (repository) => {
       expect(getDesktopUpdateReleaseHistoryUrl(repository)).toBe(
-        "https://github.com/braio-ai/mangal/releases",
+        "https://github.com/braio-ai/mangal-monorepo/releases",
       );
       expect(getDesktopUpdateReleaseUrl("1.2.3", repository)).toBe(
-        "https://github.com/braio-ai/mangal/releases/tag/v1.2.3",
+        "https://github.com/braio-ai/mangal-monorepo/releases/tag/v1.2.3",
       );
     },
   );

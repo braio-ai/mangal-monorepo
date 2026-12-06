@@ -311,9 +311,9 @@ function previewThread(
       ? [
           {
             host: "github.com",
-            repository: "braio-ai/mangal",
+            repository: "braio-ai/mangal-monorepo",
             number: spec.pullRequest.number,
-            url: `https://github.com/braio-ai/mangal/pull/${spec.pullRequest.number}`,
+            url: `https://github.com/braio-ai/mangal-monorepo/pull/${spec.pullRequest.number}`,
             source: "manual",
             linkedAt: iso(now, spec.minutesAgo),
             snapshot: {
@@ -332,10 +332,10 @@ function previewThread(
     issues: Array.from({ length: spec.issues }, (_, issue) => ({
       tracker: IssueTrackerKind.make("github"),
       host: "github.com",
-      scope: "braio-ai/mangal",
+      scope: "braio-ai/mangal-monorepo",
       key: String(41 + issue),
       projectId: project.id,
-      url: `https://github.com/braio-ai/mangal/issues/${41 + issue}`,
+      url: `https://github.com/braio-ai/mangal-monorepo/issues/${41 + issue}`,
       source: "manual" as const,
       linkedAt: iso(now, spec.minutesAgo),
       displayKey: `#${41 + issue}`,

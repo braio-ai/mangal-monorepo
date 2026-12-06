@@ -47,7 +47,7 @@ A +1 on an existing PR is ALWAYS better than another PR. Search the open PRs bef
 covers your bug, react to it, test it, and comment with what you saw.
 
 Report bugs in issues. Put feature requests in
-[Ideas discussions](https://github.com/braio-ai/mangal/discussions/categories/ideas).
+[Ideas discussions](https://github.com/braio-ai/mangal-monorepo/discussions/categories/ideas).
 
 ## Rules for a PR
 
@@ -140,7 +140,7 @@ the old one.
 
 ## Forks and branding
 
-If you want changes outside our scope, you are welcome to fork the MIT-licensed source code. That license covers the source code only, not the **Mangal** name, wordmark, logos, or branding. Any fork or derivative project must use its own branding and make it unmistakably clear that it is unofficial and not affiliated with Braio Using our name, wordmark, logo, or branding without making it unmistakably clear that your project is unofficial, or indicating that an unofficial project is an official version of Mangal, is unlawful and will be pursued to the full extent of the law. Truthful, plain-text attribution is fine; see [TRADEMARK.md](./TRADEMARK.md).
+If you want changes outside our scope, you are welcome to fork the MIT-licensed source code. That license covers the source code only, not the **Mangal** name, wordmark, logos, or branding. Any fork or derivative project must use its own branding and make it unmistakably clear that it is unofficial and not affiliated with Braio. Using our name, wordmark, logo, or branding without making it unmistakably clear that your project is unofficial, or indicating that an unofficial project is an official version of Mangal, is not permitted. Truthful, plain-text attribution is fine; see [TRADEMARK.md](./TRADEMARK.md).
 
 ## Setup
 

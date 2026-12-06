@@ -1,4 +1,4 @@
-export const GITHUB_REPOSITORY_URL = "https://github.com/braio-ai/mangal";
+export const GITHUB_REPOSITORY_URL = "https://github.com/braio-ai/mangal-monorepo";
 
 export const IOS_APP_STORE_URL =
   "https://apps.apple.com/us/app/mangal-remote-claude-more/id6787819824";

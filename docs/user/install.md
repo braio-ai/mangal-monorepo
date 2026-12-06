@@ -39,14 +39,14 @@ If `mangal` reports a server is already running, connect with `mangal pair` or p
 There is no standalone `mangal` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](../operations/00_development.md#first-checkout)):
 
 ```bash
-git clone https://github.com/braio-ai/mangal
+git clone https://github.com/braio-ai/mangal-monorepo
 cd mangal && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
 ## Desktop app
 
-Download from [GitHub Releases](https://github.com/braio-ai/mangal/releases) or install via a package manager:
+Download from [GitHub Releases](https://github.com/braio-ai/mangal-monorepo/releases) or install via a package manager:
 
 | Platform                | Command                                                         |
 | ----------------------- | --------------------------------------------------------------- |
@@ -73,7 +73,7 @@ Select a WSL distro in **Settings → Sharing & access** to run agents and proje
 
 Install from the [App Store](https://apps.apple.com/us/app/mangal-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=ai.braio.mangal) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
 
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/braio-ai/mangal/releases?q=android-beta-).
+- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/braio-ai/mangal-monorepo/releases?q=android-beta-).
 - If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers

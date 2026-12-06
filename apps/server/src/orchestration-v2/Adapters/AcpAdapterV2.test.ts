@@ -5687,7 +5687,7 @@ describe("AcpAdapterV2", () => {
         patterns: ["mangal"],
         results: [
           { url: "https://mangal.braio.ai" },
-          { url: "https://github.com/braio-ai/mangal" },
+          { url: "https://github.com/braio-ai/mangal-monorepo" },
         ],
       });
       assert.deepEqual(webItem("antigravity-web-search", "completed"), {

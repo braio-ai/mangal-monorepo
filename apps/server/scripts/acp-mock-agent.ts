@@ -1453,7 +1453,7 @@ const program = Effect.gen(function* () {
                 sources: [
                   { type: "url", url: "https://mangal.braio.ai" },
                   { type: "url", url: "https://mangal.braio.ai" },
-                  { type: "url", url: "https://github.com/braio-ai/mangal" },
+                  { type: "url", url: "https://github.com/braio-ai/mangal-monorepo" },
                 ],
               },
               id: "grok-web-search",

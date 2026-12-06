@@ -40,7 +40,8 @@ import {
   workflowRunInvolves,
 } from "@mangal/client-runtime/workflows";
 
-const WORKFLOWS_GUIDE_URL = "https://github.com/braio-ai/mangal/blob/main/docs/user/workflows.md";
+const WORKFLOWS_GUIDE_URL =
+  "https://github.com/braio-ai/mangal-monorepo/blob/main/docs/user/workflows.md";
 const EVERY_WORKFLOW = "";
 // Never a kind: the questions of no kind are filtered by the empty kind.
 const EVERY_KIND = "*";
