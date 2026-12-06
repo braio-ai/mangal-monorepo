@@ -82,7 +82,7 @@ if git -C "$wt" diff --cached --quiet; then
   exit 0
 fi
 # Vendor snapshot: skip upstream's pre-commit hook (it lints/knips the whole staged tree).
-git -C "$wt" commit -q --no-verify -m "upstream: pingdotgg/t3code@${sha:0:12} (rebranded)"
+git -C "$wt" commit -q --no-verify -m "chore(fork): sync upstream ${sha:0:12}"
 echo
 echo "committed upstream $sha to $BRANCH"
 if git merge-base HEAD "$BRANCH" >/dev/null 2>&1; then
