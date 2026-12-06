@@ -45,7 +45,9 @@ class MangalNativeControlsModule : Module() {
       MangalDpopKeys.matches(privateKey, publicKey)
     }
 
-    AsyncFunction("signDpop") { key: ByteArray, input: ByteArray -> MangalDpopKeys.sign(key, input) }
+    AsyncFunction("signDpop") { key: ByteArray, input: ByteArray ->
+      MangalDpopKeys.sign(key, input)
+    }
 
     AsyncFunction("openFile") { uri: String, mimeType: String, promise: Promise ->
       check(filePreviewPromise == null) { "A document viewer is already open." }

@@ -88,7 +88,10 @@ class MangalWorkspaceNavigationModule : Module() {
       }
       Prop("rail") { view: MangalWorkspaceNavigationView, value: Boolean -> view.rail = value }
       Prop("dark") { view: MangalWorkspaceNavigationView, value: Boolean -> view.dark = value }
-      Prop("textScale") { view: MangalWorkspaceNavigationView, value: Float -> view.textScale = value }
+      Prop("textScale") { view: MangalWorkspaceNavigationView, value: Float ->
+        view.textScale =
+          value
+      }
       Prop("newEnabled") { view: MangalWorkspaceNavigationView, value: Boolean ->
         view.newEnabled = value
       }
