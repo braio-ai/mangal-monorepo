@@ -4,7 +4,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/braio-ai/mangal",
+    "url": "https://github.com/braio-ai/mangal-monorepo",
     "directory": "apps/server"
   },
   "bin": {

@@ -107,7 +107,7 @@ export const SHOWCASE_PROJECTS = [
     id: "mangal",
     title: "Mangal",
     directory: "mangal",
-    repositoryUrl: "https://github.com/braio-ai/mangal.git",
+    repositoryUrl: "https://github.com/braio-ai/mangal-monorepo.git",
     favicon: PROJECT_FAVICONS.mangal,
   },
   {
@@ -291,7 +291,7 @@ async function seedMangalWorkspace(workspaceRoot: string): Promise<void> {
   );
   await initializeRepository({
     workspaceRoot,
-    repositoryUrl: "https://github.com/braio-ai/mangal.git",
+    repositoryUrl: "https://github.com/braio-ai/mangal-monorepo.git",
     commitMessage: "Show connected environments",
   });
   await runGit(workspaceRoot, ["checkout", "-b", "feat/remote-command-center"]);

@@ -531,7 +531,7 @@ export type MangalConnectTroubleshootingSection =
 export function mangalConnectTroubleshootingUrl(
   section: MangalConnectTroubleshootingSection,
 ): string {
-  return `https://github.com/braio-ai/mangal/blob/main/docs/user/mangal-connect-troubleshooting.md#${section}`;
+  return `https://github.com/braio-ai/mangal-monorepo/blob/main/docs/user/mangal-connect-troubleshooting.md#${section}`;
 }
 
 const REACHABILITY_SECTION = {

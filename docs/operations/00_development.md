@@ -12,7 +12,7 @@ curl -fsSL https://vite.plus | bash
 On Windows, clone with long paths enabled so `.repos/` checks out cleanly:
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/braio-ai/mangal.git
+git clone -c core.longpaths=true https://github.com/braio-ai/mangal-monorepo.git
 ```
 
 From the repository root:
@@ -26,11 +26,11 @@ Open the pairing URL printed by the dev runner (the bare origin does not authent
 
 ## Forge mirror (optional)
 
-GitHub is the source of truth; [source.tanstack.com/@braio-ai/mangal](https://source.tanstack.com/@braio-ai/mangal) is a two-way mirror for parallel agent work:
+GitHub is the source of truth; [source.tanstack.com/@braio-ai/mangal-monorepo](https://source.tanstack.com/@braio-ai/mangal-monorepo) is a two-way mirror for parallel agent work:
 
 ```sh
-git remote set-url origin https://source.tanstack.com/@braio-ai/mangal.git
-git remote add github https://github.com/braio-ai/mangal.git
+git remote set-url origin https://source.tanstack.com/@braio-ai/mangal-monorepo.git
+git remote add github https://github.com/braio-ai/mangal-monorepo.git
 src auth login --web && src auth setup-git
 ```
 

@@ -77,7 +77,7 @@ After fixing a permanent error, restart the host (`mangal service restart` or re
 
 ## Report a problem
 
-Open an issue on [GitHub](https://github.com/braio-ai/mangal/issues) with:
+Open an issue on [GitHub](https://github.com/braio-ai/mangal-monorepo/issues) with:
 
 - **Copy diagnostics** from the environment's **Details**
 - Output of `mangal connect status` on the host

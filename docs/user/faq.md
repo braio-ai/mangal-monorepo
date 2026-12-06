@@ -23,7 +23,7 @@ Nothing. You pay your own model/agent providers. Mangal Connect is free for up t
 
 ## Can I fork or redistribute Mangal?
 
-Yes, for the source code. The [MIT License](../../LICENSE) covers source code only—not Mangal's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Braio See [TRADEMARK.md](../../TRADEMARK.md).
+Yes, for the source code. The [MIT License](../../LICENSE) covers source code only—not Mangal's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Braio. See [TRADEMARK.md](../../TRADEMARK.md).
 
 ## Can I connect more than 3 machines with Mangal Connect?
 

@@ -93,6 +93,8 @@ NodeTest.test("hosts flatten to one label under braio.ai", () => {
       "nightly-app-mangal.braio.ai ${branch}-nightly-app-mangal.braio.ai team@braio.ai",
     ],
     ["t3coderelay.com other.t3coderelay.com", "relay-mangal.braio.ai other-relay-mangal.braio.ai"],
+    ["with T3 Tools, Inc. Using it", "with Braio. Using it"],
+    ["T3 Tools, Inc. owns it", "Braio owns it"],
   ])
     NodeAssert.equal(rebrandText(input), want, input);
 });
@@ -120,7 +122,7 @@ NodeTest.test("upstream issue links become plain text outside tests", () => {
   );
   NodeAssert.equal(
     drop("https://github.com/pingdotgg/t3code/releases"),
-    "https://github.com/braio-ai/mangal/releases",
+    "https://github.com/braio-ai/mangal-monorepo/releases",
   );
   NodeAssert.equal(
     rebrandText("https://github.com/pingdotgg/t3code/pull/42"),

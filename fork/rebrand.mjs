@@ -40,8 +40,9 @@ const PROTECT = [
 // label/prefix, but never the start of a `mangal_queue` tool name.
 const REGEX_FORMS = [[/t3\[-_ \]\?code/g, "mangal(?:[-_]code|(?=__|[.:/ ]|$))"]];
 
-// Owner and repo map independently (pingdotgg -> braio-ai, t3code -> mangal), so
+// Owner and repo map independently (pingdotgg -> braio-ai, t3code -> mangal), so in tests
 // `pingdotgg/t3code` becomes `braio-ai/mangal`: parsers that split owner/name stay consistent.
+// Outside tests the slug names the real repository (see REPO_SLUG).
 const LITERALS = [
   ["com.t3tools.t3code", "ai.braio.mangal"],
   ["com.t3tools", "ai.braio"],
@@ -125,6 +126,8 @@ const UPSTREAM_LINKS = [
   [new RegExp(`<?${UPSTREAM_ITEM}>?`, "g"), (_, n) => `upstream #${n}`],
   [/\bpingdotgg\/t3code#(\d+)/g, (_, n) => `upstream #${n}`],
 ];
+// Mangal's GitHub repository. Applied outside tests only, where the slug must resolve.
+const REPO_SLUG = [/\bpingdotgg\/t3code(?![\w-])/g, "braio-ai/mangal-monorepo"];
 const IS_TEST =
   /(^|\/)(__tests__|fixtures|testkit|testing)\/|\.(test|spec|e2e)\.[cm]?[jt]sx?$|_test\.go$/;
 
@@ -244,6 +247,7 @@ export function rebrandText(
   // Checks of those refs (`/pingdotgg\/t3code#\d+/`) follow them, in tests too.
   s = s.replace(/pingdotgg\\\/t3code#/g, "upstream #");
   const hide = (m) => `\u0000${kept.push(m) - 1}\u0000`;
+  if (dropUpstreamLinks) s = s.replace(REPO_SLUG[0], () => hide(REPO_SLUG[1]));
   for (const re of PROTECT) s = s.replace(re, hide);
   if (baked) s = s.replace(baked, hide);
   s = s.replace(T3_GLYPH_RE, BRAIO_MARK);
@@ -252,6 +256,8 @@ export function rebrandText(
   // Upstream's own Workers (remote task cache) until Mangal runs its own: `.invalid` never resolves.
   s = s.replace(/([A-Za-z0-9-]+)\.pinglabs\.workers\.dev/g, "$1.invalid");
   for (const [re, to] of HOST_RES) s = s.replace(re, to);
+  // `Inc.` can end a sentence: keep that period when the company name is replaced.
+  s = s.replace(/T3 Tools,? Inc\.(?=\s+[A-Z]|\s*$)/gm, "Braio.");
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
   // Upstream's Apple team and Expo project. Ours until Mangal has its own: the developer's team,

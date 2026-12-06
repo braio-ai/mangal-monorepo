@@ -876,7 +876,7 @@ const buildOnBlacksmith = Effect.fn("nativeClient.buildOnBlacksmith")(
     if (environment.GITHUB_ACTIONS === "true" || environment.MANGAL_NATIVE_CLIENT_BUILD === "local")
       return false;
     if (!(yield* isCommandAvailable("gh"))) return false;
-    const repository = environment.MANGAL_NATIVE_CLIENT_REPOSITORY ?? "braio-ai/mangal";
+    const repository = environment.MANGAL_NATIVE_CLIENT_REPOSITORY ?? "braio-ai/mangal-monorepo";
     const { repo } = yield* roots;
     const sha = yield* command("git", ["rev-parse", "HEAD"], false, repo);
     const pushed = yield* command(

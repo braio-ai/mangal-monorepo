@@ -17,7 +17,7 @@
 # instead of fetching the release again.
 set -eu
 
-repo="braio-ai/mangal"
+repo="braio-ai/mangal-monorepo"
 base_url="${MANGAL_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
 mangal_home="${MANGAL_HOME:-$HOME/.mangal}"
 case "$mangal_home" in
