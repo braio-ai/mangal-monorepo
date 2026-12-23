@@ -128,7 +128,7 @@ export const layer = Layer.effect(
                 Ref.set(
                   preflightErrorRef,
                   Option.some(
-                    "Another Mangal server is using this distro's Mangal home, or an older background service is set up for it. Stop that server or pair with it, or try `mangal update` in the distro. If the older launcher cannot update, run `mangal service uninstall` and optionally reinstall with `mangal service install` from a current CLI in the distro. Use `npx mangal@latest` if `mangal` is missing or outdated, and pass `--base-dir` with the service's Mangal home to each command.",
+                    "Another Mangal server is using this distro's Mangal home, or an older background service is set up for it. Stop that server or pair with it, or try `mangal update` in the distro. If the older launcher cannot update, run `mangal service uninstall` and optionally reinstall with `mangal service install` from a current CLI in the distro. Use `npx @braio/mangal@latest` if `mangal` is missing or outdated, and pass `--base-dir` with the service's Mangal home to each command.",
                   ),
                 ),
               ),

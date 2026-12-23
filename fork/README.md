@@ -32,9 +32,12 @@ Both branches are renamed the same way, so conflicts only appear where Mangal an
 | `t3-code`, `t3_code` (MCP server id)                                                             | `mangal-code`, `mangal_code`                                                                                                      |
 | `T3`, `t3` as a word or camelCase part (`hasT3Mcp`, `t3Home`, `T3_HOME`, `t3_queue`)             | `Mangal`, `mangal`, `MANGAL`                                                                                                      |
 | `@t3tools/*`                                                                                     | `@mangal/*`                                                                                                                       |
+| npm package `t3` (`npx t3`, `npm view t3@x`, `lib/node_modules/t3`)                              | `@braio/mangal` (see below)                                                                                                       |
 | `com.t3tools.t3code`                                                                             | `ai.braio.mangal`                                                                                                                 |
 | `t3.codes`, `app.t3.codes`, `nightly.app.t3.codes`, `t3coderelay.com`, `prod-a1.t3coderelay.com` | `braio.ai/mangal`, `app-mangal.braio.ai`, `nightly-app-mangal.braio.ai`, `relay-mangal.braio.ai`, `prod-a1-relay-mangal.braio.ai` |
 | `pingdotgg/t3code`                                                                               | `braio-ai/mangal-monorepo` (tests: `braio-ai/mangal`)                                                                             |
+
+The npm launcher package `t3` becomes `@braio/mangal`, because npm refused a bare `mangal`. Only spots that name the npm package change: `npx t3`, `npm install`/`uninstall`/`view`/`dist-tag` arguments, `node_modules/t3` paths, registry and npmjs.com URLs, and the launcher manifest's `name` checks. The `t3` command, `t3@{version}` labels, the `t3code` manifest field, and the private workspace name all still become `mangal`.
 
 Hosts stay one label under `braio.ai`, because Cloudflare covers only third-level names there. Subdomain labels join with `-`.
 

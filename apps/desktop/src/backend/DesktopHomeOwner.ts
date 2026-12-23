@@ -96,7 +96,7 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
     onNone: () =>
       m(
         msg(
-          "Another Mangal server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `mangal update`. If the older launcher cannot update, run `mangal service uninstall` and optionally reinstall with `mangal service install` from a current CLI. Use `npx mangal@latest` if `mangal` is missing or outdated, and pass `--base-dir` with the service's Mangal home to each command. Then reopen Mangal. You can also set a separate MANGAL_HOME and pair with the running server.",
+          "Another Mangal server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `mangal update`. If the older launcher cannot update, run `mangal service uninstall` and optionally reinstall with `mangal service install` from a current CLI. Use `npx @braio/mangal@latest` if `mangal` is missing or outdated, and pass `--base-dir` with the service's Mangal home to each command. Then reopen Mangal. You can also set a separate MANGAL_HOME and pair with the running server.",
         ),
       ),
     onSome: (owner) => {

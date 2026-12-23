@@ -131,7 +131,7 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const manifest = yield* decodeManifest(
           yield* fs.readFileString(path.join(output.packageDir, "package.json")),
         );
-        assert.equal(manifest.name, "mangal");
+        assert.equal(manifest.name, "@braio/mangal");
         assert.equal(manifest.version, VERSION);
         assert.deepStrictEqual(manifest.bin, { mangal: "./bin/mangal.mjs" });
         assert.isUndefined(manifest.dependencies);

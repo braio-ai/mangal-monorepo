@@ -146,6 +146,43 @@ const UPSTREAM_LINKS = [
 ];
 // Mangal's GitHub repository. Applied outside tests only, where the slug must resolve.
 const REPO_SLUG = [/\bpingdotgg\/t3code(?![\w-])/g, "braio-ai/mangal-monorepo"];
+// Upstream publishes its npm launcher as `t3`; npm refused a bare `mangal`, so ours is
+// `@braio/mangal`. Only spots that name the npm package change: the `t3` command and
+// `t3@{version}` labels still become `mangal`.
+export const NPM_PACKAGE = "@braio/mangal";
+const PKG_END = String.raw`(?![\w-]|\.\w)`;
+const NPM_PACKAGE_RES = [
+  // `npx t3 triage`, `npx t3@latest`, `${runner} t3@${version}`
+  new RegExp(String.raw`(?<=\b(?:npx|bunx|pnpm dlx) |\$\{runner\} )t3${PKG_END}`, "g"),
+  // `npm install -g t3@1.0`, `npm uninstall -g t3`, `npm view t3@x`, `npm dist-tag add t3@x nightly`
+  new RegExp(
+    String.raw`(?<=\bnpm (?:install|i|uninstall|view|info|dist-tag add|dist-tag rm)\b(?:(?!\. )[^\n"\x60])*?\s)t3${PKG_END}`,
+    "g",
+  ),
+  /(?<=node_modules\/)t3(?=\/|["'`]|$)/gm,
+  /(?<=registry\.npmjs\.org\/)t3(?=\/)|(?<=npmjs\.com\/package\/)t3(?![\w-])/g,
+  // `npm view` args: ["view", ..., `t3@${spec}`, "version", "t3code"]
+  /(?<="view",[^\n\]]*?`)t3(?=@)/g,
+  // Prose about the published package: "the `t3` npm package", "Configure `t3` on npm".
+  /(?<=`)t3(?=\\?` (?:npm|on npm|launcher tarball)\b)/g,
+  /(?<=trusted publisher for `)t3(?=`)|(?<=\bpackage )t3(?= has\b)/g,
+  /(?<=npm-launcher holds |, expected )t3(?=@\$)/g,
+];
+// The launcher manifest's `name`. The private workspace `"name": "t3"` stays `mangal`.
+const NPM_NAME_RE =
+  /(?<=\bname [!=]== |manifest\.name, |NPM_LAUNCHER_PACKAGE_NAME = |"name":|\{ name: )"t3"(?=[\s,);]|$)/gm;
+
+function rebrandNpmPackage(s) {
+  for (const re of NPM_PACKAGE_RES) s = s.replace(re, NPM_PACKAGE);
+  return s
+    .replace(NPM_NAME_RE, `"${NPM_PACKAGE}"`)
+    .replace(/(?<=node_modules\\\/)t3(?=\\\/)/g, NPM_PACKAGE.replace("/", "\\/"))
+    .replaceAll(
+      'channel === undefined ? "t3" : `t3@${channel}`',
+      `channel === undefined ? "${NPM_PACKAGE}" : \`${NPM_PACKAGE}@\${channel}\``,
+    );
+}
+
 const IS_TEST =
   /(^|\/)(__tests__|fixtures|testkit|testing)\/|\.(test|spec|e2e)\.[cm]?[jt]sx?$|_test\.go$/;
 
@@ -289,6 +326,7 @@ export function rebrandText(
   s = s.replaceAll("d763fcb8-d37c-41ea-a773-b54a0ab4a454", "00000000-0000-0000-0000-000000000000");
   // React Native codegen prefixes component names with RCT, hiding the camelCase boundary.
   s = s.replace(/\bRCTT3(?=[A-Z])/g, "RCTMangal");
+  if (!wordsOnly) s = rebrandNpmPackage(s);
   s = rebrandTokens(s, wordsOnly);
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => kept[Number(n)]);
 }
