@@ -39,7 +39,7 @@ Your agents run wherever the Mangal server runs (desktop, server, or VPS). Run `
 
 ## How do I use Mangal on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/mangal-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=ai.braio.mangal) app and connect it to your computer with Mangal Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Install the [iOS](https://apps.apple.com/app/id6851333464) or [Android](https://play.google.com/store/apps/details?id=ai.braio.mangal) app and connect it to your computer with Mangal Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does Mangal Connect keep disconnecting?
 
