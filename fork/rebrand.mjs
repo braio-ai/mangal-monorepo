@@ -316,14 +316,13 @@ export function rebrandText(
   s = s.replace(/T3 Tools,? Inc\.(?=\s+[A-Z]|\s*$)/gm, "Braio.");
   for (const [re, to] of LITERAL_RES) s = s.replace(re, (m) => shapeCase(m, to));
   s = s.replace(OWNER[0], OWNER[1]);
-  // Upstream's Apple team and Expo project. Ours until Mangal has its own: the developer's team,
-  // and no Expo project (`.invalid` never resolves, the nil UUID matches nothing).
+  // Upstream's Apple team and Expo (EAS) project become the developer's team and @braio-ai/mangal-code.
   s = s.replaceAll("ARK85ZXQ4Z", "G292C8CN3X");
   s = s.replaceAll(
     "https://u.expo.dev/d763fcb8-d37c-41ea-a773-b54a0ab4a454",
-    "https://mangal-updates.invalid",
+    "https://u.expo.dev/0b57f574-3ff1-401a-8570-d2d34964f288",
   );
-  s = s.replaceAll("d763fcb8-d37c-41ea-a773-b54a0ab4a454", "00000000-0000-0000-0000-000000000000");
+  s = s.replaceAll("d763fcb8-d37c-41ea-a773-b54a0ab4a454", "0b57f574-3ff1-401a-8570-d2d34964f288");
   // React Native codegen prefixes component names with RCT, hiding the camelCase boundary.
   s = s.replace(/\bRCTT3(?=[A-Z])/g, "RCTMangal");
   if (!wordsOnly) s = rebrandNpmPackage(s);

@@ -254,7 +254,7 @@ const config: ExpoConfig = {
   userInterfaceStyle: "automatic",
   updates: {
     enabled: repoEnv.MANGAL_MOBILE_UPDATES_ENABLED !== "0",
-    url: "https://mangal-updates.invalid",
+    url: "https://u.expo.dev/0b57f574-3ff1-401a-8570-d2d34964f288",
     checkAutomatically: "ON_LOAD",
     fallbackToCacheTimeout: 0,
   },
@@ -512,7 +512,7 @@ const config: ExpoConfig = {
       tracesToken: repoEnv.EXPO_PUBLIC_OTLP_TRACES_TOKEN ?? null,
     },
     eas: {
-      projectId: "00000000-0000-0000-0000-000000000000",
+      projectId: "0b57f574-3ff1-401a-8570-d2d34964f288",
       observe: { endpointUrl: observeEndpointUrl },
     },
   },
