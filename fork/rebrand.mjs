@@ -323,6 +323,8 @@ export function rebrandText(
     "https://u.expo.dev/0b57f574-3ff1-401a-8570-d2d34964f288",
   );
   s = s.replaceAll("d763fcb8-d37c-41ea-a773-b54a0ab4a454", "0b57f574-3ff1-401a-8570-d2d34964f288");
+  // Mangal's Clerk Frontend API is `clerk.braio.ai`, not the flattened `clerk.t3.codes`.
+  s = s.replace(/(?<![-\w])clerk-mangal\.braio\.ai/gi, (m) => shapeCase(m, "clerk.braio.ai"));
   // Upstream's App Store app becomes Mangal Code; its listing slug is upstream's name.
   s = s.replace(
     /apps\.apple\.com\/us\/app\/[\w-]+\/id6787819824/g,

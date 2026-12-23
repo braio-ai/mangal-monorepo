@@ -52,7 +52,7 @@ const cases = [
   ["urn%3At3%3Aparams urn:t3:params", "urn%3Amangal%3Aparams urn:mangal:params"],
   [
     "https://CLERK.T3.CODES./v1 com\\.t3tools\\.t3code\\.webauthn name=T3%20Code",
-    "https://CLERK-MANGAL.BRAIO.AI./v1 ai\\.braio\\.mangal\\.webauthn name=Mangal",
+    "https://CLERK.BRAIO.AI./v1 ai\\.braio\\.mangal\\.webauthn name=Mangal",
   ],
   [
     "com.t3tools.T3Code.png com.t3tools.t3code.png client_label=T3+Code+Mobile",
@@ -227,6 +227,7 @@ NodeTest.test("company, mailboxes and PostHog key", () => {
       'ARK85ZXQ4Z.ai.braio.mangal url: "https://u.expo.dev/d763fcb8-d37c-41ea-a773-b54a0ab4a454" d763fcb8-d37c-41ea-a773-b54a0ab4a454',
       'G292C8CN3X.ai.braio.mangal url: "https://u.expo.dev/0b57f574-3ff1-401a-8570-d2d34964f288" 0b57f574-3ff1-401a-8570-d2d34964f288',
     ],
+    ['relyingParty: "clerk.t3.codes"', 'relyingParty: "clerk.braio.ai"'],
     [
       'https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824 "ascAppId": "6787819824"',
       'https://apps.apple.com/app/id6851333464 "ascAppId": "6851333464"',
