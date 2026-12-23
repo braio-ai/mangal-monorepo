@@ -48,10 +48,10 @@ export const PlanetscaleDatabase = Effect.gen(function* () {
     mode === "shared-database"
       ? yield* Planetscale.PostgresDatabase("RelayPostgresDatabase", {
           name: "mangalrelay",
-          region: { slug: "us-west" },
-          clusterSize: "PS_160",
+          region: { slug: "eu-central" },
+          clusterSize: "PS_5",
           migrations: { dir: schema.out, table: "relay_migrations" },
-          replicas: 2,
+          replicas: 0,
         }).pipe(RemovalPolicy.retain())
       : yield* Planetscale.PostgresDatabase.ref("RelayPostgresDatabase", {
           stage: "prod",
