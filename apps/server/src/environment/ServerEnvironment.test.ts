@@ -85,13 +85,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
       const platform = yield* HostProcess.Platform;
       const baseDir = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
       const prefix = `${baseDir}/node`;
-      const entry = `${prefix}/lib/node_modules/mangal/dist/bin.mjs`;
-      yield* fs.makeDirectory(`${prefix}/lib/node_modules/mangal/dist`, { recursive: true });
+      const entry = `${prefix}/lib/node_modules/@braio/mangal/dist/bin.mjs`;
+      yield* fs.makeDirectory(`${prefix}/lib/node_modules/@braio/mangal/dist`, { recursive: true });
       yield* fs.makeDirectory(`${prefix}/bin`, { recursive: true });
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
-        `${prefix}/lib/node_modules/mangal/package.json`,
-        '{"name":"mangal","version":"0.0.45","bin":{"mangal":"./dist/bin.mjs"}}',
+        `${prefix}/lib/node_modules/@braio/mangal/package.json`,
+        '{"name":"@braio/mangal","version":"0.0.45","bin":{"mangal":"./dist/bin.mjs"}}',
       );
       yield* fs.symlink(entry, `${prefix}/bin/mangal`);
       const config = yield* makeServerConfig(baseDir);

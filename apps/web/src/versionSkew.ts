@@ -107,7 +107,7 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} mangal@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} @braio/mangal@${targetVersion}`;
   }
   if (installation?.kind === "mangal-launcher") {
     // An inherited MANGAL_HOME would otherwise send the update to a home the launcher is not in.
@@ -115,7 +115,7 @@ export function manualServerUpdateCommand(
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} mangal@${targetVersion}`;
+  return `${runner} @braio/mangal@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(

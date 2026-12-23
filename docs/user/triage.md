@@ -11,10 +11,10 @@ Open the command palette (`Cmd/Ctrl+K`) and run **Triage an issue**. A no-projec
 If the app won't start or in-app triage fails, run:
 
 ```sh
-npx mangal triage
+npx @braio/mangal triage
 # Or choose a specific CLI agent and model:
-npx mangal triage --agent codex --model <model-id>
-npx mangal triage --agent antigravity
+npx @braio/mangal triage --agent codex --model <model-id>
+npx @braio/mangal triage --agent antigravity
 ```
 
 Supports Claude Code, Codex, and standalone Antigravity (`agy` on `PATH` with its own sign-in; Mangal's managed ACP runtime does not include the standalone terminal CLI).

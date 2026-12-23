@@ -21,7 +21,7 @@ import {
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import { usePrepareTriage } from "./usePrepareTriage";
 
-const CLI_COMMAND = "npx mangal triage";
+const CLI_COMMAND = "npx @braio/mangal triage";
 
 /**
  * In-app `mangal triage`, as on web: the server writes the session files and

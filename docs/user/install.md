@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scrip
 irm https://raw.githubusercontent.com/braio-ai/mangal-monorepo/main/scripts/install.ps1 | iex
 ```
 
-Set `MANGAL_CHANNEL=nightly` for nightly builds or `MANGAL_VERSION=<ver>` to pin a version. To try once without installing, run `npx mangal@latest` (requires Node.js; always runs the latest stable release).
+Set `MANGAL_CHANNEL=nightly` for nightly builds or `MANGAL_VERSION=<ver>` to pin a version. To try once without installing, run `npx @braio/mangal@latest` (requires Node.js; always runs the latest stable release).
 
 | Task                          | Command                                                                     |
 | ----------------------------- | --------------------------------------------------------------------------- |

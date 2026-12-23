@@ -394,7 +394,7 @@ export default defineConfig({
         rules: { "mangal/no-global-process-runtime": "off" },
       },
       {
-        // The `mangal` npm launcher is published as plain, dependency-free Node.
+        // The `@braio/mangal` npm launcher is published as plain, dependency-free Node.
         files: ["scripts/npm-launcher/**"],
         rules: {
           "mangal/no-global-process-runtime": "off",

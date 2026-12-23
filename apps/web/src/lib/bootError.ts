@@ -1,6 +1,6 @@
 import type { DesktopBridge, DesktopUpdateState } from "@mangal/contracts";
 
-const FALLBACK_TRIAGE_COMMAND = "npx mangal triage";
+const FALLBACK_TRIAGE_COMMAND = "npx @braio/mangal triage";
 const DOWNLOAD_URL = "https://braio.ai/mangal/download";
 const ISSUE_URL = "https://github.com/braio-ai/mangal-monorepo/issues/new";
 const LAST_FAILURE_KEY = "mangal:boot-failed-at";

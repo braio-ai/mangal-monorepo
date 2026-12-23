@@ -41,17 +41,17 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
 
   it.effect("keeps a user-installed Node reachable when the command runs under sudo", () =>
     Effect.gen(function* () {
-      const npx = "/home/theo/.npm/_npx/abc/node_modules/mangal/dist/bin.mjs";
+      const npx = "/home/theo/.npm/_npx/abc/node_modules/@braio/mangal/dist/bin.mjs";
       expect(yield* rootCommand({ node: "/usr/bin/node", entry: npx })).toBe(
-        "sudo npx mangal browser setup",
+        "sudo npx @braio/mangal browser setup",
       );
       expect(
         yield* rootCommand({ node: "/home/theo/.nvm/versions/node/v24/bin/node", entry: npx }),
-      ).toBe('sudo env "PATH=$PATH" npx mangal browser setup');
+      ).toBe('sudo env "PATH=$PATH" npx @braio/mangal browser setup');
       expect(
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
-          entry: "/home/theo/.local/lib/node_modules/mangal/dist/bin.mjs",
+          entry: "/home/theo/.local/lib/node_modules/@braio/mangal/dist/bin.mjs",
           path: yield* pathWithMangal,
         }),
       ).toBe('sudo env "PATH=$PATH" mangal browser setup');
@@ -64,7 +64,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       expect(
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
-          entry: "/home/theo/.local/lib/node_modules/mangal/dist/bin.mjs",
+          entry: "/home/theo/.local/lib/node_modules/@braio/mangal/dist/bin.mjs",
           path: yield* pathWithMangal,
           args,
         }),
@@ -128,13 +128,13 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
 
       // A global npm launcher runs the downloaded executable; PATH's `mangal` is that launcher.
       const prefix = path.join(home, "npm");
-      const npmLauncher = path.join(prefix, "lib/node_modules/mangal/bin/mangal.mjs");
+      const npmLauncher = path.join(prefix, "lib/node_modules/@braio/mangal/bin/mangal.mjs");
       yield* fs.makeDirectory(path.dirname(npmLauncher), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
       yield* fs.writeFileString(
-        path.join(prefix, "lib/node_modules/mangal/package.json"),
-        `{"name":"mangal","version":"${packageJson.version}"}`,
+        path.join(prefix, "lib/node_modules/@braio/mangal/package.json"),
+        `{"name":"@braio/mangal","version":"${packageJson.version}"}`,
       );
       yield* fs.symlink(npmLauncher, path.join(prefix, "bin/mangal"));
       expect(
@@ -213,7 +213,7 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
             Effect.provideService(HostProcess.ExecutablePath, "/usr/bin/node"),
             Effect.provideService(HostProcess.Arguments, [
               "/usr/bin/node",
-              "/opt/mangal/lib/node_modules/mangal/dist/bin.mjs",
+              "/opt/mangal/lib/node_modules/@braio/mangal/dist/bin.mjs",
             ]),
             Effect.provideService(HostProcess.IsExecutable, false),
             Effect.provideService(HostProcess.Platform, "linux"),
@@ -245,9 +245,9 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
-        ["npm/_npx/hash/node_modules/mangal/dist/bin.mjs", "npx"],
-        ["npm/_npx/hash/node_modules/mangal/bin/mangal.mjs", "npx"],
-        ["pnpm/dlx/hash/node_modules/mangal/dist/bin.mjs", "pnpm-dlx"],
+        ["npm/_npx/hash/node_modules/@braio/mangal/dist/bin.mjs", "npx"],
+        ["npm/_npx/hash/node_modules/@braio/mangal/bin/mangal.mjs", "npx"],
+        ["pnpm/dlx/hash/node_modules/@braio/mangal/dist/bin.mjs", "pnpm-dlx"],
         [".bun/install/cache/mangal/dist/bin.mjs", "bunx"],
       ] as const) {
         const entry = path.join(root, relative);
@@ -255,7 +255,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"mangal","version":"${packageJson.version}","bin":{"mangal":"./bin/mangal.mjs"}}`,
+          `{"name":"@braio/mangal","version":"${packageJson.version}","bin":{"mangal":"./bin/mangal.mjs"}}`,
         );
         const launchedBy = entry.endsWith("mangal.mjs");
         const installation = yield* resolveServerInstallation.pipe(
@@ -278,7 +278,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const prefix = path.join(root, "bunx-tools");
-      const packageRoot = path.join(prefix, "lib/node_modules/mangal");
+      const packageRoot = path.join(prefix, "lib/node_modules/@braio/mangal");
       const entry = path.join(packageRoot, "dist/bin.mjs");
       const globalBin = path.join(prefix, "bin/mangal");
       yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
@@ -286,7 +286,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
         path.join(packageRoot, "package.json"),
-        '{"name":"mangal","version":"0.0.45","bin":{"mangal":"./dist/bin.mjs"}}',
+        '{"name":"@braio/mangal","version":"0.0.45","bin":{"mangal":"./dist/bin.mjs"}}',
       );
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.Arguments, ["node", entry]),
@@ -309,7 +309,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const prefix = path.join(root, "bunx-tools");
-      const packageRoot = path.join(prefix, "lib/node_modules/mangal");
+      const packageRoot = path.join(prefix, "lib/node_modules/@braio/mangal");
       const launcher = path.join(packageRoot, "bin/mangal.mjs");
       const executable = path.join(root, ".mangal/runtime/versions/1.0.0/mangal");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
@@ -331,7 +331,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       ] as const) {
         yield* fs.writeFileString(
           path.join(packageRoot, "package.json"),
-          `{"name":"mangal","version":"${version}","bin":{"mangal":"./bin/mangal.mjs"}}`,
+          `{"name":"@braio/mangal","version":"${version}","bin":{"mangal":"./bin/mangal.mjs"}}`,
         );
         expect(yield* resolve).toEqual(expected);
       }
@@ -395,7 +395,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       for (const relative of [
-        "project/node_modules/mangal/dist/bin.mjs",
+        "project/node_modules/@braio/mangal/dist/bin.mjs",
         "project/apps/server/dist/bin.mjs",
         ".mangal/runtime/0.0.45/mangal",
         "missing/dist/bin.mjs",

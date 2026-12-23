@@ -82,6 +82,71 @@ NodeTest.test("rebrand rules", () => {
   for (const [input, want] of cases) NodeAssert.equal(rebrandText(input), want ?? input, input);
 });
 
+NodeTest.test(
+  "the npm package `t3` becomes @braio/mangal; the command and labels stay mangal",
+  () => {
+    for (const [input, want] of [
+      [
+        "npx t3 triage, sudo npx t3 browser setup",
+        "npx @braio/mangal triage, sudo npx @braio/mangal browser setup",
+      ],
+      [
+        "`npx t3@latest` `npx t3@<version>` Keep using npx t3.",
+        "`npx @braio/mangal@latest` `npx @braio/mangal@<version>` Keep using npx @braio/mangal.",
+      ],
+      ["`${runner} t3@${targetVersion}`", "`${runner} @braio/mangal@${targetVersion}`"],
+      [
+        "npm install --global --prefix ${quote(installation.prefix)} t3@${targetVersion}",
+        "npm install --global --prefix ${quote(installation.prefix)} @braio/mangal@${targetVersion}",
+      ],
+      [
+        "`npm uninstall -g t3`, `npm view t3@<v> version`, `npm dist-tag add t3@<v> nightly`",
+        "`npm uninstall -g @braio/mangal`, `npm view @braio/mangal@<v> version`, `npm dist-tag add @braio/mangal@<v> nightly`",
+      ],
+      [
+        '/home/u/.npm/_npx/abc/node_modules/t3/dist/bin.mjs lib/node_modules/t3"',
+        '/home/u/.npm/_npx/abc/node_modules/@braio/mangal/dist/bin.mjs lib/node_modules/@braio/mangal"',
+      ],
+      [
+        String.raw`/^(.*)\/lib\/node_modules\/t3\/(?:dist\/bin\.mjs|bin\/t3\.mjs)$/`,
+        String.raw`/^(.*)\/lib\/node_modules\/@braio\/mangal\/(?:dist\/bin\.mjs|bin\/mangal\.mjs)$/`,
+      ],
+      [
+        'args: ["view", "--global", "--json", `t3@${spec}`, "version", "t3code"]',
+        'args: ["view", "--global", "--json", `@braio/mangal@${spec}`, "version", "mangal"]',
+      ],
+      ["https://registry.npmjs.org/t3/${spec}", "https://registry.npmjs.org/@braio/mangal/${spec}"],
+      [
+        'manifest.name !== "t3" || `{"name":"t3","version":"1"}` NPM_LAUNCHER_PACKAGE_NAME = "t3";',
+        'manifest.name !== "@braio/mangal" || `{"name":"@braio/mangal","version":"1"}` NPM_LAUNCHER_PACKAGE_NAME = "@braio/mangal";',
+      ],
+      [
+        'return channel === undefined ? "t3" : `t3@${channel}`;',
+        'return channel === undefined ? "@braio/mangal" : `@braio/mangal@${channel}`;',
+      ],
+      [
+        "The `t3` npm package. Configure `t3` on npm. whatever \\`t3\\` npm resolves",
+        "The `@braio/mangal` npm package. Configure `@braio/mangal` on npm. whatever \\`@braio/mangal\\` npm resolves",
+      ],
+      [
+        "npm-launcher holds t3@$built, expected t3@$RELEASE_VERSION. Make sure package t3 has a trusted publisher",
+        "npm-launcher holds @braio/mangal@$built, expected @braio/mangal@$RELEASE_VERSION. Make sure package @braio/mangal has a trusted publisher",
+      ],
+      // The command, version labels, the manifest field and the private workspace name stay `mangal`.
+      [
+        "run `t3 update`; Reconnected on t3@{version}. Service updated · t3@${v} t3@0.0.45 pair",
+        "run `mangal update`; Reconnected on mangal@{version}. Service updated · mangal@${v} mangal@0.0.45 pair",
+      ],
+      [
+        '"name": "t3", bin: { t3: "./bin/t3.mjs" }, t3: { databaseMigration }, npx t3code',
+        '"name": "mangal", bin: { mangal: "./bin/mangal.mjs" }, mangal: { databaseMigration }, npx mangal',
+      ],
+      ["npm install -g foo. Then run t3 serve", "npm install -g foo. Then run mangal serve"],
+    ])
+      NodeAssert.equal(rebrandText(input), want, input);
+  },
+);
+
 NodeTest.test("hosts flatten to one label under braio.ai", () => {
   for (const [input, want] of [
     [
