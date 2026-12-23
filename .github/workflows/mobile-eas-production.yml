@@ -177,10 +177,10 @@ jobs:
           import { parseEnv } from "node:util";
           const env = parseEnv(readFileSync(".env.local", "utf8"));
           const googleServicesFile = env.MANGAL_ANDROID_GOOGLE_SERVICES_FILE;
-          if (!googleServicesFile) {
-            throw new Error("MANGAL_ANDROID_GOOGLE_SERVICES_FILE is missing from the production environment");
+          // Android needs Firebase; until it is set up, merges reconcile iOS only.
+          if (googleServicesFile) {
+            appendFileSync(process.env.GITHUB_ENV, `MANGAL_ANDROID_GOOGLE_SERVICES_FILE=${googleServicesFile}\n`);
           }
-          appendFileSync(process.env.GITHUB_ENV, `MANGAL_ANDROID_GOOGLE_SERVICES_FILE=${googleServicesFile}\n`);
           NODE
 
       # Only so the versions and fingerprints below are read from the tree that
@@ -315,6 +315,10 @@ jobs:
           for target in ios:production ios:testflight android:production; do
             platform="${target%%:*}"
             profile="${target#*:}"
+            if [ "$platform" = "android" ] && [ -z "${MANGAL_ANDROID_GOOGLE_SERVICES_FILE:-}" ]; then
+              echo ":fast_forward: android: skipped, MANGAL_ANDROID_GOOGLE_SERVICES_FILE is not in the production environment" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
             unset MANGAL_MOBILE_VERSION
             if [ "$profile" = "testflight" ]; then
               MANGAL_MOBILE_VERSION="$(node -p 'require("./eas.json").build.testflight.env.MANGAL_MOBILE_VERSION')"
