@@ -83,7 +83,7 @@ const VARIANT_CONFIG = {
     scheme: "mangal-dev",
     iosBundleIdentifier: "ai.braio.mangal.dev",
     androidPackage: "ai.braio.mangal.dev",
-    relyingParty: "clerk-mangal.braio.ai",
+    relyingParty: "clerk.braio.ai",
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
@@ -91,7 +91,7 @@ const VARIANT_CONFIG = {
     scheme: "mangal-preview",
     iosBundleIdentifier: "ai.braio.mangal.preview",
     androidPackage: "ai.braio.mangal.preview",
-    relyingParty: "clerk-mangal.braio.ai",
+    relyingParty: "clerk.braio.ai",
     assets: PREVIEW_ASSETS,
   },
   production: {
@@ -99,7 +99,7 @@ const VARIANT_CONFIG = {
     scheme: "mangal",
     iosBundleIdentifier: "ai.braio.mangal",
     androidPackage: "ai.braio.mangal",
-    relyingParty: "clerk-mangal.braio.ai",
+    relyingParty: "clerk.braio.ai",
     assets: RELEASE_ASSETS,
   },
 } as const;
