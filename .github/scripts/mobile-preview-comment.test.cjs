@@ -93,7 +93,7 @@ test("publishing consolidates platform comments and preserves unrelated comments
       {
         id: 4,
         user: { login: "github-actions[bot]" },
-        body: "<!-- continuous-deploy-fingerprint-projectId:00000000-0000-0000-0000-000000000000 -->\nOld Expo preview",
+        body: "<!-- continuous-deploy-fingerprint-projectId:0b57f574-3ff1-401a-8570-d2d34964f288 -->\nOld Expo preview",
       },
     ],
     [
